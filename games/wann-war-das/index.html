@@ -1,0 +1,366 @@
+<meta charset="utf-8">
+<title>Wann war das?</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Rozha+One&display=swap">
+<style>
+/* Layout: eine schmale Spalte – oben die gezogene Karte, darunter der wachsende Zeitstrahl mit Lücken zum Einordnen */
+:root {
+  --bg: #e7eaee;
+  --card: #fbfcfd;
+  --ink: #1b2233;
+  --muted: #5d6679;
+  --line: #c3c9d4;
+  --accent: #2c3f99;
+  --accent-ink: #ffffff;
+  --year: #8a5a00;
+  --ok: #1f7a4a;
+  --bad: #b3261e;
+  --ok-bg: #e2f2e8;
+  --bad-bg: #f9e3e1;
+  --era-antike: #b07a1f;
+  --era-mittel: #3f7d3a;
+  --era-neuzeit: #2f6aa8;
+  --era-moderne: #a8324a;
+  --font-display: "Rozha One", "Georgia", serif;
+  --font-body: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #131722; --card: #1d2231; --ink: #e8ebf2; --muted: #9aa3b8; --line: #343b4f;
+    --accent: #8ea2ff; --accent-ink: #10142a; --year: #e6b65c; --ok: #6fd39a; --bad: #ff8a80;
+    --ok-bg: #173226; --bad-bg: #3a1c1c;
+    --era-antike: #d9a24a; --era-mittel: #78b872; --era-neuzeit: #6ea7e3; --era-moderne: #e07088;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #131722; --card: #1d2231; --ink: #e8ebf2; --muted: #9aa3b8; --line: #343b4f;
+  --accent: #8ea2ff; --accent-ink: #10142a; --year: #e6b65c; --ok: #6fd39a; --bad: #ff8a80;
+  --ok-bg: #173226; --bad-bg: #3a1c1c;
+  --era-antike: #d9a24a; --era-mittel: #78b872; --era-neuzeit: #6ea7e3; --era-moderne: #e07088;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.45;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 48px;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 560px; margin: 0 auto; display: grid; gap: 18px; }
+header { display: flex; align-items: end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+h1 { font-family: var(--font-display); font-weight: 400; font-size: 2.4rem; line-height: 1; margin: 0; text-wrap: balance; }
+h1 span { color: var(--year); }
+.sub { margin: 4px 0 0; color: var(--muted); font-size: .95rem; }
+.stats { display: flex; gap: 14px; font-variant-numeric: tabular-nums; }
+.stat { display: grid; justify-items: end; }
+.stat b { font-size: 1.25rem; }
+.stat small { font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.lives { letter-spacing: .1em; color: var(--bad); }
+.lives .gone { color: var(--line); }
+
+/* gezogene Karte */
+.draw {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: var(--bg); padding-block: 8px;
+}
+.drawcard {
+  background: var(--accent); color: var(--accent-ink); border-radius: 14px; padding: 16px 18px;
+  display: grid; gap: 4px; box-shadow: 0 8px 24px -12px rgba(20, 30, 80, .55);
+}
+.drawcard small { text-transform: uppercase; letter-spacing: .1em; font-size: .72rem; opacity: .85; }
+.drawcard strong { font-size: 1.2rem; line-height: 1.3; text-wrap: balance; }
+.drawcard.pop { animation: pop .35s ease-out; }
+@keyframes pop { from { transform: translateY(-8px) scale(.97); opacity: .4; } to { transform: none; opacity: 1; } }
+
+/* Rückmeldung */
+.feedback { border-radius: 14px; padding: 14px 16px; display: grid; gap: 8px; border: 2px solid; }
+.feedback.ok { background: var(--ok-bg); border-color: var(--ok); }
+.feedback.bad { background: var(--bad-bg); border-color: var(--bad); }
+.feedback h2 { margin: 0; font-size: 1.1rem; }
+.feedback.ok h2 { color: var(--ok); }
+.feedback.bad h2 { color: var(--bad); }
+.feedback p { margin: 0; }
+.feedback .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+button { font: inherit; cursor: pointer; }
+.btn {
+  background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 999px;
+  padding: 10px 20px; font-weight: 700;
+}
+.btn.ghost { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
+.btn:focus-visible, .gap:focus-visible { outline: 3px solid var(--year); outline-offset: 2px; }
+
+/* Zeitstrahl */
+.timeline { list-style: none; margin: 0; padding: 0 0 0 22px; position: relative; display: grid; gap: 6px; }
+.timeline::before { content: ""; position: absolute; left: 7px; top: 0; bottom: 0; width: 2px; background: var(--line); }
+.gap {
+  width: 100%; border: 2px dashed var(--line); background: transparent; color: var(--muted);
+  border-radius: 10px; padding: 6px 12px; font-size: .85rem; text-align: left;
+  transition: border-color .15s, color .15s, background .15s;
+}
+.gap:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); background: var(--card); }
+.gap:disabled { opacity: .35; cursor: default; }
+.ev {
+  position: relative; background: var(--card); border-radius: 10px; padding: 10px 14px 10px 16px;
+  display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; align-items: baseline;
+  border-left: 5px solid var(--era);
+}
+.ev::before {
+  content: ""; position: absolute; left: -24px; top: 16px; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--era); border: 2px solid var(--bg);
+}
+.ev .y { font-family: var(--font-display); font-size: 1.35rem; color: var(--year); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ev .t { min-width: 0; }
+.ev .era { grid-column: 2; font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; color: var(--era); }
+.ev.new-ok { box-shadow: 0 0 0 3px var(--ok); animation: pop .35s ease-out; }
+.ev.new-bad { box-shadow: 0 0 0 3px var(--bad); animation: shake .4s ease-out; }
+@keyframes shake { 25% { transform: translateX(-5px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
+
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .78rem; color: var(--muted); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+.hint { color: var(--muted); font-size: .9rem; margin: 0; }
+
+.over { background: var(--card); border-radius: 14px; padding: 22px 20px; display: grid; gap: 10px; text-align: center; justify-items: center; }
+.over h2 { font-family: var(--font-display); font-weight: 400; font-size: 2rem; margin: 0; }
+.over .big { font-family: var(--font-display); font-size: 3.4rem; line-height: 1; color: var(--year); }
+.over p { margin: 0; max-width: 40ch; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before { animation: none !important; transition: none !important; }
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Wann war <span>das?</span></h1>
+      <p class="sub">Ordne jedes Ereignis an der richtigen Stelle im Zeitstrahl ein.</p>
+    </div>
+    <div class="stats" aria-live="polite">
+      <div class="stat"><b id="score">0</b><small>Punkte</small></div>
+      <div class="stat"><b id="streak">0</b><small>Serie</small></div>
+      <div class="stat"><b class="lives" id="lives"></b><small>Leben</small></div>
+    </div>
+  </header>
+
+  <section class="draw" id="draw" aria-live="polite"></section>
+
+  <div class="legend" aria-label="Epochen">
+    <span><i style="background:var(--era-antike)"></i>Antike</span>
+    <span><i style="background:var(--era-mittel)"></i>Mittelalter</span>
+    <span><i style="background:var(--era-neuzeit)"></i>Frühe Neuzeit</span>
+    <span><i style="background:var(--era-moderne)"></i>Moderne</span>
+  </div>
+
+  <ol class="timeline" id="timeline" aria-label="Zeitstrahl"></ol>
+  <p class="hint">Tipp: Je länger deine Serie, desto mehr Punkte gibt es pro Karte. Drei Fehler, und das Spiel ist vorbei.</p>
+</div>
+
+<script>
+// y: Jahr (negativ = v. Chr.), c: ungefähre Datierung
+const EVENTS = [
+  { y: -2560, c: 1, t: "Die Cheops-Pyramide in Gizeh wird fertiggestellt", f: "Sie war rund 3800 Jahre lang das höchste Bauwerk der Welt." },
+  { y: -1754, c: 1, t: "König Hammurabi lässt seine Gesetze in Stein meißeln", f: "Der Codex Hammurabi enthält das berühmte Prinzip „Auge um Auge“." },
+  { y: -776, t: "Die ersten überlieferten Olympischen Spiele finden statt", f: "Anfangs gab es nur eine Disziplin: einen Sprint über rund 192 Meter." },
+  { y: -753, t: "Rom wird der Sage nach von Romulus gegründet", f: "Laut Legende wurden Romulus und Remus von einer Wölfin gesäugt." },
+  { y: -551, t: "Der chinesische Philosoph Konfuzius wird geboren", f: "Seine Lehren prägten China über mehr als 2000 Jahre." },
+  { y: -490, t: "Die Athener siegen in der Schlacht bei Marathon", f: "Ein Bote soll nach Athen gelaufen sein. Daher kommt der Name des Laufs." },
+  { y: -323, t: "Alexander der Große stirbt in Babylon", f: "Mit nur 32 Jahren hatte er ein Reich bis nach Indien erobert." },
+  { y: -221, t: "Qin Shihuangdi vereint China und wird erster Kaiser", f: "Er wurde mit der berühmten Terrakotta-Armee begraben." },
+  { y: -44, t: "Julius Caesar wird an den Iden des März ermordet", f: "Er wurde am 15. März im Senat erstochen, unter anderem von Brutus." },
+  { y: -30, t: "Kleopatra, die letzte Pharaonin Ägyptens, stirbt", f: "Danach wurde Ägypten eine römische Provinz." },
+  { y: 9, t: "Germanen unter Arminius besiegen drei römische Legionen", f: "Die Varusschlacht stoppte Roms Ausdehnung über den Rhein hinaus." },
+  { y: 79, t: "Der Vesuv bricht aus und begräbt Pompeji", f: "Die Asche konservierte die Stadt so gut, dass man heute noch Brotlaibe findet." },
+  { y: 313, t: "Kaiser Konstantin erlaubt das Christentum im Römischen Reich", f: "Die Mailänder Vereinbarung gewährte allen Religionen Freiheit." },
+  { y: 476, t: "Der letzte weströmische Kaiser wird abgesetzt", f: "Romulus Augustulus war noch ein Jugendlicher, als Odoaker ihn absetzte." },
+  { y: 622, t: "Mohammed zieht von Mekka nach Medina (Hidschra)", f: "Mit diesem Jahr beginnt die islamische Zeitrechnung." },
+  { y: 793, t: "Wikinger überfallen das Kloster Lindisfarne", f: "Der Überfall gilt als Beginn der Wikingerzeit in Europa." },
+  { y: 800, t: "Karl der Große wird in Rom zum Kaiser gekrönt", f: "Die Krönung fand am Weihnachtstag durch Papst Leo III. statt." },
+  { y: 962, t: "Otto I. wird Kaiser – Beginn des Heiligen Römischen Reiches", f: "Dieses Reich bestand bis 1806, also über 800 Jahre." },
+  { y: 1066, t: "Wilhelm der Eroberer siegt bei Hastings", f: "Der Teppich von Bayeux erzählt die Geschichte auf fast 70 Metern Stoff." },
+  { y: 1096, t: "Der Erste Kreuzzug bricht auf", f: "Drei Jahre später eroberten die Kreuzfahrer Jerusalem." },
+  { y: 1206, t: "Dschingis Khan wird zum Herrscher aller Mongolen ausgerufen", f: "Das Mongolenreich wurde das größte zusammenhängende Landreich der Geschichte." },
+  { y: 1215, t: "Englands König unterzeichnet die Magna Carta", f: "Zum ersten Mal musste sich ein englischer König an Gesetze halten." },
+  { y: 1347, t: "Die Pest erreicht Europa", f: "Der Schwarze Tod tötete etwa ein Drittel der Menschen in Europa." },
+  { y: 1453, t: "Die Osmanen erobern Konstantinopel", f: "Damit endete das Byzantinische Reich nach rund 1000 Jahren." },
+  { y: 1455, c: 1, t: "Gutenberg vollendet seine gedruckte Bibel", f: "Der Buchdruck mit beweglichen Lettern machte Bücher viel billiger." },
+  { y: 1492, t: "Kolumbus landet in Amerika", f: "Er glaubte bis zu seinem Tod, er habe einen Seeweg nach Asien gefunden." },
+  { y: 1503, t: "Leonardo da Vinci beginnt die Mona Lisa", f: "Er arbeitete viele Jahre an dem Bild und trennte sich nie davon." },
+  { y: 1517, t: "Martin Luther veröffentlicht seine 95 Thesen", f: "Damit begann die Reformation, die die Kirche spaltete." },
+  { y: 1522, t: "Magellans Expedition beendet die erste Weltumsegelung", f: "Magellan selbst starb unterwegs. Nur 18 Männer kamen zurück." },
+  { y: 1648, t: "Der Westfälische Friede beendet den Dreißigjährigen Krieg", f: "Verhandelt wurde in Münster und Osnabrück." },
+  { y: 1687, t: "Isaac Newton veröffentlicht seine Gesetze der Schwerkraft", f: "Sein Werk „Principia“ ist eines der wichtigsten der Naturwissenschaft." },
+  { y: 1755, t: "Ein Erdbeben zerstört Lissabon", f: "Das Beben und der Tsunami erschütterten das Denken der Aufklärung." },
+  { y: 1756, t: "Wolfgang Amadeus Mozart wird in Salzburg geboren", f: "Schon mit fünf Jahren komponierte er erste Stücke." },
+  { y: 1776, t: "Die USA erklären ihre Unabhängigkeit", f: "Deshalb feiern die Amerikaner am 4. Juli ihren Nationalfeiertag." },
+  { y: 1789, t: "Pariser stürmen die Bastille", f: "Der 14. Juli ist bis heute der französische Nationalfeiertag." },
+  { y: 1804, t: "Napoleon krönt sich selbst zum Kaiser", f: "Er nahm dem Papst die Krone aus der Hand und setzte sie sich selbst auf." },
+  { y: 1815, t: "Napoleon verliert die Schlacht bei Waterloo", f: "Danach wurde er auf die Insel St. Helena verbannt." },
+  { y: 1835, t: "Die erste deutsche Eisenbahn fährt von Nürnberg nach Fürth", f: "Die Lokomotive hieß „Adler“ und kam aus England." },
+  { y: 1848, t: "Revolution in Deutschland: Bürger fordern Freiheit und Einheit", f: "In der Frankfurter Paulskirche tagte das erste gesamtdeutsche Parlament." },
+  { y: 1859, t: "Charles Darwin veröffentlicht „Über die Entstehung der Arten“", f: "Die erste Auflage war am ersten Tag ausverkauft." },
+  { y: 1865, t: "Die USA schaffen die Sklaverei ab", f: "Das geschah durch den 13. Zusatzartikel zur Verfassung." },
+  { y: 1871, t: "Das Deutsche Kaiserreich wird gegründet", f: "Die Proklamation fand im Spiegelsaal von Versailles statt." },
+  { y: 1876, t: "Alexander Graham Bell erhält das Patent auf das Telefon", f: "Seine ersten Worte: „Mr. Watson, kommen Sie her, ich möchte Sie sehen.“" },
+  { y: 1886, t: "Carl Benz meldet sein Automobil zum Patent an", f: "Der Patent-Motorwagen hatte drei Räder und knapp 1 PS." },
+  { y: 1889, t: "Der Eiffelturm wird fertiggestellt", f: "Er sollte eigentlich nach 20 Jahren wieder abgerissen werden." },
+  { y: 1903, t: "Die Brüder Wright fliegen zum ersten Mal mit einem Motorflugzeug", f: "Der erste Flug dauerte nur 12 Sekunden." },
+  { y: 1912, t: "Die Titanic sinkt auf ihrer Jungfernfahrt", f: "Es gab nicht genug Rettungsboote für alle an Bord." },
+  { y: 1914, t: "Der Erste Weltkrieg beginnt", f: "Auslöser war das Attentat von Sarajevo auf den österreichischen Thronfolger." },
+  { y: 1917, t: "In Russland siegt die Oktoberrevolution", f: "Nach unserem Kalender fand sie eigentlich im November statt." },
+  { y: 1918, t: "Frauen in Deutschland erhalten das Wahlrecht", f: "Bei der Wahl im Januar 1919 durften sie zum ersten Mal wählen." },
+  { y: 1922, t: "Howard Carter entdeckt das Grab des Tutanchamun", f: "Es war fast unberührt und voller Gold." },
+  { y: 1928, t: "Alexander Fleming entdeckt das Penicillin", f: "Er bemerkte es zufällig an einer verschimmelten Bakterienschale." },
+  { y: 1929, t: "Der Börsencrash in New York löst eine Weltwirtschaftskrise aus", f: "Er ist als „Schwarzer Donnerstag“ bekannt." },
+  { y: 1933, t: "Adolf Hitler wird Reichskanzler", f: "Innerhalb weniger Monate errichteten die Nationalsozialisten eine Diktatur." },
+  { y: 1939, t: "Der Zweite Weltkrieg beginnt mit dem Überfall auf Polen", f: "Er wurde der verheerendste Krieg der Geschichte." },
+  { y: 1945, t: "Der Zweite Weltkrieg endet in Europa", f: "Am 8. Mai kapitulierte die deutsche Wehrmacht bedingungslos." },
+  { y: 1949, t: "Das Grundgesetz tritt in Kraft, die Bundesrepublik entsteht", f: "Im selben Jahr wurde auch die DDR gegründet." },
+  { y: 1957, t: "Die Sowjetunion schießt Sputnik ins All", f: "Der erste künstliche Satellit sendete nur ein „Piep-Piep“." },
+  { y: 1961, t: "Die Berliner Mauer wird gebaut", f: "Über Nacht wurden Familien und Freunde getrennt." },
+  { y: 1969, t: "Neil Armstrong betritt als erster Mensch den Mond", f: "„Ein kleiner Schritt für einen Menschen, ein großer Sprung für die Menschheit.“" },
+  { y: 1989, t: "Die Berliner Mauer fällt", f: "Ausgelöst wurde es durch eine verunglückte Pressekonferenz am 9. November." },
+  { y: 1990, t: "Deutschland wird wiedervereinigt", f: "Seitdem ist der 3. Oktober der Tag der Deutschen Einheit." },
+  { y: 1991, t: "Das World Wide Web wird für alle freigeschaltet", f: "Erfunden hat es Tim Berners-Lee am CERN in der Schweiz." },
+  { y: 2002, t: "Der Euro wird als Bargeld eingeführt", f: "Zwölf Länder tauschten gleichzeitig ihre alten Münzen und Scheine." },
+  { y: 2007, t: "Apple stellt das erste iPhone vor", f: "Es hatte noch keinen App Store. Der kam erst ein Jahr später." },
+];
+
+const ERAS = [
+  { max: 499, name: "Antike", v: "--era-antike" },
+  { max: 1499, name: "Mittelalter", v: "--era-mittel" },
+  { max: 1799, name: "Frühe Neuzeit", v: "--era-neuzeit" },
+  { max: Infinity, name: "Moderne", v: "--era-moderne" },
+];
+const eraOf = y => ERAS.find(e => y <= e.max);
+const fmtYear = e => (e.c ? "um " : "") + (e.y < 0 ? `${-e.y} v. Chr.` : `${e.y}`);
+
+const RANKS = [
+  [0, "Zeitreise-Neuling", "Jeder fängt mal an. Probier es gleich noch einmal!"],
+  [5, "Chronik-Lehrling", "Du kennst dich schon ganz gut aus."],
+  [10, "Chronist", "Beeindruckend. Du hast ein gutes Gefühl für die Zeit."],
+  [20, "Historiker", "Echtes Geschichtswissen. Respekt!"],
+  [35, "Zeitreisender", "Bist du sicher, dass du nicht dabei warst?"],
+];
+
+const $ = id => document.getElementById(id);
+let s, best = 0;
+try { best = +localStorage.getItem("wwd-best") || 0; } catch (_) {}
+
+function shuffle(a) {
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+
+function newGame() {
+  const deck = shuffle(EVENTS.slice());
+  s = { deck, line: [deck.pop()], current: deck.pop(), lives: 3, score: 0, streak: 0, correct: 0,
+        feedback: null, lastIdx: -1, lastOk: null, over: false };
+  render(true);
+}
+
+function place(i) {
+  if (s.feedback || s.over) return;
+  const c = s.current, L = s.line;
+  const ok = (i === 0 || L[i - 1].y <= c.y) && (i === L.length || c.y <= L[i].y);
+  let at = i;
+  if (!ok) at = L.findIndex(e => e.y > c.y), at = at < 0 ? L.length : at;
+  L.splice(at, 0, c);
+  s.lastIdx = at; s.lastOk = ok;
+  if (ok) {
+    s.streak++; s.correct++;
+    const gained = 10 + Math.min(s.streak - 1, 5) * 2;
+    s.score += gained;
+    s.feedback = { ok, gained };
+  } else {
+    s.streak = 0; s.lives--;
+    s.feedback = { ok };
+  }
+  render();
+  document.querySelector(".ev.new-ok, .ev.new-bad")?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  $("next")?.focus({ preventScroll: true });
+}
+
+function next() {
+  s.feedback = null; s.lastIdx = -1;
+  if (s.lives <= 0 || !s.deck.length) {
+    s.over = true;
+    if (s.score > best) { best = s.score; try { localStorage.setItem("wwd-best", best); } catch (_) {} }
+  } else {
+    s.current = s.deck.pop();
+  }
+  render(true);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function esc(t) { return t.replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch])); }
+
+function render(fresh) {
+  $("score").textContent = s.score;
+  $("streak").textContent = s.streak;
+  $("lives").innerHTML = [0, 1, 2].map(i => `<span class="${i < s.lives ? "" : "gone"}">♥</span>`).join("");
+  $("lives").setAttribute("aria-label", `${s.lives} von 3 Leben`);
+
+  const d = $("draw");
+  if (s.over) {
+    const rank = RANKS.filter(r => s.correct >= r[0]).pop();
+    const won = s.lives > 0;
+    d.innerHTML = `<div class="over">
+      <h2>${won ? "Alle Karten geschafft!" : "Spiel vorbei"}</h2>
+      <div class="big">${s.score}</div>
+      <p><strong>${rank[1]}</strong> · ${s.correct} Ereignisse richtig eingeordnet</p>
+      <p>${rank[2]}</p>
+      <p class="hint">Bestwert: ${best} Punkte</p>
+      <button class="btn" id="again">Neues Spiel</button>
+    </div>`;
+    $("again").onclick = newGame;
+  } else if (s.feedback) {
+    const f = s.feedback, c = s.current;
+    d.innerHTML = `<div class="feedback ${f.ok ? "ok" : "bad"}">
+      <h2>${f.ok ? `Richtig! +${f.gained} Punkte` : `Leider falsch – es war ${fmtYear(c)}`}</h2>
+      <p><strong>${fmtYear(c)}:</strong> ${esc(c.f)}</p>
+      <div class="row">
+        <span class="hint">${s.lives <= 0 ? "Keine Leben mehr." : `Noch ${s.deck.length} Karten im Stapel.`}</span>
+        <button class="btn" id="next">${s.lives <= 0 || !s.deck.length ? "Ergebnis ansehen" : "Nächste Karte"}</button>
+      </div>
+    </div>`;
+    $("next").onclick = next;
+  } else {
+    d.innerHTML = `<div class="drawcard${fresh ? " pop" : ""}">
+      <small>Wann war das?</small>
+      <strong>${esc(s.current.t)}</strong>
+    </div>`;
+  }
+
+  const locked = !!s.feedback || s.over;
+  const tl = $("timeline");
+  let html = "";
+  const gap = (i) => {
+    const L = s.line;
+    const label = i === 0 ? `vor ${fmtYear(L[0])}` : i === L.length ? `nach ${fmtYear(L[L.length - 1])}` : `zwischen ${fmtYear(L[i - 1])} und ${fmtYear(L[i])}`;
+    return `<li><button class="gap" data-i="${i}" ${locked ? "disabled" : ""} aria-label="Hier einordnen: ${label}">＋ hier einordnen</button></li>`;
+  };
+  s.line.forEach((e, i) => {
+    html += gap(i);
+    const era = eraOf(e.y);
+    const cls = i === s.lastIdx ? (s.lastOk ? " new-ok" : " new-bad") : "";
+    html += `<li class="ev${cls}" style="--era:var(${era.v})">
+      <span class="y">${fmtYear(e)}</span><span class="t">${esc(e.t)}</span><span class="era">${era.name}</span></li>`;
+  });
+  html += gap(s.line.length);
+  tl.innerHTML = html;
+}
+
+$("timeline").addEventListener("click", ev => {
+  const b = ev.target.closest(".gap");
+  if (b && !b.disabled) place(+b.dataset.i);
+});
+document.addEventListener("keydown", ev => {
+  if (ev.key === "Enter" && s.feedback && document.activeElement?.id !== "next") { ev.preventDefault(); next(); }
+});
+
+newGame();
+</script>
