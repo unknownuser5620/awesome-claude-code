@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shop-Millionär-Rechner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an honest money tool for a would-be shop founder
+   IDEA an atlas plate charting the route from first sale to the 1-million line
+   PICTURE live chart: monthly revenue bars, cumulative profit climbing toward the 1 Mio. line
+   COLOUR deep sea #0a2540 ground, sky #8fd3ff, white, signal pink #ff5c8a
+   TYPE Hanken Grotesk 300 very large + Hanken Grotesk
+   LAYOUT laptop: title strip, then inputs left / verdict + chart right; phone: title, chart, controls */
+:root{color-scheme:dark;--bg:#0a2540;--deep:#071a2f;--ink:#f3f8ff;--mute:#9fb6cf;--sky:#8fd3ff;--pink:#ff5c8a;--line:#1f4468;--panel:#0d2d4d}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:300;font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+h2{font-weight:600;font-size:24px;line-height:1.2;margin:0 0 12px;letter-spacing:-.01em}
+.lede{color:var(--mute);max-width:66ch;margin:0}
+.grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;margin-top:28px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.presets button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.presets button:hover{border-color:var(--sky)}
+.presets button[aria-pressed=true]{background:var(--sky);color:var(--deep);border-color:var(--sky);font-weight:600}
+button:focus-visible,input:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.f{margin-bottom:16px}
+.f label{display:flex;justify-content:space-between;gap:10px;font-size:15px;color:var(--mute)}
+.f label b{color:var(--ink);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:44px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--line);border-radius:2px}
+input[type=range]::-moz-range-track{height:4px;background:var(--line);border-radius:2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--sky);margin-top:-9px;border:3px solid var(--bg)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--sky);border:3px solid var(--bg)}
+.hint{font-size:13px;color:var(--mute);margin:-6px 0 0}
+.verdict{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:18px;margin-bottom:14px}
+.big{font-weight:300;font-size:clamp(34px,5vw,56px);line-height:1;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.big.pink{color:var(--pink)}.big.sky{color:var(--sky)}
+.cap{font-size:14px;color:var(--mute);margin-top:6px}
+.say{font-size:17px;margin:0 0 14px;max-width:70ch}
+.fig{position:relative;min-height:360px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:14px "Hanken Grotesk",system-ui,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.strip{background:var(--deep)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.three p{color:var(--mute);margin:0}
+.num{font-size:28px;font-weight:600;color:var(--ink);display:block;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th{color:var(--mute);font-weight:400}
+th:first-child,td:first-child{text-align:left}
+tr.hit td{color:var(--pink)}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 36px;margin:0;padding:0;list-style:none}
+.steps li{border-top:1px solid var(--line);padding-top:12px}
+.steps b{display:block;font-size:17px}
+.steps span{color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.result{order:-1}.three,.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.fig{min-height:280px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Bringt dich dein Shop in 12 Monaten zur ersten Million?</h1>
+<p class="lede">Stell Startumsatz, Wachstum und Marge ein. Der Rechner zeigt dir, wie viel Gewinn nach einem Jahr wirklich übrig bleibt und wie viele Besucher und Bestellungen du dafür brauchst.</p>
+
+<div class="grid">
+<section class="panel" aria-label="Eingaben">
+  <div class="presets" id="presets"></div>
+  <div id="fields"></div>
+</section>
+
+<section class="result">
+  <div class="verdict">
+    <div><div class="big pink" id="vProfit">–</div><div class="cap">Gewinn nach 12 Monaten</div></div>
+    <div><div class="big sky" id="vRev">–</div><div class="cap">Umsatz nach 12 Monaten</div></div>
+  </div>
+  <p class="say" id="say"></p>
+  <div class="fig" id="fig"><svg id="chart" role="img" aria-label="Monatsumsatz und kumulierter Gewinn"></svg></div>
+  <div class="legend">
+    <span><i style="background:var(--sky)"></i>Umsatz pro Monat</span>
+    <span><i style="background:var(--pink)"></i>Gewinn kumuliert</span>
+    <span><i style="background:transparent;border-top:2px dashed var(--ink);height:0"></i>Ziel 1 Mio. € Gewinn</span>
+  </div>
+</section>
+</div>
+</div></header>
+
+<section class="band strip"><div class="wrap">
+<h2>Was du im Zielmonat brauchst</h2>
+<div class="three">
+  <p><span class="num" id="kVis">–</span>Besucher im letzten Monat, bei deiner Conversion-Rate</p>
+  <p><span class="num" id="kOrd">–</span>Bestellungen im letzten Monat, etwa <span id="kDay">–</span> pro Tag</p>
+  <p><span class="num" id="kNeed">–</span>monatliches Wachstum, das du für 1 Mio. € Gewinn bräuchtest</p>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Monat für Monat</h2>
+<div class="scroll"><table>
+<thead><tr><th>Monat</th><th>Umsatz</th><th>Gewinn</th><th>Gewinn kumuliert</th><th>Besucher</th><th>Bestellungen</th></tr></thead>
+<tbody id="rows"></tbody>
+</table></div>
+</div></section>
+
+<section class="band strip"><div class="wrap">
+<h2>Mein Vorschlag für die nächsten 90 Tage</h2>
+<ul class="steps">
+  <li><b>1. Produkt mit Marge wählen</b><span>Rohmarge über 60 %, Warenkorb über 40 €. Darunter fressen Werbung und Versand den Gewinn auf.</span></li>
+  <li><b>2. Nachfrage testen, bevor du Ware kaufst</b><span>Landingpage plus 300–500 € Anzeigenbudget. Erst wenn Leute kaufen oder sich eintragen, wird bestellt.</span></li>
+  <li><b>3. Einen Kanal meistern</b><span>TikTok, Meta-Ads oder SEO. Einer reicht für den Anfang. Kosten pro Kauf messen, bevor du skalierst.</span></li>
+  <li><b>4. Wiederkäufer aufbauen</b><span>E-Mail-Liste ab Tag 1. Stammkunden kosten keine Werbung und heben die Marge.</span></li>
+</ul>
+<p class="note">Richtwerte (etwa): Conversion-Rate im Onlinehandel 1–3 %, Nettomarge 5–20 %. Das sind typische Branchenspannen, keine Zusagen. Die Vorlagen links sind Beispielwerte.</p>
+</div></section>
+
+<script>
+{
+const F=[
+ {id:'start',l:'Umsatz im ersten Monat',min:1000,max:200000,step:1000,fmt:v=>eur(v)},
+ {id:'g',l:'Wachstum pro Monat',min:0,max:50,step:1,fmt:v=>v+' %'},
+ {id:'m',l:'Nettomarge (nach allen Kosten)',min:1,max:40,step:1,fmt:v=>v+' %',hint:'Typisch im Onlinehandel: etwa 5–20 %'},
+ {id:'aov',l:'Durchschnittlicher Warenkorb',min:10,max:300,step:5,fmt:v=>eur(v)},
+ {id:'cr',l:'Conversion-Rate',min:0.5,max:6,step:0.1,fmt:v=>v.toFixed(1).replace('.',',')+' %',hint:'Typisch: etwa 1–3 %'}
+];
+const P={
+ 'Dein Ziel':{start:100000,g:0,m:20,aov:50,cr:2},
+ 'Typischer Start':{start:3000,g:15,m:12,aov:45,cr:1.8},
+ 'Starkes erstes Jahr':{start:10000,g:25,m:20,aov:60,cr:2.5}
+};
+let st={...P['Dein Ziel']},cur='Dein Ziel';
+try{const s=JSON.parse(localStorage.getItem('mrech')||'null');if(s&&s.st){st=s.st;cur=s.cur}}catch(e){}
+
+function eur(v){
+ if(v>=1e6)return(v/1e6).toFixed(v>=1e7?1:2).replace('.',',')+' Mio. €';
+ return Math.round(v).toLocaleString('de-DE')+' €';
+}
+function n(v){return Math.round(v).toLocaleString('de-DE')}
+function calc(s){
+ const r=[];let cum=0;
+ for(let i=0;i<12;i++){const rev=s.start*Math.pow(1+s.g/100,i),p=rev*s.m/100;cum+=p;const ord=rev/s.aov;r.push({i:i+1,rev,p,cum,ord,vis:ord/(s.cr/100)})}
+ return r;
+}
+function needG(s){
+ let lo=0,hi=5;
+ if(calc({...s,g:0}).at(-1).cum>=1e6)return 0;
+ for(let k=0;k<60;k++){const mid=(lo+hi)/2;calc({...s,g:mid*100}).at(-1).cum>=1e6?hi=mid:lo=mid}
+ return hi*100;
+}
+
+const $=id=>document.getElementById(id);
+$('presets').innerHTML=Object.keys(P).map(k=>`<button type="button" data-p="${k}">${k}</button>`).join('');
+$('fields').innerHTML=F.map(f=>`<div class="f"><label for="${f.id}">${f.l}<b id="o_${f.id}"></b></label><input type="range" id="${f.id}" min="${f.min}" max="${f.max}" step="${f.step}">${f.hint?`<p class="hint">${f.hint}</p>`:''}</div>`).join('');
+
+const svg=$('chart');
+let rows=[];
+function draw(){
+ const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+ const narrow=W<520,L=narrow?52:72,R=12,T=14,B=30,iw=W-L-R,ih=H-T-B;
+ const max=Math.max(1.1e6,...rows.map(r=>r.cum),...rows.map(r=>r.rev))*1.05;
+ const y=v=>T+ih-v/max*ih,bw=iw/12;
+ const stepRaw=max/4,mag=Math.pow(10,Math.floor(Math.log10(stepRaw))),step=Math.ceil(stepRaw/mag)*mag;
+ let o='';
+ for(let v=0;v<=max;v+=step){o+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${y(v)+5}" text-anchor="end">${v>=1e6?(v/1e6).toLocaleString('de-DE')+' Mio':v/1e3+'k'}</text>`}
+ rows.forEach((r,i)=>{const x=L+i*bw+bw*.18,h=T+ih-y(r.rev);o+=`<rect x="${x}" y="${y(r.rev)}" width="${bw*.64}" height="${Math.max(h,1)}" rx="2" fill="var(--sky)" opacity=".85"/>`;if(!narrow||i%2===0)o+=`<text x="${L+i*bw+bw/2}" y="${H-8}" text-anchor="middle">${narrow?r.i:'M'+r.i}</text>`});
+ o+=`<line x1="${L}" x2="${W-R}" y1="${y(1e6)}" y2="${y(1e6)}" stroke="var(--ink)" stroke-dasharray="6 5" stroke-width="1.5"/><text x="${L+8}" y="${y(1e6)-8}" style="fill:var(--ink)">1 Mio. € Gewinn</text>`;
+ const pts=rows.map((r,i)=>`${L+i*bw+bw/2},${y(r.cum)}`).join(' ');
+ o+=`<polygon points="${L+bw/2},${y(0)} ${pts} ${L+11.5*bw},${y(0)}" fill="var(--pink)" opacity=".18"/><polyline points="${pts}" fill="none" stroke="var(--pink)" stroke-width="3" stroke-linejoin="round"/>`;
+ const last=rows[11],lx=L+11.5*bw;
+ o+=`<circle cx="${lx}" cy="${y(last.cum)}" r="5" fill="var(--pink)"/><text x="${lx-10}" y="${y(last.cum)-12}" text-anchor="end" style="fill:var(--pink)">${eur(last.cum)}</text>`;
+ svg.innerHTML=o;
+}
+const ro=new ResizeObserver(draw);ro.observe($('fig'));
+
+function render(){
+ F.forEach(f=>{$(f.id).value=st[f.id];$('o_'+f.id).textContent=f.fmt(+st[f.id])});
+ document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===cur));
+ rows=calc(st);
+ const last=rows[11],tot=rows.reduce((a,r)=>a+r.rev,0),hit=rows.find(r=>r.cum>=1e6),hit100=rows.find(r=>r.rev>=1e5);
+ $('vProfit').textContent=eur(last.cum);
+ $('vRev').textContent=eur(tot);
+ let s;
+ if(hit)s=`Mit diesen Werten knackst du die Million Gewinn in Monat ${hit.i}. Dafür brauchst du am Ende ${n(last.vis)} Besucher im Monat. Prüf ehrlich, ob du diesen Traffic bezahlen oder aufbauen kannst.`;
+ else s=`Mit diesen Werten fehlen dir nach 12 Monaten noch ${eur(1e6-last.cum)} bis zur Million. `+(hit100?`100.000 € Monatsumsatz hast du ab Monat ${hit100.i}. `:`100.000 € Monatsumsatz erreichst du im ersten Jahr nicht. `)+`Bei ${st.m} % Marge bräuchtest du rund ${eur(1e6/(st.m/100))} Jahresumsatz für eine Million Gewinn.`;
+ $('say').textContent=s;
+ $('kVis').textContent=n(last.vis);
+ $('kOrd').textContent=n(last.ord);
+ $('kDay').textContent=n(last.ord/30);
+ const g=needG(st);$('kNeed').textContent=g>=499?'über 500 %':g.toFixed(0)+' %';
+ $('rows').innerHTML=rows.map(r=>`<tr class="${r.cum>=1e6?'hit':''}"><td>Monat ${r.i}</td><td>${eur(r.rev)}</td><td>${eur(r.p)}</td><td>${eur(r.cum)}</td><td>${n(r.vis)}</td><td>${n(r.ord)}</td></tr>`).join('');
+ draw();
+ try{localStorage.setItem('mrech',JSON.stringify({st,cur}))}catch(e){}
+}
+document.addEventListener('input',e=>{if(F.some(f=>f.id===e.target.id)){st[e.target.id]=+e.target.value;cur='';render()}});
+$('presets').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;cur=b.dataset.p;st={...P[cur]};render()});
+render();
+}
+</script>
+</body>
+</html>
