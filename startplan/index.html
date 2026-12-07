@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Digitalprodukt-Startplan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a coach's workbook for someone starting with no money
+   IDEA a printed planner: pick what you like, get a product idea, tick off 30 days
+   PICTURE three large idea cards that rebuild live as interests and skills are picked
+   COLOUR deep sea #0a2540 ground, sky #8fd3ff, white, signal pink #ff5c8a
+   TYPE Hanken Grotesk 300 very large + Hanken Grotesk
+   LAYOUT laptop: title, then picker left / idea cards right; plan in four week columns; phone: stacked */
+:root{color-scheme:dark;--bg:#0a2540;--deep:#071a2f;--ink:#f3f8ff;--mute:#a3b9d1;--sky:#8fd3ff;--pink:#ff5c8a;--line:#1f4468;--panel:#0d2d4d}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:300;font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+h2{font-weight:600;font-size:24px;line-height:1.2;margin:0 0 12px}
+h3{font-size:17px;margin:0 0 8px;font-weight:600}
+.lede{color:var(--mute);max-width:66ch;margin:0}
+.grid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px;margin-top:28px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chips button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.chips button:hover{border-color:var(--sky)}
+.chips button[aria-pressed=true]{background:var(--sky);color:var(--deep);border-color:var(--sky);font-weight:600}
+button:focus-visible,input:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.small{font-size:13px;color:var(--mute);margin:0}
+.ideas{display:grid;gap:16px}
+.idea{background:var(--ink);color:var(--deep);border-radius:14px;padding:22px 24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:start}
+.idea .t{font-size:clamp(20px,2.4vw,26px);font-weight:800;line-height:1.15;letter-spacing:-.01em}
+.idea .p{font-size:clamp(26px,3vw,34px);font-weight:300;white-space:nowrap;color:#c2185b;text-align:right}
+.idea .d{grid-column:1/-1;color:#2f4a66;font-size:15px}
+.idea .tags{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.idea .tags span{font-size:13px;background:#e2eefb;border-radius:12px;padding:2px 10px}
+.empty{border:1px dashed var(--line);border-radius:14px;padding:28px;color:var(--mute)}
+.meter{display:flex;align-items:center;gap:16px;margin:0 0 20px}
+.bar{flex:1;height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--pink);width:0;transition:width .4s}
+.meter b{font-size:28px;font-weight:300;white-space:nowrap;font-variant-numeric:tabular-nums}
+.weeks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.week{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.week h3 span{display:block;font-size:13px;font-weight:400;color:var(--mute)}
+.task{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);cursor:pointer;font-size:15px}
+.task input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--pink);flex:none}
+.task.done span{color:var(--mute);text-decoration:line-through}
+.strip{background:var(--deep)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.three p{color:var(--mute);margin:0}
+.num{font-size:28px;font-weight:600;color:var(--ink);display:block;white-space:nowrap}
+.reset{font:inherit;font-size:14px;background:none;border:1px solid var(--line);color:var(--mute);border-radius:22px;min-height:44px;padding:0 14px;cursor:pointer}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+@media(max-width:980px){.weeks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.three{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.weeks{grid-template-columns:minmax(0,1fr)}.idea{grid-template-columns:minmax(0,1fr)}.idea .p{text-align:left}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Dein erstes digitales Produkt in 30 Tagen</h1>
+<p class="lede">Ohne Startkapital, ohne Lager, ohne Versand. Wähl aus, was dich interessiert und was du kannst. Darunter siehst du passende Produktideen und einen Plan zum Abhaken.</p>
+
+<div class="grid">
+<section class="panel" aria-label="Auswahl">
+  <h3>Was interessiert dich?</h3>
+  <div class="chips" id="ints"></div>
+  <h3>Was kannst du oder willst du lernen?</h3>
+  <div class="chips" id="skills"></div>
+  <p class="small">Vorausgewählt ist eine Beispielauswahl. Klick einfach um.</p>
+</section>
+<section aria-label="Produktideen">
+  <div class="ideas" id="ideas"></div>
+</section>
+</div>
+</div></header>
+
+<section class="band strip"><div class="wrap">
+<h2>Was du realistisch erwarten kannst</h2>
+<div class="three">
+  <p><span class="num">0 €</span>Startkosten, wenn du kostenlose Tools nutzt (Canva, Google Docs) und auf Plattformen verkaufst, die erst beim Verkauf eine Gebühr nehmen.</p>
+  <p><span class="num">4–12 Wochen</span>bis zum ersten Verkauf ist normal. Manche Ideen verkaufen sich nie. Dann testest du die nächste.</p>
+  <p><span class="num">50–500 €</span>im Monat sind ein gutes erstes Ziel. Mehr kommt erst mit mehreren Produkten und einem Publikum, das dir folgt.</p>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="row"><h2 style="margin:0">Dein 30-Tage-Plan</h2><button class="reset" id="reset" type="button">Häkchen zurücksetzen</button></div>
+<div class="meter"><div class="bar"><i id="fill"></i></div><b id="pct">0 %</b></div>
+<div class="weeks" id="weeks"></div>
+<p class="small" style="margin-top:18px">Rechtliches in Kürze (etwa, keine Rechtsberatung): Wer regelmäßig verkauft, meldet ein Gewerbe an, kostet je nach Stadt etwa 20–60 €. Als Kleinunternehmer musst du bis 25.000 € Umsatz im Vorjahr keine Umsatzsteuer ausweisen. Einkommen gehört trotzdem in die Steuererklärung. Unter 18 brauchst du die Zustimmung deiner Eltern.</p>
+</div></section>
+
+<script>
+{
+const INT={
+ 'Fitness':{topic:'Trainingsplan für zu Hause',who:'Anfänger ohne Fitnessstudio'},
+ 'Kochen':{topic:'Wochen-Essensplan mit Einkaufsliste',who:'Leute, die günstig und schnell kochen wollen'},
+ 'Geld sparen':{topic:'Budget- und Spar-Tracker',who:'Azubis, Studis und alle mit knappem Konto'},
+ 'Gaming':{topic:'Setup- und Streaming-Starterpaket',who:'Leute, die mit Twitch oder YouTube anfangen'},
+ 'Schule & Lernen':{topic:'Lern- und Prüfungsplaner',who:'Schüler und Studis vor Prüfungen'},
+ 'Haustiere':{topic:'Welpen- oder Katzen-Starterguide',who:'Neue Tierbesitzer'},
+ 'Mode & Beauty':{topic:'Capsule-Wardrobe- oder Pflegeroutine-Guide',who:'Leute, die weniger kaufen und besser aussehen wollen'},
+ 'Reisen':{topic:'Packliste und Reiseplaner',who:'Rucksack- und Städtereisende'},
+ 'Handy & Technik':{topic:'Anleitung „Handy einrichten und schützen“',who:'Eltern und Großeltern'}
+};
+const SK={
+ 'Canva & Design':{fmt:'Druckbarer Planer',tag:'PDF-Vorlage',price:'7–12 €',where:'Etsy'},
+ 'Schreiben':{fmt:'Kompakter E-Book-Guide',tag:'E-Book, 20–40 Seiten',price:'9–19 €',where:'Payhip oder Gumroad'},
+ 'Videos & TikTok':{fmt:'Mini-Videokurs',tag:'5–8 kurze Videos',price:'19–39 €',where:'Gumroad oder Payhip'},
+ 'Excel & Tabellen':{fmt:'Fertige Tabellen-Vorlage',tag:'Google Sheets / Excel',price:'5–15 €',where:'Etsy oder Gumroad'},
+ 'Erklären & Ordnen':{fmt:'Checklisten-Paket',tag:'Checklisten als PDF',price:'5–9 €',where:'Etsy'}
+};
+const PLAN=[
+ ['Woche 1','Idee finden',['Eine Idee aus der Liste oben auswählen','10 ähnliche Produkte auf Etsy oder Gumroad ansehen und Preise notieren','5 Bewertungen der Konkurrenz lesen: Was fehlt den Käufern?','Zielgruppe in einem Satz aufschreiben']],
+ ['Woche 2','Produkt bauen',['Gliederung oder Seitenliste erstellen','Erste Version mit Canva oder Google Docs bauen','2–3 Bekannte testen lassen und Feedback einholen','Verbesserungen einbauen und als PDF exportieren']],
+ ['Woche 3','Online stellen',['Gewerbe anmelden, wenn du verkaufen willst','Konto bei Etsy, Payhip oder Gumroad anlegen','3 Vorschaubilder und einen klaren Titel erstellen','Produktbeschreibung schreiben und veröffentlichen']],
+ ['Woche 4','Erste Käufer finden',['TikTok- oder Instagram-Konto zum Thema anlegen','5 kurze Videos posten, die ein Problem deiner Zielgruppe lösen','In 2 passenden Foren oder Gruppen hilfreich antworten','Zahlen ansehen: Aufrufe, Klicks, Verkäufe. Was ändere ich?']]
+];
+const DEF={i:['Geld sparen','Fitness'],s:['Canva & Design'],d:[]};
+let st=JSON.parse(JSON.stringify(DEF));
+try{const v=JSON.parse(localStorage.getItem('startplan')||'null');if(v&&v.i)st=v}catch(e){}
+const save=()=>{try{localStorage.setItem('startplan',JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function chips(el,obj,key){
+ el.innerHTML=Object.keys(obj).map(k=>`<button type="button" data-k="${esc(k)}" aria-pressed="${st[key].includes(k)}">${esc(k)}</button>`).join('');
+}
+function ideas(){
+ const out=[];
+ st.i.forEach(i=>st.s.forEach(s=>out.push({i,s})));
+ if(!out.length){$('ideas').innerHTML='<div class="empty">Wähl links mindestens ein Interesse und eine Fähigkeit aus. Dann erscheinen hier deine Produktideen.</div>';return}
+ $('ideas').innerHTML=out.slice(0,4).map(({i,s})=>{const a=INT[i],b=SK[s];return `<article class="idea"><div class="t">${esc(b.fmt)}: ${esc(a.topic)}</div><div class="p">${esc(b.price)}</div><div class="d">Für ${esc(a.who)}. Verkaufen über ${esc(b.where)}.</div><div class="tags"><span>${esc(b.tag)}</span><span>0 € Startkosten</span><span>${esc(i)}</span></div></article>`}).join('')+(out.length>4?`<p class="small">Und ${out.length-4} weitere Kombinationen. Weniger auswählen macht die Liste schärfer.</p>`:'');
+}
+function plan(){
+ let n=0,done=0;
+ $('weeks').innerHTML=PLAN.map(([w,t,tasks])=>`<div class="week"><h3>${w}<span>${t}</span></h3>${tasks.map(x=>{const id='t'+(n++);const c=st.d.includes(id);if(c)done++;return `<label class="task${c?' done':''}"><input type="checkbox" id="${id}"${c?' checked':''}><span>${esc(x)}</span></label>`}).join('')}</div>`).join('');
+ const p=Math.round(done/n*100);$('fill').style.width=p+'%';$('pct').textContent=p+' %';
+}
+function render(){chips($('ints'),INT,'i');chips($('skills'),SK,'s');ideas();plan();save()}
+function toggle(key,k){const a=st[key];const ix=a.indexOf(k);ix<0?a.push(k):a.splice(ix,1);render()}
+$('ints').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)toggle('i',b.dataset.k)});
+$('skills').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)toggle('s',b.dataset.k)});
+$('weeks').addEventListener('change',e=>{const id=e.target.id;if(!id)return;const ix=st.d.indexOf(id);e.target.checked?(ix<0&&st.d.push(id)):(ix>=0&&st.d.splice(ix,1));plan();save()});
+$('reset').addEventListener('click',()=>{st.d=[];plan();save()});
+render();
+}
+</script>
+</body>
+</html>
