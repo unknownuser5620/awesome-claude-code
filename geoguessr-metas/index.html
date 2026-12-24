@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>GeoGuessr Länder-Metas</title>
+<meta name="claude:search" content="Lern-App für GeoGuessr auf Deutsch: Woran erkennt man die 125 Länder mit Street View? Gezeichnete Straßenszenen zeigen Leitpfosten, Kennzeichen, Strommasten, Linien, Schilder und das Google-Auto. Dazu ein Finder, der aus Hinweisen passende Länder nennt, ein Quiz, ein Ländervergleich und Spickzettel. Auch bekannt als Meta-Guide oder Country Tips.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Overpass:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<claude-header class="top">
+  <a class="brand" href="#laender"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="6" fill="#fff"/><path d="M7 5h7l7 9-7 9H7l7-9z" fill="#d3222a"/></svg><span>Länder-Metas</span></a>
+  <nav class="tabs" aria-label="Bereiche">
+    <a href="#laender"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 5c5-3 8 3 14 0v9c-6 3-9-3-14 0"/></svg><span>Länder</span></a>
+    <a href="#finder"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Finder</span></a>
+    <a href="#training"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c4.500-5 7-8.500 7-12A7 7 0 0 0 5 9c0 3.500 2.500 7 7 12z"/><path d="M9.200 9.200l2 2 3.600-3.800"/></svg><span>Training</span></a>
+    <a href="#vergleich"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6v14H4zM14 5h6v14h-6zM6 9h2M16 9h2M6 12.500h2M16 12.500h2"/></svg><span>Vergleich</span></a>
+    <a href="#spickzettel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9.500 10h6M9.500 13.500h6M9.500 17h4"/></svg><span>Spickzettel</span></a>
+  </nav>
+  <button class="seek" id="seek" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Land suchen</span></button>
+</claude-header>
+
+<main>
+  <section class="view" data-view="laender" hidden>
+    <div class="stage" id="land-stage">
+      <div class="gantry" id="land-sign">
+        <button type="button" class="step" id="land-prev" aria-label="Vorheriges Land"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="town" id="land-pick"><i id="land-flag"></i><span><h1 id="land-name"></h1><small id="land-sub"></small></span></button>
+        <button type="button" class="step" id="land-next" aria-label="Nächstes Land"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="picture" id="land-scene"></div>
+    </div>
+    <div class="band"><div class="wide" id="land-body"></div></div>
+    <div class="band road" id="land-mix"></div>
+    <div class="band"><div class="wide">
+      <div class="head"><h2>Alle Länder mit Street View</h2><div class="chips" id="world-region" role="group" aria-label="Karte eingrenzen"></div></div>
+      <div class="world" id="world-map"></div>
+      <div id="world-list"></div>
+    </div></div>
+  </section>
+
+  <section class="view" data-view="finder" hidden>
+    <div class="stage" id="find-stage">
+      <div class="gantry quiz"><div class="town"><span><h1>Welches Land ist das?</h1><small id="find-count" aria-live="polite"></small></span></div></div>
+      <div class="picture" id="find-scene"></div>
+    </div>
+    <div class="band"><div class="wide finder">
+      <div class="clues" id="find-clues"></div>
+      <div class="work">
+        <form class="word" id="find-form"><label for="find-text">Wort, Buchstaben, Internet-Endung oder Vorwahl vom Schild</label><div class="field"><input id="find-text" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="z. B. ulica, ø, .co.za, +254"><button type="button" class="ghostbtn" id="find-wipe" hidden>Löschen</button></div><p id="find-hit" class="note" aria-live="polite"></p></form>
+        <div>
+          <div id="find-options"></div>
+          <div class="jump"><a class="btn" href="#find-out" id="find-jump">Ergebnis ansehen</a></div>
+        </div>
+      </div>
+      <aside class="out" id="find-out"></aside>
+    </div></div>
+  </section>
+
+  <section class="view" data-view="training" hidden>
+    <div class="stage" id="quiz-stage"></div>
+    <div class="band"><div class="wide" id="quiz-body"></div></div>
+    <div class="band road"><div class="wide" id="quiz-progress"></div></div>
+  </section>
+
+  <section class="view" data-view="vergleich" hidden>
+    <div class="band"><div class="wide" id="cmp-body"></div></div>
+  </section>
+
+  <section class="view" data-view="spickzettel" hidden>
+    <div class="band"><div class="wide" id="sheet-body"></div></div>
+  </section>
+</main>
+
+<footer class="band road foot"><div class="wide">
+  <div>
+    <h2>Fair spielen</h2>
+    <p>Diese App ist zum Lernen und für die Analyse nach der Runde gedacht. In laufenden Runden verbieten die GeoGuessr-Regeln Hilfe von außen, also auch diese Seite. <a href="https://www.geoguessr.com/community-rules">Community-Regeln lesen</a></p>
+  </div>
+  <div>
+    <h2>Woher die Angaben stammen</h2>
+    <p>Zusammengetragen im Dezember 2026 aus <a href="https://geohints.com/">GeoHints</a>, <a href="https://geotips.net/">GeoTips</a>, <a href="https://virtualstreets.org/">Virtual Streets</a> und Wikipedia (<a href="https://en.wikipedia.org/wiki/Comparison_of_European_road_signs">Verkehrszeichen</a>, <a href="https://en.wikipedia.org/wiki/Google_Street_View_coverage">Street-View-Abdeckung</a>). Karte: Natural Earth. Flaggen: flag-icons. Zum Weiterlernen mit echten Fotos: <a href="https://www.plonkit.net/">Plonk It</a>.</p>
+  </div>
+  <div>
+    <h2>Gut zu wissen</h2>
+    <p>Alle Szenen sind schematische Zeichnungen und zeigen den typischen Fall. Straßen, Regionen und neue Aufnahmen können abweichen. Die Seite ist inoffiziell und gehört nicht zu GeoGuessr oder Google.</p>
+  </div>
+</div></footer>
+
+<dialog id="picker" aria-labelledby="picker-title">
+  <div class="pick-head"><h2 id="picker-title">Land wählen</h2><button type="button" class="step" id="picker-close" aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <input id="picker-text" type="search" autocomplete="off" spellcheck="false" placeholder="Name, Endung oder Vorwahl" aria-label="Land suchen">
+  <div class="chips" id="picker-region" role="group" aria-label="Region"></div>
+  <div class="pick-list" id="picker-list"></div>
+</dialog>
+
+<script src="data/europe.js"></script>
+<script src="data/africa.js"></script>
+<script src="data/asia.js"></script>
+<script src="data/americas.js"></script>
+<script src="data/oceania.js"></script>
+<script src="data/extras.js"></script>
+<script src="data/world.js"></script>
+<script src="parts.js"></script>
+<script src="clues.js"></script>
+<script src="scene.js"></script>
+<script src="art.js"></script>
+<script src="labels.js"></script>
+<script src="app.js"></script>
+<script src="finder.js"></script>
+<script src="training.js"></script>
+<script src="lists.js"></script>
+<script>App.boot();</script>
+</body>
+</html>
