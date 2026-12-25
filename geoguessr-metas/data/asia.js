@@ -2,9 +2,9 @@
 (window.COUNTRIES ||= []).push(
   {
     id: 'jp', name: 'Japan', region: 'as', lat: [24, 45.6], side: 'l', lang: 'ja', tld: '.jp', tel: '+81',
-    plate: { f: 'white yellow?', r: 'white yellow?', fg: '#1d6b3f', strip: 'none', shape: 'short', text: '34-10', top: '袖ケ浦 500', sub2: 'ゆ' },
+    plate: { f: 'white yellow?', r: 'white yellow?', strip: 'none', shape: 'short' },
     line: { c: 'white yellow?', e: 'white' }, bollard: 'jp', pole: 'round', polemark: 'stripes', warn: 'dy', chev: 'yk', stop: '止まれ',
-    dir: 'blue', sign: '仙台|Sendai; 古川|Furukawa', road: '4', car: 'low', gen: '1 2 3 4 low small', land: 'japan', feat: 'mountains hills forest city coast',
+    dir: 'blue', car: 'low', gen: '1 2 3 4 low small', feat: 'mountains hills forest city coast',
     tips: [
       'Stoppschild ist ein rotes, auf der Spitze stehendes Dreieck mit 止まれ.',
       'Niedrige Kamera: Mauern und Autos wirken höher als sonst.',
@@ -21,9 +21,9 @@
   },
   {
     id: 'kr', name: 'Südkorea', region: 'as', lat: [33.1, 38.6], side: 'r', lang: 'ko', tld: '.kr', tel: '+82',
-    plate: { f: 'white yellow?', r: 'white yellow?', strip: 'none', shape: 'short long', text: '12가 3456' },
+    plate: { f: 'white yellow?', r: 'white yellow?', strip: 'none', shape: 'short long' },
     line: { c: 'yellow', e: 'white' }, bollard: 'kr', pole: 'round', polemark: 'stripes', warn: 'ty', chev: 'yk', stop: '정지|STOP',
-    dir: 'green', sign: '원주|Wonju; 강릉|Gangneung', road: '42', car: '', gen: '2 3', land: 'japan', feat: 'mountains hills forest city',
+    dir: 'green', car: '', gen: '2 3', feat: 'mountains hills forest city',
     tips: [
       'Schrift aus Kreisen, Strichen und Kästchen (Hangul), zum Beispiel 정지.',
       'Gelbe Warndreiecke mit rotem Rand.',
@@ -40,9 +40,9 @@
   },
   {
     id: 'tw', name: 'Taiwan', region: 'as', lat: [21.9, 25.3], side: 'r', lang: 'zh-Hant', tld: '.tw', tel: '+886',
-    plate: { f: 'white', r: 'white', strip: 'none', shape: 'short', text: '9155-UZ' },
+    plate: { f: 'white', r: 'white', strip: 'none', shape: 'short' },
     line: { c: 'yellow', e: 'white' }, bollard: '', pole: 'round', polemark: 'stripes', warn: 'tw', chev: 'yk', stop: '停',
-    dir: 'green', sign: '花蓮|Hualien; 玉里|Yuli', road: '9', car: 'blur', gen: '2 3 4', land: 'japan', feat: 'mountains city tropic coast',
+    dir: 'green', car: 'blur', gen: '2 3 4', feat: 'mountains city tropic coast',
     tips: [
       'Spiralförmige gelb-schwarze Streifen an Betonmasten.',
       'Traditionelle chinesische Schriftzeichen und Rechtsverkehr.',
@@ -61,9 +61,9 @@
   },
   {
     id: 'hk', name: 'Hongkong', region: 'as', lat: [22.2, 22.6], side: 'l', lang: 'zh-Hant en', tld: '.hk', tel: '+852',
-    plate: { f: 'white', r: 'yellow', strip: 'none', shape: 'long', text: 'AB 1234' },
+    plate: { f: 'white', r: 'yellow', strip: 'none', shape: 'long' },
     line: { c: 'white', e: 'white yellow?' }, bollard: '', pole: 'wood', warn: 'tw', chev: 'kw', stop: '停|STOP',
-    dir: 'blue', sign: '沙田|Sha Tin; 大埔|Tai Po', road: '9', car: '', gen: '2 3 4', land: 'bigcity', feat: 'city mountains coast tropic',
+    dir: 'blue', car: '', gen: '2 3 4', feat: 'city mountains coast tropic',
     tips: [
       'Zweisprachige Schilder in britischem Stil: Englisch und traditionelles Chinesisch.',
       'Kennzeichen vorn weiß, hinten gelb.',
@@ -80,9 +80,9 @@
   },
   {
     id: 'mo', name: 'Macau', region: 'as', lat: [22.1, 22.3], side: 'l', lang: 'zh-Hant pt', tld: '.mo', tel: '+853',
-    plate: { f: 'black', r: 'black', fg: '#fff', strip: 'none', shape: 'long', text: 'MA-12-34' },
+    plate: { f: 'black', r: 'black', strip: 'none', shape: 'long' },
     line: { c: '', e: '' }, bollard: '', pole: '', warn: 'tw', chev: 'yk', stop: '停',
-    dir: '', sign: '氹仔|Taipa; 路環|Coloane', car: '', gen: '2', land: 'bigcity', feat: 'city coast tropic',
+    dir: '', car: '', gen: '2', feat: 'city coast tropic',
     tips: [
       'Straßennamen auf weiß-blauen Kacheln, Portugiesisch und Chinesisch.',
       'Schwarze Kennzeichen mit weißer Schrift.',
@@ -94,9 +94,9 @@
   },
   {
     id: 'cn', name: 'China', region: 'as', lat: [18.2, 53.5], side: 'r', lang: 'zh-Hans', tld: '.cn', tel: '+86', cov: 'uncommon',
-    plate: { f: 'blue', r: 'blue', fg: '#fff', strip: 'none', shape: 'long', text: '鲁B·12345' },
+    plate: { f: 'blue', r: 'blue', strip: 'none', shape: 'long' },
     line: { c: 'yellow', e: 'white' }, bollard: '', pole: '', warn: 'cn', chev: '', stop: '停',
-    dir: '', sign: '北京|Beijing; 上海|Shanghai', car: 'trekker', gen: '', land: 'bigcity', feat: 'city mountains',
+    dir: '', car: 'trekker', gen: '', feat: 'city mountains',
     tips: [
       'Nur wenige Aufnahmen zu Fuß, vor allem an Sehenswürdigkeiten.',
       'Vereinfachte Schriftzeichen, zum Beispiel 车 statt 車.',
@@ -108,9 +108,9 @@
   },
   {
     id: 'mn', name: 'Mongolei', region: 'as', lat: [41.6, 52.1], side: 'r', lang: 'mn', tld: '.mn', tel: '+976',
-    plate: { f: 'white', r: 'white', strip: 'none', shape: 'long', text: '1234 УБА', mark: 'redsymbol' },
+    plate: { f: 'white', r: 'white', strip: 'none', shape: 'long', mark: 'redsymbol' },
     line: { c: 'white', e: 'white' }, bollard: '', pole: 'wood', warn: '', chev: 'rw', stop: 'ЗОГС',
-    dir: 'blue', sign: 'Дархан; Эрдэнэт', road: 'А04', car: 'tent snorkel', gen: '3 4', land: 'steppe', feat: 'steppe treeless hills mountains desert',
+    dir: 'blue', car: 'tent snorkel', gen: '3 4', feat: 'steppe treeless hills mountains desert',
     tips: [
       'Zelte und Gepäck auf dem Dach des Google-Autos, dazu ein Schnorchel.',
       'Baumlose Steppe mit weißen Jurten und Viehherden.',
@@ -127,9 +127,9 @@
   },
   {
     id: 'kz', name: 'Kasachstan', region: 'as', lat: [40.6, 55.4], side: 'r', lang: 'kk ru', tld: '.kz', tel: '+7',
-    plate: { f: 'white', r: 'white', strip: 'none', shape: 'long', text: '573 ABX', mark: 'kzflag', right: '15' },
+    plate: { f: 'white', r: 'white', strip: 'none', shape: 'long', mark: 'kzflag' },
     line: { c: 'white', e: 'white yellow?' }, bollard: '', pole: 'double wood', polebase: 'concrete', warn: 'tw', chev: 'rw# yk?', stop: 'STOP',
-    dir: 'blue', sign: 'Қарағанды|Karaganda; Балқаш|Balqash', road: 'М-36', car: 'pickup', gen: '4', land: 'steppe', feat: 'steppe flat treeless desert',
+    dir: 'blue', car: 'pickup', gen: '4', feat: 'steppe flat treeless desert',
     tips: [
       'Endlose leere Steppe, nur Gen-4-Bilder.',
       'Holzmasten auf Betonfüßen, oft in H- oder A-Form.',
@@ -146,9 +146,9 @@
   },
   {
     id: 'kg', name: 'Kirgisistan', alt: 'Kirgistan', region: 'as', lat: [39.2, 43.3], side: 'r', lang: 'ky ru', tld: '.kg', tel: '+996',
-    plate: { f: 'white', r: 'white', strip: 'red', shape: 'long', code: 'KG', text: '01 123 ABC' },
+    plate: { f: 'white', r: 'white', strip: 'red', shape: 'long' },
     line: { c: 'white', e: 'white' }, bollard: '', pole: 'metal', warn: 'tw', chev: 'rw#', stop: 'STOP',
-    dir: 'blue', sign: 'Нарын|Naryn; Ош|Osh', road: 'М-41', car: 'rack', gen: '3', land: 'pamir', feat: 'mountains steppe treeless snow',
+    dir: 'blue', car: 'rack', gen: '3', feat: 'mountains steppe treeless snow',
     tips: [
       'Dachträger des Google-Autos auf fast allen Bildern.',
       'Kennzeichen mit rotem Feld und Flagge links.',
@@ -165,9 +165,9 @@
   },
   {
     id: 'in', name: 'Indien', region: 'as', lat: [6.8, 35.5], side: 'l', lang: 'hi en bn ta te kn ml gu pa mr', tld: '.in', tel: '+91',
-    plate: { f: 'white yellow?', r: 'white yellow?', strip: 'none', shape: 'long', code: 'IND', text: 'KA04MV0036', mark: 'ind' },
+    plate: { f: 'white yellow?', r: 'white yellow?', strip: 'none', shape: 'long', mark: 'ind' },
     line: { c: 'white', e: 'white yellow?' }, bollard: '', pole: 'square metal', warn: 'tw', chev: 'yk', stop: 'STOP',
-    dir: 'green', sign: 'मैसूर|Mysuru; Bengaluru', road: 'NH 275', car: 'smudge', gen: '3 bad small', land: 'dryfield', feat: 'flat savanna city hills',
+    dir: 'green', car: 'smudge', gen: '3 bad small', feat: 'flat savanna city hills',
     tips: [
       'Großer runder Fleck unter der Kamera auf den unscharfen Bildern.',
       'Je nach Bundesstaat andere Schrift, Englisch steht fast immer dabei.',
@@ -184,9 +184,9 @@
   },
   {
     id: 'bd', name: 'Bangladesch', region: 'as', lat: [20.6, 26.6], side: 'l', lang: 'bn en', tld: '.bd', tel: '+880',
-    plate: { f: 'white', r: 'white', strip: 'none', shape: 'short', text: '১২-৮৬৯১', top: 'ঢাকা মেট্রো-খ' },
+    plate: { f: 'white', r: 'white', strip: 'none', shape: 'short' },
     line: { c: 'white', e: 'white' }, bollard: 'bd', pole: 'wood metal', warn: 'tw', chev: 'kw', stop: '-',
-    dir: 'green', sign: 'ঢাকা|Dhaka; কুমিল্লা|Cumilla', road: 'N1', car: '', gen: '3 4 bad', land: 'rice', feat: 'flat tropic rice',
+    dir: 'green', car: '', gen: '3 4 bad', feat: 'flat tropic rice',
     tips: [
       'Stoppschild ohne jeden Text: nur ein rotes Achteck.',
       'Schrift mit waagerechtem Balken oben und vielen spitzen Dreiecken.',
@@ -202,9 +202,9 @@
   },
   {
     id: 'lk', name: 'Sri Lanka', region: 'as', lat: [5.9, 9.9], side: 'l', lang: 'si ta en', tld: '.lk', tel: '+94',
-    plate: { f: 'white', r: 'yellow', strip: 'none', shape: 'long', text: 'WP ND-8740' },
+    plate: { f: 'white', r: 'yellow', strip: 'none', shape: 'long' },
     line: { c: 'white', e: 'white yellow?' }, bollard: '', pole: 'square', warn: 'dy', chev: 'wr', stop: 'නවතින්න|STOP',
-    dir: 'green white', sign: 'මහනුවර|Kandy; මාතලේ|Matale', road: 'A9', car: 'low', gen: '3 4 low bad', land: 'tropic', feat: 'tropic hills flat palms',
+    dir: 'green white', car: 'low', gen: '3 4 low bad', feat: 'tropic hills flat palms',
     tips: [
       'Schilderpfosten schwarz-weiß geringelt.',
       'Runde, verschnörkelte Schrift (Singhalesisch), dazu Tamil und Englisch.',
@@ -221,9 +221,9 @@
   },
   {
     id: 'np', name: 'Nepal', region: 'as', lat: [26.3, 30.5], side: 'l', lang: 'ne en', tld: '.np', tel: '+977',
-    plate: { f: 'red white?', r: 'red white?', fg: '#fff', strip: 'none', shape: 'short', text: 'बा १२ च ३४५६' },
+    plate: { f: 'red white?', r: 'red white?', strip: 'none', shape: 'short' },
     line: { c: 'white', e: 'yellow' }, bollard: '', pole: 'metal', warn: 'tw', chev: 'kw', stop: '-',
-    dir: '', sign: 'काठमाडौं|Kathmandu; पोखरा|Pokhara', road: 'H04', car: 'trekker', gen: 'bad', land: 'himalaya', feat: 'mountains hills rice',
+    dir: '', car: 'trekker', gen: 'bad', feat: 'mountains hills rice',
     tips: [
       'Rote Kennzeichen mit weißer Schrift.',
       'Schrift mit Querbalken oben, auch die Ziffern.',
@@ -238,9 +238,9 @@
   },
   {
     id: 'bt', name: 'Bhutan', region: 'as', lat: [26.7, 28.4], side: 'l', lang: 'dz en', tld: '.bt', tel: '+975',
-    plate: { f: 'red', r: 'red', fg: '#fff', strip: 'none', shape: 'long', text: 'BP-2-A7662' },
+    plate: { f: 'red', r: 'red', strip: 'none', shape: 'long' },
     line: { c: 'white', e: 'white' }, bollard: '', pole: 'metal', warn: 'tw', chev: '', stop: 'STOP',
-    dir: '', sign: 'སྤུ་ན་ཁ|Punakha; Thimphu', road: '1', car: '', gen: '3', land: 'himalaya', feat: 'mountains forest hills',
+    dir: 'green?', car: '', gen: '3', feat: 'mountains forest hills',
     tips: [
       'Rote Kennzeichen mit lateinischer Schrift, meist BP am Anfang.',
       'Alle Häuser mit bemalten Holzfenstern und flach geneigten Dächern.',
@@ -252,9 +252,9 @@
   },
   {
     id: 'pk', name: 'Pakistan', region: 'as', lat: [23.7, 37], side: 'l', lang: 'ur en', tld: '.pk', tel: '+92', cov: 'uncommon',
-    plate: { f: 'white yellow?', r: 'white yellow?', strip: 'none', shape: 'short', text: 'LER-20 1234', top: 'PUNJAB' },
+    plate: { f: 'white yellow?', r: 'white yellow?', strip: 'none', shape: 'short' },
     line: { c: '', e: '' }, bollard: '', pole: '', warn: '', chev: '', stop: '',
-    dir: '', sign: 'لاہور|Lahore; Islamabad', car: 'trekker', gen: '3', land: 'dryfield', feat: 'flat city mountains',
+    dir: '', car: 'trekker', gen: '3', feat: 'flat city mountains',
     tips: [
       'Nur wenige Aufnahmen, vor allem in Parks und an Sehenswürdigkeiten.',
       'Arabische Buchstaben in schräg fallender Schreibweise (Urdu), daneben Englisch.',
@@ -265,9 +265,9 @@
   },
   {
     id: 'th', name: 'Thailand', region: 'as', lat: [5.6, 20.5], side: 'l', lang: 'th', tld: '.th', tel: '+66',
-    plate: { f: 'white', r: 'white', strip: 'none', shape: 'short', text: 'กค 9535', sub: 'กรุงเทพมหานคร' },
+    plate: { f: 'white', r: 'white', strip: 'none', shape: 'short' },
     line: { c: 'yellow', e: 'white' }, bollard: 'th', pole: 'square', polemark: 'yellow', warn: 'dy', chev: 'yk', stop: 'หยุด',
-    dir: 'green', sign: 'ลำปาง|Lampang; ตาก|Tak', road: '1', car: '', gen: '3 4 small', land: 'tropic', feat: 'flat tropic hills rice palms',
+    dir: 'green', car: '', gen: '3 4 small', feat: 'flat tropic hills rice palms',
     tips: [
       'Schrift mit kleinen Kringeln an fast jedem Buchstaben, ohne Wortabstände.',
       'Gelbe Mittellinie bei Linksverkehr.',
@@ -285,9 +285,9 @@
   },
   {
     id: 'kh', name: 'Kambodscha', region: 'as', lat: [10, 14.7], side: 'r', lang: 'km', tld: '.kh', tel: '+855',
-    plate: { f: 'white', r: 'white', fg: '#2348a0', strip: 'none', shape: 'short', text: '3A-1851', sub: 'PHNOM PENH', top: 'កម្ពុជា' },
+    plate: { f: 'white', r: 'white', strip: 'none', shape: 'short' },
     line: { c: 'yellow', e: 'white' }, bollard: 'kh', pole: 'round', warn: 'dy', chev: 'ky', stop: 'ឈប់|STOP',
-    dir: 'green blue', sign: 'បាត់ដំបង|Battambang; ពោធិ៍សាត់|Pursat', road: '5', car: '', gen: '3 bad', land: 'rice', feat: 'flat tropic rice palms',
+    dir: 'green blue', car: '', gen: '3 bad', feat: 'flat tropic rice palms',
     tips: [
       'Schrift mit spitzen Häkchen auf fast jedem Zeichen (Khmer).',
       'Kennzeichen mit blauer Schrift und rotem Ortsnamen darunter.',
@@ -303,9 +303,9 @@
   },
   {
     id: 'la', name: 'Laos', region: 'as', lat: [13.9, 22.5], side: 'r', lang: 'lo', tld: '.la', tel: '+856',
-    plate: { f: 'yellow', r: 'yellow', strip: 'none', shape: 'short', text: 'ກກ 5555', top: 'ນະຄອນຫຼວງ' },
+    plate: { f: 'yellow', r: 'yellow', strip: 'none', shape: 'short' },
     line: { c: 'white', e: 'white' }, bollard: 'la', pole: 'square', warn: 'tw', chev: 'yk', stop: 'ຢຸດ',
-    dir: 'blue', sign: 'ວັງວຽງ|Vangvieng; ຫຼວງພະບາງ|Luangphabang', road: '13', car: '', gen: '3', land: 'karst', feat: 'hills mountains tropic rice',
+    dir: 'blue', car: '', gen: '3', feat: 'hills mountains tropic rice',
     tips: [
       'Gelbe Kennzeichen vorn und hinten.',
       'Runde, weiche Schrift ohne die feinen Kringel der Nachbarschrift.',
@@ -321,9 +321,9 @@
   },
   {
     id: 'vn', name: 'Vietnam', region: 'as', lat: [8.6, 23.4], side: 'r', lang: 'vi', tld: '.vn', tel: '+84',
-    plate: { f: 'white', r: 'white', strip: 'none', shape: 'long', text: '15A-000.01' },
+    plate: { f: 'white', r: 'white', strip: 'none', shape: 'long' },
     line: { c: 'white yellow?', e: 'white' }, bollard: 'vn', pole: 'round', polemark: 'cables', warn: 'ty', chev: 'yk rw', stop: 'STOP',
-    dir: 'blue', sign: 'Hải Phòng; Hải Dương', road: 'QL.5', car: '', gen: '3 4 bad', land: 'rice', feat: 'flat tropic rice hills',
+    dir: 'blue', car: '', gen: '3 4 bad', feat: 'flat tropic rice hills',
     tips: [
       'Lateinische Schrift mit doppelten Akzenten wie ế, ộ oder ườ; Straße heißt đường.',
       'Kantige Betonpfosten mit roter Spitze.',
@@ -342,9 +342,9 @@
   },
   {
     id: 'my', name: 'Malaysia', region: 'as', lat: [0.9, 7.4], side: 'l', lang: 'ms en zh-Hans ta', tld: '.my', tel: '+60',
-    plate: { f: 'black', r: 'black', fg: '#fff', strip: 'none', shape: 'long', text: 'PFQ 5217' },
+    plate: { f: 'black', r: 'black', strip: 'none', shape: 'long' },
     line: { c: 'white', e: 'white yellow?' }, bollard: 'my', pole: 'round metal', warn: 'dy', chev: 'yk', stop: 'BERHENTI',
-    dir: 'blue', sign: 'Kuantan; Temerloh', road: '2', car: '', gen: '3 4', land: 'tropic', feat: 'tropic hills flat palms',
+    dir: 'blue', car: '', gen: '3 4', feat: 'tropic hills flat palms',
     tips: [
       'Stoppschild mit BERHENTI.',
       'Schwarze Kennzeichen: Buchstaben, dann Ziffern.',
@@ -362,9 +362,9 @@
   },
   {
     id: 'sg', name: 'Singapur', region: 'as', lat: [1.2, 1.5], side: 'l', lang: 'en zh-Hans ms ta', tld: '.sg', tel: '+65',
-    plate: { f: 'black white?', r: 'black yellow?', fg: '#fff', strip: 'none', shape: 'long', text: 'SBA 1234A' },
+    plate: { f: 'black white?', r: 'black yellow?', strip: 'none', shape: 'long' },
     line: { c: 'white', e: 'yellow white' }, bollard: '', pole: 'metal', warn: 'tw', chev: 'yk', stop: 'STOP',
-    dir: 'green', sign: 'Woodlands; Bukit Timah', road: 'PIE', car: '', gen: '2 3 4', land: 'bigcity', feat: 'city tropic flat',
+    dir: 'green', car: '', gen: '2 3 4', feat: 'city tropic flat',
     tips: [
       'Sehr sauber und grün, breite Straßen unter großen Regenbäumen.',
       'Nummerierte Wohnblöcke, die Zahl steht groß an der Hauswand.',
@@ -380,9 +380,9 @@
   },
   {
     id: 'id', name: 'Indonesien', region: 'as', lat: [-11, 6], side: 'l', lang: 'id', tld: '.id', tel: '+62',
-    plate: { f: 'black white?', r: 'black white?', fg: '#fff', strip: 'none', shape: 'long', text: 'B 1234 ABC', sub: '07·27' },
+    plate: { f: 'black white?', r: 'black white?', strip: 'none', shape: 'long' },
     line: { c: 'white yellow?', e: 'white' }, bollard: '', pole: 'metal round', warn: 'dy', chev: 'yk', stop: 'STOP',
-    dir: 'green', sign: 'Solo; Yogyakarta', road: '15', car: '', gen: '3 4', land: 'rice', feat: 'tropic rice hills volcanic flat palms',
+    dir: 'green', car: '', gen: '3 4', feat: 'tropic rice hills volcanic flat palms',
     tips: [
       'Kennzeichen in drei Gruppen, darunter klein das Ablaufdatum; seit 2022 weiß statt schwarz.',
       'Motorräder haben auch vorn ein Kennzeichen.',
@@ -400,9 +400,9 @@
   },
   {
     id: 'ph', name: 'Philippinen', region: 'as', lat: [4.6, 21.1], side: 'r', lang: 'en tl', tld: '.ph', tel: '+63',
-    plate: { f: 'white yellow?', r: 'white yellow?', strip: 'none', shape: 'short', text: 'AAA 4890', sub: 'REGION IV' },
+    plate: { f: 'white yellow?', r: 'white yellow?', strip: 'none', shape: 'short' },
     line: { c: 'white yellow?', e: 'white' }, bollard: '', pole: 'wood metal round', warn: 'tw', chev: 'wr kw#', stop: 'STOP',
-    dir: 'green', sign: 'Manila; Baguio', road: '1', car: '', gen: '3 4', land: 'tropic', feat: 'tropic mountains hills coast palms',
+    dir: 'green', car: '', gen: '3 4', feat: 'tropic mountains hills coast palms',
     tips: [
       'Rechtsverkehr und englische Schilder in den Tropen.',
       'Jeepneys: lang gestreckte, bunt bemalte Busse; dazu Motorräder mit Beiwagen.',
@@ -419,9 +419,9 @@
   },
   {
     id: 'il', name: 'Israel', region: 'as', lat: [29.5, 33.3], side: 'r', lang: 'he ar en', tld: '.il', tel: '+972',
-    plate: { f: 'yellow', r: 'yellow', strip: 'blue', shape: 'long', code: 'IL', text: '12-345-90' },
+    plate: { f: 'yellow', r: 'yellow', strip: 'blue', shape: 'long' },
     line: { c: 'white', e: 'yellow' }, bollard: '', pole: 'lattice round', warn: 'tw', chev: 'wk#', stop: 'hand',
-    dir: 'green blue', sign: 'חיפה|حيفا|Haifa; עכו|عكا|Acre', road: '4', car: '', gen: '3 4', land: 'med', feat: 'med desert hills city',
+    dir: 'green blue', car: '', gen: '3 4', feat: 'med desert hills city',
     tips: [
       'Stoppschild zeigt eine weiße Hand statt Text.',
       'Gelbe Kennzeichen, nur Ziffern, mit blauem Streifen links.',
@@ -438,9 +438,9 @@
   },
   {
     id: 'ps', name: 'Palästina', alt: 'Westjordanland', region: 'as', lat: [31.2, 32.6], side: 'r', lang: 'ar en', tld: '.ps', tel: '+970',
-    plate: { f: 'white yellow?', r: 'white yellow?', fg: '#1b7a45', strip: 'none', shape: 'long', text: '6.0184-96', mark: 'ps' },
+    plate: { f: 'white yellow?', r: 'white yellow?', strip: 'none', shape: 'long', mark: 'ps' },
     line: { c: 'white', e: 'yellow' }, bollard: '', pole: 'wood', warn: 'tw', chev: '', stop: 'hand',
-    dir: '', sign: 'نابلس|Nablus; رام الله|Ramallah', road: '60', car: 'follow', gen: '3', land: 'levant', feat: 'hills med city',
+    dir: '', car: 'follow', gen: '3', feat: 'hills med city',
     tips: [
       'Kennzeichen mit grüner Schrift auf Weiß, dazwischen auch gelbe.',
       'Fast alle Schilder auf Arabisch, viele zusätzlich auf Englisch.',
@@ -453,9 +453,9 @@
   },
   {
     id: 'jo', name: 'Jordanien', region: 'as', lat: [29.2, 33.4], side: 'r', lang: 'ar en', tld: '.jo', tel: '+962',
-    plate: { f: 'white', r: 'white', strip: 'none', shape: 'long', text: '10-61492', mark: 'arab' },
+    plate: { f: 'white', r: 'white', strip: 'none', shape: 'long', mark: 'arab' },
     line: { c: 'white', e: 'yellow' }, bollard: '', pole: 'metal lattice', warn: 'tw', chev: 'wr', stop: 'قف',
-    dir: 'blue', sign: 'الكرك|Al Karak; العقبة|Aqaba', road: '35', car: '', gen: '3', land: 'levant', feat: 'desert hills treeless',
+    dir: 'blue', car: '', gen: '3', feat: 'desert hills treeless',
     tips: [
       'Schwarz-weiß geringelte Schilderpfosten.',
       'Kurvenpfeile rot auf weiß.',
@@ -472,9 +472,9 @@
   },
   {
     id: 'lb', name: 'Libanon', region: 'as', lat: [33.1, 34.7], side: 'r', lang: 'ar fr en', tld: '.lb', tel: '+961',
-    plate: { f: 'white', r: 'white', strip: 'blue', shape: 'long', code: 'LB', text: 'A 123456' },
+    plate: { f: 'white', r: 'white', strip: 'blue', shape: 'long' },
     line: { c: 'yellow', e: 'white' }, bollard: '', pole: 'lattice', warn: 'tw', chev: 'bw', stop: 'STOP',
-    dir: '', sign: 'طرابلس|Tripoli; زحلة|Zahle', car: '', gen: 'bad', land: 'levant', feat: 'mountains med coast city',
+    dir: '', car: '', gen: 'bad', feat: 'mountains med coast city',
     tips: [
       'Nur unscharfe Bad-Cam-Bilder.',
       'Arabisch, Französisch und Englisch bunt gemischt.',
@@ -491,9 +491,9 @@
   },
   {
     id: 'ae', name: 'Vereinigte Arabische Emirate', alt: 'VAE Dubai Abu Dhabi', region: 'as', lat: [22.6, 26.1], side: 'r', lang: 'ar en', tld: '.ae', tel: '+971',
-    plate: { f: 'white', r: 'white', strip: 'none', shape: 'long short', text: 'B 12345', mark: 'dubai' },
+    plate: { f: 'white', r: 'white', strip: 'none', shape: 'long short', mark: 'dubai' },
     line: { c: 'white', e: 'yellow' }, bollard: '', pole: 'wood', warn: 'tw', chev: 'wr kw#', stop: 'قف|STOP',
-    dir: 'green blue', sign: 'العين|Al Ain; حتا|Hatta', road: 'E 66', car: '', gen: '3 4', land: 'gulf', feat: 'desert flat city treeless',
+    dir: 'green blue', car: '', gen: '3 4', feat: 'desert flat city treeless',
     tips: [
       'Breite, neue Straßen mit gelben Randlinien.',
       'Verzierte Straßenlaternen, in jeder Stadt anders.',
@@ -509,9 +509,9 @@
   },
   {
     id: 'om', name: 'Oman', region: 'as', lat: [16.6, 26.4], side: 'r', lang: 'ar en', tld: '.om', tel: '+968',
-    plate: { f: 'yellow', r: 'yellow', strip: 'none', shape: 'long', text: '4517 B M', mark: 'arab' },
+    plate: { f: 'yellow', r: 'yellow', strip: 'none', shape: 'long', mark: 'arab' },
     line: { c: 'white', e: 'yellow' }, bollard: '', pole: 'wood', warn: 'tw', chev: 'yk', stop: 'قف',
-    dir: 'blue', sign: 'نزوى|Nizwa; صور|Sur', road: '15', car: 'white pickup ant-m', gen: '4', land: 'rockdesert', feat: 'desert mountains treeless',
+    dir: 'blue', car: 'white pickup ant-m', gen: '4', feat: 'desert mountains treeless',
     tips: [
       'Gelbe Kennzeichen.',
       'Weißer Pickup mit Antenne ist unten im Bild.',
@@ -528,9 +528,9 @@
   },
   {
     id: 'qa', name: 'Katar', region: 'as', lat: [24.5, 26.2], side: 'r', lang: 'ar en', tld: '.qa', tel: '+974',
-    plate: { f: 'white', r: 'white', strip: 'maroon', shape: 'long', code: 'قطر', text: '123456' },
+    plate: { f: 'white', r: 'white', strip: 'maroon', shape: 'long' },
     line: { c: 'white yellow?', e: 'white' }, bollard: 'qa', pole: 'metal', warn: 'tw', chev: 'ky bw#', stop: 'قف',
-    dir: 'blue', sign: 'الخور|Al Khor; الدوحة|Doha', road: '1', car: 'low pickup ant-m', gen: '4', land: 'gulf', feat: 'desert flat city treeless',
+    dir: 'blue', car: 'low pickup ant-m', gen: '4', feat: 'desert flat city treeless',
     tips: [
       'Kennzeichen mit weinrotem Streifen links.',
       'Niedrige Kamera, unten ein Pickup mit Antenne.',

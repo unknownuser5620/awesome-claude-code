@@ -2,9 +2,9 @@
 (window.COUNTRIES ||= []).push(
   {
     id: 'au', name: 'Australien', region: 'oc', lat: [-43.6, -10.7], side: 'l', lang: 'en', tld: '.au', tel: '+61',
-    plate: { f: 'white yellow?', r: 'white yellow?', strip: 'none', shape: 'mid', text: '1NC 1QD', sub: 'VICTORIA' },
+    plate: { f: 'white yellow?', r: 'white yellow?', strip: 'none', shape: 'mid' },
     line: { c: 'white yellow?', e: 'white' }, bollard: 'au', pole: 'wood metal', warn: 'dy', chev: 'yk kw', stop: 'STOP',
-    dir: 'green', sign: 'Mildura; Ouyen', road: 'B220', car: '', gen: '1 2 3 4 small', land: 'outback', feat: 'flat desert forest coast hills redsoil',
+    dir: 'green', car: '', gen: '1 2 3 4 small', feat: 'flat desert forest coast hills redsoil',
     tips: [
       'Flache weiße Leitpfosten mit hohem rotem Reflektor.',
       'Gelbe Rauten mit Känguru oder Koala.',
@@ -22,9 +22,9 @@
   },
   {
     id: 'nz', name: 'Neuseeland', region: 'oc', lat: [-47.3, -34.4], side: 'l', lang: 'en mi', tld: '.nz', tel: '+64',
-    plate: { f: 'white', r: 'white', strip: 'none', shape: 'mid', text: 'DMN112' },
+    plate: { f: 'white', r: 'white', strip: 'none', shape: 'mid' },
     line: { c: 'white yellow?', e: 'white' }, bollard: 'nz', pole: 'wood holed', warn: 'dy', chev: 'yk kw#', stop: 'STOP',
-    dir: 'green', sign: 'Taupō; Rotorua', road: '5', car: '', gen: '1 2 3 4', land: 'kiwi', feat: 'hills mountains coast forest',
+    dir: 'green', car: '', gen: '1 2 3 4', feat: 'hills mountains coast forest',
     tips: [
       'Runde weiße Leitpfosten mit breitem rotem Band kurz unter der Spitze.',
       'Weiße Mittellinie, gelb nur dort, wo Überholen verboten ist.',
@@ -42,9 +42,9 @@
   },
   {
     id: 'gu', name: 'Guam', region: 'oc', lat: [13.2, 13.7], side: 'r', lang: 'en ch', tld: '.gu', tel: '+1 671',
-    plate: { f: 'white', r: 'white', fg: '#2348a0', strip: 'none', shape: 'short', text: 'TU 250', top: 'HAFA ADAI' },
+    plate: { f: 'white', r: 'white', strip: 'none', shape: 'short' },
     line: { c: 'yellow', e: 'white' }, bollard: '', pole: 'round wood', polebase: 'whiteblue', warn: 'dy', chev: 'yk', stop: 'STOP',
-    dir: 'green', sign: 'Hagåtña; Tamuning', road: '1', car: 'ant-r ant-l', gen: '3', land: 'island', feat: 'tropic hills coast palms',
+    dir: 'green', car: 'ant-r ant-l', gen: '3', feat: 'tropic hills coast palms',
     tips: [
       'US-Schilder auf einer tropischen Insel, Rechtsverkehr.',
       'Lange Antenne vorn rechts am Google-Auto.',
@@ -60,9 +60,9 @@
   },
   {
     id: 'mp', name: 'Nördliche Marianen', alt: 'Saipan Tinian Rota', region: 'oc', lat: [14.1, 15.3], side: 'r', lang: 'en ch', tld: '.mp', tel: '+1 670',
-    plate: { f: 'white', r: 'white', fg: '#2348a0', strip: 'none', shape: 'short', text: 'ADK 563', top: 'CNMI' },
+    plate: { f: 'white', r: 'white', strip: 'none', shape: 'short' },
     line: { c: 'yellow', e: 'white' }, bollard: '', pole: 'wood', warn: 'dy', chev: '', stop: 'STOP',
-    dir: 'green', sign: 'Garapan; San Antonio', road: '30', car: 'ant-r', gen: '3', land: 'island', feat: 'tropic hills coast palms flat',
+    dir: 'green', car: 'ant-r', gen: '3', feat: 'tropic hills coast palms flat',
     tips: [
       'US-Schilder auf ruhigen Tropeninseln mit wenig Verkehr.',
       'Blaue Straßennamenschilder.',
@@ -74,9 +74,9 @@
   },
   {
     id: 'as', name: 'Amerikanisch-Samoa', region: 'oc', lat: [-14.4, -14.1], side: 'r', lang: 'en sm', tld: '.as', tel: '+1 684',
-    plate: { f: 'white', r: 'white', fg: '#2348a0', strip: 'none', shape: 'short', text: '5819', top: 'American Samoa' },
+    plate: { f: 'white', r: 'white', strip: 'none', shape: 'short' },
     line: { c: 'yellow', e: 'white' }, bollard: '', pole: 'wood', polebase: 'blue', warn: 'dy', chev: 'yk', stop: 'STOP',
-    dir: 'green', sign: 'Pago Pago; Leone', road: '1', car: 'blue pickup', gen: '3', land: 'island', feat: 'tropic mountains coast palms',
+    dir: 'green', car: 'blue pickup', gen: '3', feat: 'tropic mountains coast palms',
     tips: [
       'Pickup im Bild: blau auf der Hauptinsel, auf kleinen Inseln silber oder dunkelgrau.',
       'Holzmasten mit blauem Anstrich.',
@@ -89,9 +89,9 @@
   },
   {
     id: 'cx', name: 'Weihnachtsinsel', alt: 'Christmas Island', region: 'oc', lat: [-10.6, -10.4], side: 'l', lang: 'en ms zh-Hans', tld: '.cx', tel: '+61 8 9164',
-    plate: { f: 'yellow', r: 'yellow', fg: '#1d6b3f', strip: 'none', shape: 'mid', text: 'CI 0001' },
+    plate: { f: 'yellow', r: 'yellow', strip: 'none', shape: 'mid' },
     line: { c: 'white', e: 'white' }, bollard: 'au', pole: 'wood', warn: 'dy', chev: 'kw', stop: 'STOP',
-    dir: 'green', sign: 'Settlement; Poon Saan', car: 'pickup', gen: '3', land: 'island', feat: 'tropic coast forest',
+    dir: 'green', car: 'pickup', gen: '3', feat: 'tropic coast forest',
     tips: [
       'Schilder warnen vor roten Landkrabben, stellenweise gibt es Krabbenzäune.',
       'Kanten einer Ladefläche ragen ins Bild.',
@@ -103,9 +103,9 @@
   },
   {
     id: 'cc', name: 'Kokosinseln', alt: 'Cocos Keeling Islands', region: 'oc', lat: [-12.2, -11.8], side: 'l', lang: 'en ms', tld: '.cc', tel: '+61 8 9162', cov: 'uncommon',
-    plate: { f: 'white', r: 'white', fg: '#2348a0', strip: 'none', shape: 'mid', text: 'C 400' },
+    plate: { f: 'white', r: 'white', strip: 'none', shape: 'mid' },
     line: { c: '', e: '' }, bollard: 'au', pole: 'wood', warn: '', chev: 'kw', stop: 'STOP?',
-    dir: '', sign: 'West Island; Settlement', car: 'snorkel', gen: '3', land: 'atoll', feat: 'flat tropic coast palms',
+    dir: '', car: 'snorkel', gen: '3', feat: 'flat tropic coast palms',
     tips: [
       'Flaches Korallenatoll: Kokospalmen, weißer Sand, türkisfarbene Lagune.',
       'Schnorchel am Google-Auto.',

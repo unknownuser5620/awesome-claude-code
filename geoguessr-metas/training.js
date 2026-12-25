@@ -1,13 +1,15 @@
 // Training: drei Übungen, Wiederholung der Länder, die noch nicht sitzen, und der Lernstand je Land.
 {
   const { App, Clues, Art } = window;
-  const { $, esc, state, BY, COUNTRIES, SORTED, REGIONS, PARTS, SAME } = App;
+  const { $, esc, state, BY, COUNTRIES, REGIONS, PARTS, SAME } = App;
   const { text, low1, scripts, SCRIPTS, tokens, label } = Clues;
-  const MODES = { szene: ['Straßenszene', 'Ein Bild, vier Länder'], merkmal: ['Einzelmerkmal', 'Nur ein Schild oder Pfosten'], hinweise: ['Hinweis für Hinweis', 'Je früher erkannt, desto mehr Punkte'] };
+  const MODES = { szene: ['Straßenfoto', 'Ein Foto oder Rundblick, vier Länder'], merkmal: ['Einzelmerkmal', 'Nur ein Ausschnitt, etwa ein Schild oder Pfosten'], hinweise: ['Hinweis für Hinweis', 'Je früher erkannt, desto mehr Punkte'] };
   const Q = state.quiz;
+  const fair = (k, c) => SAME[k](c) && App.crop(k, c.id, true) >= 0 && App.twins(k, c).length < (k === 'pole' ? 14 : 60) && !(k === 'stop' && c.stop === 'STOP') && !App.dull(k, c.id);
   const pick = (list) => list[Math.floor(Math.random() * list.length)];
   const shuffle = (list) => { const a = [...list]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  const pool = () => COUNTRIES.filter((c) => (!Q.region || c.region === Q.region) && c.cov !== 'uncommon');
+  const usual = COUNTRIES.filter((c) => c.cov !== 'uncommon'), seen = usual.filter((c) => Art.fotos(c.id).length);
+  const pool = () => { const all = Q.mode === 'hinweise' ? usual : seen, near = all.filter((c) => !Q.region || c.region === Q.region); return near.length ? near : all; };
 
   // Länder, die noch nicht sitzen, kommen häufiger dran
   function draw(list) {
@@ -20,23 +22,23 @@
   const rivals = (c, list, n = 3) => shuffle(list.filter((o) => o !== c).map((o) => [near(c, o) + Math.random() * 1.6, o]).sort((x, y) => y[0] - x[0]).slice(0, n + 2)).slice(0, n).map((x) => x[1]);
 
   function make() {
-    const list = pool(), wide = list.length >= 8 ? list : COUNTRIES.filter((c) => c.cov !== 'uncommon');
+    const list = pool(), wide = list.length >= 8 ? list : usual;
     let c = draw(list), q = { mode: Q.mode, id: c.id, answer: null, step: 1 };
     if (Q.mode === 'merkmal') {
       // Merkmal suchen, das unter den Antworten nur einmal vorkommt
       for (let i = 0; i < 40; i++) {
-        const parts = shuffle(PARTS.map((p) => p[0]).filter((k) => SAME[k](c) && Art.country(k, c) && App.twins(k, c).length < 60 && !(k === 'stop' && c.stop === 'STOP')));
+        const parts = shuffle(PARTS.map((p) => p[0]).filter((k) => fair(k, c)));
         const k = parts[0];
         if (k) {
           const clue = { line: 'center' }[k] || k, mine = SAME[k](c);
           const v = Clues.first(k === 'line' ? c.line.c : c[k]).replace('#', '');
           const others = wide.filter((o) => o !== c && SAME[k](o) && SAME[k](o) !== mine && (k === 'plate' || k === 'line' || !Clues.BY_ID[clue].of(o).some((t) => t.v === v)));
-          if (others.length >= 3) { q = { ...q, id: c.id, part: k, opts: shuffle([c, ...rivals(c, others)]).map((o) => o.id) }; break; }
+          if (others.length >= 3) { q = { ...q, id: c.id, part: k, crop: App.crop(k, c.id, true), opts: shuffle([c, ...rivals(c, others)]).map((o) => o.id) }; break; }
         }
         c = draw(list);
       }
     }
-    if (Q.mode === 'szene' || (Q.mode === 'merkmal' && !q.opts)) q = { ...q, mode: 'szene', opts: shuffle([c, ...rivals(c, wide)]).map((o) => o.id) };
+    if (Q.mode === 'szene' || (Q.mode === 'merkmal' && !q.opts)) q = { ...q, id: c.id, mode: 'szene', foto: pick(Art.fotos(c.id).map((f, i) => i)), opts: shuffle([c, ...rivals(c, wide)]).map((o) => o.id) };
     Q.q = q; App.save();
   }
 
@@ -77,7 +79,7 @@
     const tips = c.tips.slice(0, 3).map((t) => t.replace(/^!/, ''));
     return `<div class="verdict" id="quiz-verdict"><div><h2>${ok ? `Richtig, ${esc(c.name)}` : `Es war ${esc(c.name)}`}</h2>
       ${other ? `<p class="lead"><b>So unterscheidest du die beiden:</b> ${esc(hint && c.mix?.[other.id] ? hint : diff[0] || '')}</p>` : ''}
-      <ul class="tips">${[...tips, ...(other ? diff.slice(hint ? 0 : 1, 2) : [])].map((t) => `<li><span>${esc(t)}</span></li>`).join('')}</ul></div>
+      ${q.mode === 'szene' ? `<p class="cred" style="margin-bottom:6px">${App.credit(Art.fotos(c.id)[q.foto])}</p>` : ''}<ul class="tips">${[...tips, ...(other ? diff.slice(hint ? 0 : 1, 2) : [])].map((t) => `<li><span>${esc(t)}</span></li>`).join('')}</ul></div>
       <div class="row"><button type="button" class="btn" id="quiz-next">Nächstes Land</button><a class="ghostbtn" href="#land-${c.id}">Zum Profil</a>${other && !other.special ? `<button type="button" class="ghostbtn" data-pair="${c.id} ${other.id}">Vergleichen</button>` : ''}</div></div>`;
   }
   const answers = () => {
@@ -87,16 +89,26 @@
   const controls = () => `<div class="head" style="margin:26px 0 0"><div class="chips" role="group" aria-label="Übung">${Object.entries(MODES).map(([k, [n]]) => `<button type="button" class="chip" data-mode="${k}" aria-pressed="${Q.mode === k}">${n}</button>`).join('')}</div>
     <label class="row" style="font-weight:600">Region <select id="quiz-region" class="chip">${[['', 'Alle'], ...Object.entries(REGIONS)].map(([k, n]) => `<option value="${k}" ${Q.region === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label></div>`;
 
+  // Beim Auflösen bleibt das Foto stehen und bekommt nur seine Beschriftungen
+  let view = null, drawn = null;
+  const tall = (w) => Math.round(Math.max(300, Math.min(620, w * (w < 700 ? 0.86 : 0.43), innerHeight - 280)));
   function stage() {
     const q = Q.q, c = BY[q.id], el = $('#quiz-stage'), done = Boolean(q.answer);
     el.classList.toggle('flatblue', q.mode !== 'szene');
     if (q.mode === 'szene') {
-      el.innerHTML = `<div class="gantry quiz"><div class="town">${done ? Art.flag(c.id) : ''}<span><h1>${done ? esc(c.name) : 'Welches Land ist das?'}</h1><small>${done ? esc(REGIONS[c.region]) : `Übung „${MODES.szene[0]}“`}</small></span></div></div><div class="picture"></div>`;
-      const full = el.clientWidth < 700 ? el.clientWidth * 0.86 : el.clientWidth * 0.41;
-      App.stage($('.picture', el), c, { height: Math.round(Math.max(300, Math.min(600, full, innerHeight - 280))), hide: !done, tags: done ? App.tagsOf(c, false) : [], keep: $('.gantry', el) });
-    } else if (q.mode === 'merkmal') {
-      const name = PARTS.find((p) => p[0] === q.part)[1], sorry = { plate: 'dieses Kennzeichen', bollard: 'diesen Leitpfosten', pole: 'diesen Strommast', line: 'diese Linien', dir: 'diese Wegweiser', chev: 'diesen Kurvenpfeil', warn: 'dieses Warnschild', stop: 'dieses Stoppschild', car: 'dieses Google-Auto' }[q.part];
-      el.innerHTML = `<div class="quizpad"><h1>${done ? `${esc(name)}: ${esc(c.name)}` : `Wo findest du ${sorry}?`}</h1><div class="single">${done || q.part !== 'plate' ? Art.country(q.part, c, { hide: !done }) : Art.country(q.part, { ...c, plate: { ...c.plate, code: '', right: '', top: '', sub: '', sub2: '', text: c.plate.text.replace(/[A-ZА-ЯÄÖÜ]/g, '▪').replace(/\d/g, '▪') } })}</div></div>`;
+      if (drawn !== q) {
+        el.innerHTML = '<div class="gantry quiz"></div><div class="picture"></div>';
+        view = App.look($('.picture', el), c, q.foto, { marks: false, toggle: false, alt: 'Straßenfoto aus dem gesuchten Land', height: tall, keep: [$('.gantry', el)] });
+        drawn = q;
+      }
+      $('.gantry', el).innerHTML = `<div class="town">${done ? Art.flag(c.id) : ''}<span><h1>${done ? esc(c.name) : 'Welches Land ist das?'}</h1><small>${done ? esc(REGIONS[c.region]) : Art.fotos(c.id)[q.foto].art === 'pano' ? 'Rundblick: ziehen zum Umsehen' : 'Achte auf Straße, Schilder und Häuser'}</small></span></div>`;
+      if (done) view.tags(Art.fotos(c.id)[q.foto].marken.map((m) => ({ ...Art.stelle(c, m), href: '' })), true);
+      return;
+    }
+    drawn = view = null;
+    if (q.mode === 'merkmal') {
+      const name = PARTS.find((p) => p[0] === q.part)[1], sorry = { plate: 'dieses Kennzeichen', bollard: 'diesen Leitpfosten', pole: 'diesen Strommast', line: 'diese Linien', dir: 'diese Wegweiser', chev: 'diesen Kurvenpfeil', warn: 'dieses Warnschild', stop: 'dieses Stoppschild' }[q.part];
+      el.innerHTML = `<div class="quizpad"><h1>${done ? `${esc(name)}: ${esc(c.name)}` : `Wo findest du ${sorry}?`}</h1><div class="single">${Art.kachel(c.id, q.crop, { name: done ? `${name} in ${c.name}` : `${name}, Land noch nicht verraten` })}</div></div>`;
     } else {
       const all = steps(c), pts = all.length - q.step + 1;
       el.innerHTML = `<div class="quizpad"><h1>${done ? esc(c.name) : 'Welches Land ist das?'}</h1><ul class="steps">${all.slice(0, done ? all.length : q.step).map((t) => `<li>${esc(t)}</li>`).join('')}${done ? '' : `<li class="next">${q.wrong?.length ? `Nicht richtig: ${esc(App.list(q.wrong.map((id) => BY[id].name)))}. ` : ''}Jetzt ${pts === 1 ? 'noch 1 Punkt' : `${pts} Punkte`} möglich.</li>`}</ul>${done ? '' : `<div class="row"><button type="button" class="btn" id="quiz-guess">Land tippen</button>${q.step < all.length ? '<button type="button" class="ghostbtn" id="quiz-more">Nächster Hinweis</button>' : '<button type="button" class="ghostbtn" id="quiz-give">Auflösen</button>'}</div>`}</div>`;
@@ -112,7 +124,8 @@
     world.region(Q.region);
   }
   function render() {
-    if (!Q.q || !BY[Q.q.id] || Q.q.mode !== Q.mode && !(Q.mode === 'merkmal' && Q.q.mode === 'szene')) make();
+    const q0 = Q.q; // Eine gemerkte Frage gilt nur weiter, wenn es ihr Bild noch gibt
+    if (!q0 || !BY[q0.id] || (q0.mode !== Q.mode && !(Q.mode === 'merkmal' && q0.mode === 'szene')) || (q0.mode === 'szene' && !Art.fotos(q0.id)[q0.foto]) || (q0.mode === 'merkmal' && !window.KACHELN[q0.id]?.[q0.crop])) make();
     stage();
     const q = Q.q, pct = Q.total ? ` (${Math.round((Q.right / Q.total) * 100)} %)` : '';
     $('#quiz-body').innerHTML = `${q.opts ? answers() : ''}${q.answer ? verdict() : ''}${controls()}
@@ -135,7 +148,7 @@
   });
   root.addEventListener('change', (e) => { if (e.target.id === 'quiz-region') { Q.region = e.target.value; Q.q = null; next(); } });
   App.views.training = {
-    show: render, size: stage,
+    show() { drawn = null; render(); }, size() { if (view) view.size(); else stage(); },
     key(e) {
       const q = Q.q;
       if (q?.opts && !q.answer && /^[1-4]$/.test(e.key)) solve(q.opts[e.key - 1]);

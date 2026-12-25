@@ -2,9 +2,9 @@
 (window.COUNTRIES ||= []).push(
   {
     id: 'us', name: 'USA', alt: 'Vereinigte Staaten Amerika', region: 'na', lat: [24.5, 71.4], side: 'r', lang: 'en es', tld: '.us', tel: '+1',
-    plate: { f: 'white', r: 'white', strip: 'none', shape: 'short', text: '7ABC 123', top: 'California', mark: 'motif' },
+    plate: { f: 'white', r: 'white', strip: 'none', shape: 'short', mark: 'motif' },
     line: { c: 'yellow', e: 'white' }, bollard: '', pole: 'wood', polemark: 'transformer', warn: 'dy', chev: 'yk wk#', stop: 'STOP',
-    dir: 'green', sign: 'Kearney; Grand Island', road: 'US 30', car: '', gen: '1 2 3 4 bad small', land: 'prairie', feat: 'flat hills mountains forest desert city coast',
+    dir: 'green', car: '', gen: '1 2 3 4 bad small', feat: 'flat hills mountains forest desert city coast',
     tips: [
       'Gelbe Mittellinie, weiße Randlinien, gelbe Rauten als Warnschilder.',
       'Tempo und Entfernungen in Meilen; auf Tempotafeln steht SPEED LIMIT.',
@@ -22,9 +22,9 @@
   },
   {
     id: 'ca', name: 'Kanada', region: 'na', lat: [41.7, 70], side: 'r', lang: 'en fr', tld: '.ca', tel: '+1',
-    plate: { f: 'white', r: 'white', fg: '#1f4f9c', strip: 'none', shape: 'short', text: 'ABCD 123', top: 'Ontario' },
+    plate: { f: 'white', r: 'white', strip: 'none', shape: 'short' },
     line: { c: 'yellow', e: 'white' }, bollard: '', pole: 'wood', polemark: 'transformer', warn: 'dy', chev: 'yk ky#', stop: 'STOP ARRÊT?',
-    dir: 'green', sign: 'Sudbury; North Bay', road: '17', car: '', gen: '1 2 3 4 small', land: 'taiga', feat: 'forest flat mountains city',
+    dir: 'green', car: '', gen: '1 2 3 4 small', feat: 'forest flat mountains city',
     tips: [
       'Sieht aus wie der südliche Nachbar, aber Tempo in km/h: MAXIMUM statt SPEED LIMIT.',
       'In Québec ist alles auf Französisch, das Stoppschild zeigt ARRÊT.',
@@ -37,9 +37,9 @@
   },
   {
     id: 'mx', name: 'Mexiko', region: 'na', lat: [14.5, 32.7], side: 'r', lang: 'es', tld: '.mx', tel: '+52',
-    plate: { f: 'white', r: 'white', strip: 'none', shape: 'short', text: 'JHK-45-27', top: 'JALISCO' },
+    plate: { f: 'white', r: 'white', strip: 'none', shape: 'short' },
     line: { c: 'yellow', e: 'white' }, bollard: 'mx', pole: 'octagonal', warn: 'dy', chev: 'yk', stop: 'ALTO',
-    dir: 'green', sign: 'Durango; Mazatlán', road: '40', car: 'ant-s', gen: '1 2 3 4 small', land: 'dryhills', feat: 'desert hills mountains city tropic',
+    dir: 'green', car: 'ant-s', gen: '1 2 3 4 small', feat: 'desert hills mountains city tropic',
     tips: [
       'Stoppschild mit ALTO.',
       'Achteckige Betonmasten.',
@@ -57,9 +57,9 @@
   },
   {
     id: 'gt', name: 'Guatemala', region: 'na', lat: [13.7, 17.8], side: 'r', lang: 'es', tld: '.gt', tel: '+502',
-    plate: { f: 'white', r: 'white', fg: '#2348a0', strip: 'none', shape: 'short', text: 'P 600DQT', sub: 'CENTRO AMERICA' },
+    plate: { f: 'white', r: 'white', strip: 'none', shape: 'short' },
     line: { c: 'yellow', e: 'white' }, bollard: '', pole: 'wood round', polebase: 'red', warn: 'dy', chev: 'yk', stop: 'ALTO',
-    dir: 'green', sign: 'Quetzaltenango; Sololá', road: 'CA-1', car: 'rack', gen: '3', land: 'andes', feat: 'mountains hills volcanic tropic',
+    dir: 'green', car: 'rack', gen: '3', feat: 'mountains hills volcanic tropic',
     tips: [
       'Dachträger des Google-Autos im Bild.',
       'Mastfüße oft rot gestrichen, manche Masten ganz grün.',
@@ -75,9 +75,9 @@
   },
   {
     id: 'cr', name: 'Costa Rica', region: 'na', lat: [8, 11.2], side: 'r', lang: 'es', tld: '.cr', tel: '+506',
-    plate: { f: 'white', r: 'white', fg: '#2348a0', strip: 'none', shape: 'short', text: 'BBB-123', sub: 'CENTROAMERICA', mark: 'crflag' },
+    plate: { f: 'white', r: 'white', strip: 'none', shape: 'short', mark: 'crflag' },
     line: { c: 'yellow', e: 'white' }, bollard: '', pole: 'round', warn: 'dy', chev: 'yk', stop: 'ALTO',
-    dir: 'green', sign: 'Liberia; Cañas', road: '1', car: 'trekker?', gen: '4', land: 'tropic', feat: 'tropic hills mountains volcanic coast',
+    dir: 'green', car: 'trekker?', gen: '4', feat: 'tropic hills mountains volcanic coast',
     tips: [
       'Stoppschild mit ALTO und nur Gen-4-Bilder.',
       'Rote Taxis mit gelbem Dreieck auf der Tür.',
@@ -93,9 +93,9 @@
   },
   {
     id: 'pa', name: 'Panama', region: 'na', lat: [7.2, 9.6], side: 'r', lang: 'es', tld: '.pa', tel: '+507',
-    plate: { f: 'none', r: 'white', strip: 'none', shape: 'short', text: '806387', top: 'PANAMÁ', mark: 'motif' },
+    plate: { f: 'none', r: 'white', strip: 'none', shape: 'short', mark: 'motif' },
     line: { c: 'yellow', e: 'white' }, bollard: '', pole: 'round wood', warn: 'dy', chev: 'yk bw#', stop: 'ALTO',
-    dir: 'green', sign: 'Penonomé; Santiago', road: '1', car: 'pickup ant-m', gen: '4', land: 'tropic', feat: 'tropic flat hills coast',
+    dir: 'green', car: 'pickup ant-m', gen: '4', feat: 'tropic flat hills coast',
     tips: [
       'Pickup mit Antenne vorn in der Mitte ist im Bild.',
       'Autos haben nur hinten ein Kennzeichen.',
@@ -111,9 +111,9 @@
   },
   {
     id: 'do', name: 'Dominikanische Republik', region: 'na', lat: [17.5, 19.9], side: 'r', lang: 'es', tld: '.do', tel: '+1 809',
-    plate: { f: 'white yellow?', r: 'white yellow?', strip: 'none', shape: 'short', text: 'A 021209', mark: 'halfyellow', sub: 'DOMINICANA' },
+    plate: { f: 'white yellow?', r: 'white yellow?', strip: 'none', shape: 'short', mark: 'halfyellow' },
     line: { c: 'yellow', e: 'white' }, bollard: '', pole: 'square round', polebase: 'yellow', warn: 'dy', chev: 'yk', stop: 'PARE',
-    dir: 'green', sign: 'Santiago; La Vega', road: '1', car: 'rack white', gen: '3', land: 'tropic', feat: 'tropic flat hills coast palms',
+    dir: 'green', car: 'rack white', gen: '3', feat: 'tropic flat hills coast palms',
     tips: [
       'Schwarze Dachträger mit Gummistreifen und ein Stück weiße Motorhaube im Bild.',
       'Stoppschild mit PARE.',
@@ -129,9 +129,9 @@
   },
   {
     id: 'pr', name: 'Puerto Rico', region: 'na', lat: [17.9, 18.6], side: 'r', lang: 'es en', tld: '.pr', tel: '+1 787',
-    plate: { f: 'none', r: 'white', fg: '#2348a0', strip: 'none', shape: 'short', text: 'HYM 004', top: 'Puerto Rico' },
+    plate: { f: 'none', r: 'white', strip: 'none', shape: 'short' },
     line: { c: 'yellow', e: 'white' }, bollard: '', pole: 'round', polebase: 'blue', warn: 'dy', chev: 'yk', stop: 'PARE',
-    dir: 'green', sign: 'Ponce; Mayagüez', road: '2', car: 'ant-r', gen: '3 small', land: 'island', feat: 'tropic hills mountains coast palms',
+    dir: 'green', car: 'ant-r', gen: '3 small', feat: 'tropic hills mountains coast palms',
     tips: [
       'Verkehrsschilder im US-Stil, aber auf Spanisch.',
       'Tempo in Meilen, Entfernungen in Kilometern.',
@@ -148,9 +148,9 @@
   },
   {
     id: 'vi', name: 'Amerikanische Jungferninseln', alt: 'US Virgin Islands', region: 'na', lat: [17.6, 18.5], side: 'l', lang: 'en', tld: '.vi', tel: '+1 340',
-    plate: { f: 'white', r: 'white', fg: '#2348a0', strip: 'none', shape: 'short', text: 'TEN 965', top: 'U.S. Virgin Islands' },
+    plate: { f: 'white', r: 'white', strip: 'none', shape: 'short' },
     line: { c: 'yellow', e: 'white' }, bollard: '', pole: 'wood', warn: 'dy', chev: 'yk', stop: 'STOP',
-    dir: 'green', sign: 'Charlotte Amalie; Red Hook', road: '38', car: 'white pickup rack', gen: '3', land: 'island', feat: 'tropic hills mountains coast palms',
+    dir: 'green', car: 'white pickup rack', gen: '3', feat: 'tropic hills mountains coast palms',
     tips: [
       'US-Schilder und Linksverkehr zugleich.',
       'Pickup mit Gestänge im Bild, je nach Insel weiß oder rot-weiß.',
@@ -162,9 +162,9 @@
   },
   {
     id: 'bm', name: 'Bermuda', region: 'na', lat: [32.2, 32.4], side: 'l', lang: 'en', tld: '.bm', tel: '+1 441',
-    plate: { f: 'white', r: 'white', strip: 'none', shape: 'long', text: '05293' },
+    plate: { f: 'white', r: 'white', strip: 'none', shape: 'long' },
     line: { c: '', e: '' }, bollard: '', pole: 'wood', warn: 'tw', chev: 'kw# rw#', stop: 'STOP',
-    dir: '', sign: 'Hamilton; St George’s', car: 'black pickup', gen: '3', land: 'island', feat: 'coast tropic hills',
+    dir: '', car: 'black pickup', gen: '3', feat: 'coast tropic hills',
     tips: [
       'Weiße, stufige Dächer auf pastellfarbenen Häusern.',
       'Front eines schwarzen Pickups im Bild.',
@@ -176,9 +176,9 @@
   },
   {
     id: 'cw', name: 'Curaçao', region: 'na', lat: [12, 12.4], side: 'r', lang: 'pap nl', tld: '.cw', tel: '+599 9',
-    plate: { f: 'white', r: 'white', fg: '#2348a0', strip: 'none', shape: 'short', text: 'L 1-52', mark: 'houses', sub: 'CURAÇAO' },
+    plate: { f: 'white', r: 'white', strip: 'none', shape: 'short', mark: 'houses' },
     line: { c: 'white', e: 'white' }, bollard: '', pole: 'wood', polebase: 'white', warn: 'tw', chev: 'wr', stop: 'STOP',
-    dir: 'blue', sign: 'Willemstad; Westpunt', car: 'black rack', gen: '3', land: 'cactus', feat: 'flat coast desert hills',
+    dir: 'blue', car: 'black rack', gen: '3', feat: 'flat coast desert hills',
     tips: [
       'Säulenkakteen und dornige Büsche, trocken und windig.',
       'Dunkle Holzmasten, die unten etwa zwei Meter weiß gestrichen sind.',
@@ -190,9 +190,9 @@
   },
   {
     id: 'gl', name: 'Grönland', region: 'na', lat: [59.8, 78], side: 'r', lang: 'kl da', tld: '.gl', tel: '+299',
-    plate: { f: 'white', r: 'white', strip: 'none', shape: 'long', text: 'GR 35 383', mark: 'redborder' },
+    plate: { f: 'white', r: 'white', strip: 'none', shape: 'long', mark: 'redborder' },
     line: { c: 'white', e: 'white' }, bollard: '', pole: 'lattice wood', warn: 'tw', chev: 'wr', stop: '',
-    dir: '', sign: 'Nuuk; Ilulissat', car: 'trekker?', gen: '3', land: 'arctic', feat: 'treeless mountains coast snow',
+    dir: '', car: 'trekker?', gen: '3', feat: 'treeless mountains coast snow',
     tips: [
       'Bunte Holzhäuser auf nacktem Fels, dahinter Eisberge und Fjorde.',
       'Baumlos, Rohre verlaufen oberirdisch zwischen den Häusern.',
@@ -205,9 +205,9 @@
   },
   {
     id: 'pm', name: 'Saint-Pierre und Miquelon', region: 'na', lat: [46.7, 47.2], side: 'r', lang: 'fr', tld: '.pm', tel: '+508',
-    plate: { f: 'white', r: 'white yellow?', strip: 'none', shape: 'long', text: 'SPM 123 A' },
+    plate: { f: 'white', r: 'white yellow?', strip: 'none', shape: 'long' },
     line: { c: '', e: '' }, bollard: '', pole: 'lattice wood', warn: '', chev: '', stop: 'STOP',
-    dir: '', sign: 'Miquelon; Langlade', car: 'atv', gen: '3', land: 'subarctic', feat: 'treeless coast hills',
+    dir: '', car: 'atv', gen: '3', feat: 'treeless coast hills',
     tips: [
       'Quad und Schatten der fahrenden Person sind im Bild.',
       'Französische Schilder vor kühler, baumarmer Atlantikküste.',
@@ -218,9 +218,9 @@
   },
   {
     id: 'br', name: 'Brasilien', region: 'sa', lat: [-33.8, 5.3], side: 'r', lang: 'pt', tld: '.br', tel: '+55',
-    plate: { f: 'white grey?', r: 'white grey?', strip: 'top none', shape: 'mid', code: 'BRASIL', text: 'AOB1C23' },
+    plate: { f: 'white grey?', r: 'white grey?', strip: 'top none', shape: 'mid' },
     line: { c: 'yellow', e: 'white' }, bollard: '', pole: 'stepped', warn: 'dy', chev: 'ky', stop: 'PARE',
-    dir: 'green', sign: 'Goiânia; Anápolis', road: 'BR-153', car: '', gen: '2 3 4 small', land: 'cerrado', feat: 'hills flat tropic redsoil city',
+    dir: 'green', car: '', gen: '2 3 4 small', feat: 'hills flat tropic redsoil city',
     tips: [
       'Betonmasten mit Kerben wie Leitersprossen, bis fast nach unten.',
       'Kurvenpfeile gelb auf schwarz.',
@@ -239,9 +239,9 @@
   },
   {
     id: 'ar', name: 'Argentinien', region: 'sa', lat: [-55, -21.8], side: 'r', lang: 'es', tld: '.ar', tel: '+54',
-    plate: { f: 'black white?', r: 'black white?', fg: '#fff', strip: 'none top?', shape: 'mid', text: 'NVZ 087', sub: 'ARGENTINA' },
+    plate: { f: 'black white?', r: 'black white?', strip: 'none top?', shape: 'mid' },
     line: { c: 'white yellow', e: 'white' }, bollard: '', pole: 'double wood', warn: 'dy', chev: 'wr bw#', stop: 'PARE',
-    dir: 'green', sign: 'Rufino; Junín', road: '7', car: 'black', gen: '3 4 small', land: 'pampa', feat: 'flat steppe mountains city',
+    dir: 'green', car: 'black', gen: '3 4 small', feat: 'flat steppe mountains city',
     tips: [
       'Schwarzes Google-Auto unten im Bild.',
       'Schwarze Kennzeichen mit weißer Schrift, neuere sind weiß mit blauem Balken oben.',
@@ -259,9 +259,9 @@
   },
   {
     id: 'uy', name: 'Uruguay', region: 'sa', lat: [-35, -30.1], side: 'r', lang: 'es', tld: '.uy', tel: '+598',
-    plate: { f: 'white', r: 'white', strip: 'none top?', shape: 'mid', text: 'LAA 2821', sub: 'URUGUAY' },
+    plate: { f: 'white', r: 'white', strip: 'none top?', shape: 'mid' },
     line: { c: 'white yellow?', e: 'white' }, bollard: 'uy', pole: 'round', polebase: 'dark', warn: 'dy', chev: 'yk', stop: 'PARE',
-    dir: 'green', sign: 'Durazno; Trinidad', road: '5', car: 'black', gen: '3 small', land: 'pampa', feat: 'flat hills coast',
+    dir: 'green', car: 'black', gen: '3 small', feat: 'flat hills coast',
     tips: [
       'Schwarzes Google-Auto wie beim großen Nachbarn im Westen.',
       'Weiße Kennzeichen, aber noch das alte Gen-3-Bild.',
@@ -274,9 +274,9 @@
   },
   {
     id: 'cl', name: 'Chile', region: 'sa', lat: [-55.9, -17.5], side: 'r', lang: 'es', tld: '.cl', tel: '+56',
-    plate: { f: 'white', r: 'white', strip: 'none', shape: 'mid', text: 'GK SB-78', sub: 'CHILE' },
+    plate: { f: 'white', r: 'white', strip: 'none', shape: 'mid' },
     line: { c: 'white yellow?', e: 'white' }, bollard: 'es', pole: 'round square', polemark: 'pointed', warn: 'dy', chev: 'yk', stop: 'PARE',
-    dir: 'green', sign: 'Ovalle; La Serena', road: '5', car: 'white', gen: '3 4', land: 'dryandes', feat: 'mountains desert coast hills',
+    dir: 'green', car: 'white', gen: '3 4', feat: 'mountains desert coast hills',
     tips: [
       'Schwarz-weiße Leitpfosten mit gelbem Rechteck, fast wie in Spanien.',
       'Mittellinie meist weiß, auf dem Kontinent sonst überwiegend gelb.',
@@ -294,9 +294,9 @@
   },
   {
     id: 'bo', name: 'Bolivien', region: 'sa', lat: [-22.9, -9.7], side: 'r', lang: 'es qu ay', tld: '.bo', tel: '+591',
-    plate: { f: 'white', r: 'white', fg: '#2348a0', strip: 'none', shape: 'short', text: '1852 PHD', sub: 'BOLIVIA' },
+    plate: { f: 'white', r: 'white', strip: 'none', shape: 'short' },
     line: { c: 'yellow white?', e: 'white' }, bollard: '', pole: 'wood', warn: 'dy', chev: 'yk', stop: 'PARE',
-    dir: 'green blue?', sign: 'Oruro; Potosí', road: '1', car: 'white', gen: '3', land: 'altiplano', feat: 'mountains treeless desert tropic',
+    dir: 'green blue?', car: 'white', gen: '3', feat: 'mountains treeless desert tropic',
     tips: [
       'Kennzeichen mit blauer Schrift: erst Ziffern, dann drei Buchstaben.',
       'Weißes Google-Auto ohne Antenne.',
@@ -313,9 +313,9 @@
   },
   {
     id: 'pe', name: 'Peru', region: 'sa', lat: [-18.4, 0], side: 'r', lang: 'es qu', tld: '.pe', tel: '+51',
-    plate: { f: 'white yellow?', r: 'white yellow?', strip: 'none', shape: 'short', text: 'A4M-352', top: 'PERU' },
+    plate: { f: 'white yellow?', r: 'white yellow?', strip: 'none', shape: 'short' },
     line: { c: 'yellow', e: 'white' }, bollard: '', pole: 'round', polebase: 'dark', warn: 'dy', chev: 'yk', stop: 'PARE',
-    dir: 'green', sign: 'Trujillo; Chimbote', road: '1N', car: 'black', gen: '3 4 small', land: 'andes', feat: 'desert mountains treeless tropic coast',
+    dir: 'green', car: 'black', gen: '3 4 small', feat: 'desert mountains treeless tropic coast',
     tips: [
       'Schwarz-weiß geringelte Schilderpfosten.',
       'Betonmasten mit schwarz gestrichenem Fuß.',
@@ -334,9 +334,9 @@
   },
   {
     id: 'ec', name: 'Ecuador', region: 'sa', lat: [-5, 1.5], side: 'r', lang: 'es', tld: '.ec', tel: '+593',
-    plate: { f: 'white', r: 'white', strip: 'none', shape: 'short', text: 'PPM-992', top: 'ECUADOR' },
+    plate: { f: 'white', r: 'white', strip: 'none', shape: 'short' },
     line: { c: 'yellow', e: 'white' }, bollard: 'ec', pole: 'stepped round', warn: 'dy', chev: 'yk', stop: 'PARE',
-    dir: 'green', sign: 'Ambato; Riobamba', road: 'E35', car: '', gen: '3 4 bad', land: 'andes', feat: 'mountains hills tropic volcanic',
+    dir: 'green', car: '', gen: '3 4 bad', feat: 'mountains hills tropic volcanic',
     tips: [
       'Weiße Poller mit zwei roten Ringen in Bergkurven.',
       'Betonmasten mit kurzen Kerben.',
@@ -353,9 +353,9 @@
   },
   {
     id: 'co', name: 'Kolumbien', region: 'sa', lat: [-4.2, 12.5], side: 'r', lang: 'es', tld: '.co', tel: '+57',
-    plate: { f: 'yellow', r: 'yellow', strip: 'none', shape: 'short', text: 'SYK 235', sub: 'SOATA' },
+    plate: { f: 'yellow', r: 'yellow', strip: 'none', shape: 'short' },
     line: { c: 'yellow', e: 'white' }, bollard: 'co', pole: 'round', warn: 'dy', chev: 'yk', stop: 'PARE',
-    dir: 'green', sign: 'Tunja; Duitama', road: '55', car: 'black? white?', gen: '3 4', land: 'andes', feat: 'mountains hills tropic',
+    dir: 'green', car: 'black? white?', gen: '3 4', feat: 'mountains hills tropic',
     tips: [
       'Graues Kreuz auf der Rückseite der Verkehrsschilder.',
       'Gelbe Kennzeichen mit dem Ortsnamen darunter.',
@@ -373,9 +373,9 @@
   },
   {
     id: 'py', name: 'Paraguay', region: 'sa', lat: [-27.6, -19.3], side: 'r', lang: 'es gn', tld: '.py', tel: '+595',
-    plate: { f: 'white', r: 'white', strip: 'top none?', shape: 'mid', code: 'PARAGUAY', text: 'AAAA 123' },
+    plate: { f: 'white', r: 'white', strip: 'top none?', shape: 'mid' },
     line: { c: 'yellow', e: 'white' }, bollard: '', pole: 'holed', warn: 'dy', chev: '', stop: 'PARE',
-    dir: 'green', sign: 'Asunción; Villarrica', road: 'PY02', car: '', gen: '4', land: 'cerrado', feat: 'flat redsoil tropic',
+    dir: 'green', car: '', gen: '4', feat: 'flat redsoil tropic',
     tips: [
       'Leuchtend rote Erde und nur Gen-4-Bilder.',
       'Betonmasten mit Löchern wie eine Leiter.',

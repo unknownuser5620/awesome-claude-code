@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>GeoGuessr Länder-Metas</title>
-<meta name="claude:search" content="Lern-App für GeoGuessr auf Deutsch: Woran erkennt man die 125 Länder mit Street View? Gezeichnete Straßenszenen zeigen Leitpfosten, Kennzeichen, Strommasten, Linien, Schilder und das Google-Auto. Dazu ein Finder, der aus Hinweisen passende Länder nennt, ein Quiz, ein Ländervergleich und Spickzettel. Auch bekannt als Meta-Guide oder Country Tips.">
+<meta name="claude:search" content="Lern-App für GeoGuessr auf Deutsch: Woran erkennt man die 125 Länder mit Street View? Echte Straßenfotos und drehbare Rundblicke wie im Spiel, mit beschrifteten Leitpfosten, Kennzeichen, Strommasten, Linien und Schildern. Dazu ein Finder, der aus Hinweisen passende Länder nennt, ein Quiz, ein Ländervergleich und Spickzettel. Auch bekannt als Meta-Guide oder Country Tips.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Overpass:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -31,8 +31,10 @@
         <button type="button" class="town" id="land-pick"><i id="land-flag"></i><span><h1 id="land-name"></h1><small id="land-sub"></small></span></button>
         <button type="button" class="step" id="land-next" aria-label="Nächstes Land"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
-      <div class="picture" id="land-scene"></div>
+      <div class="picture" id="land-view"></div>
+      <div class="minimap over" id="land-spot"></div>
     </div>
+    <div class="reel" id="land-reel"></div>
     <div class="band"><div class="wide" id="land-body"></div></div>
     <div class="band road" id="land-mix"></div>
     <div class="band"><div class="wide">
@@ -43,10 +45,7 @@
   </section>
 
   <section class="view" data-view="finder" hidden>
-    <div class="stage" id="find-stage">
-      <div class="gantry quiz"><div class="town"><span><h1>Welches Land ist das?</h1><small id="find-count" aria-live="polite"></small></span></div></div>
-      <div class="picture" id="find-scene"></div>
-    </div>
+    <div class="board-head"><div class="wide"><h1>Welches Land ist das?</h1><p id="find-count" aria-live="polite"></p></div></div>
     <div class="band"><div class="wide finder">
       <div class="clues" id="find-clues"></div>
       <div class="work">
@@ -73,6 +72,10 @@
   <section class="view" data-view="spickzettel" hidden>
     <div class="band"><div class="wide" id="sheet-body"></div></div>
   </section>
+
+  <section class="view" data-view="nachweise" hidden>
+    <div class="band"><div class="wide" id="credit-body"></div></div>
+  </section>
 </main>
 
 <footer class="band road foot"><div class="wide">
@@ -82,11 +85,12 @@
   </div>
   <div>
     <h2>Woher die Angaben stammen</h2>
-    <p>Zusammengetragen im Dezember 2026 aus <a href="https://geohints.com/">GeoHints</a>, <a href="https://geotips.net/">GeoTips</a>, <a href="https://virtualstreets.org/">Virtual Streets</a> und Wikipedia (<a href="https://en.wikipedia.org/wiki/Comparison_of_European_road_signs">Verkehrszeichen</a>, <a href="https://en.wikipedia.org/wiki/Google_Street_View_coverage">Street-View-Abdeckung</a>). Karte: Natural Earth. Flaggen: flag-icons. Zum Weiterlernen mit echten Fotos: <a href="https://www.plonkit.net/">Plonk It</a>.</p>
+    <p>Zusammengetragen im Dezember 2026 aus <a href="https://geohints.com/">GeoHints</a>, <a href="https://geotips.net/">GeoTips</a>, <a href="https://virtualstreets.org/">Virtual Streets</a> und Wikipedia (<a href="https://en.wikipedia.org/wiki/Comparison_of_European_road_signs">Verkehrszeichen</a>, <a href="https://en.wikipedia.org/wiki/Google_Street_View_coverage">Street-View-Abdeckung</a>). Karte: Natural Earth. Flaggen: flag-icons. Zum Weiterlernen: <a href="https://www.plonkit.net/">Plonk It</a>.</p>
   </div>
   <div>
-    <h2>Gut zu wissen</h2>
-    <p>Alle Szenen sind schematische Zeichnungen und zeigen den typischen Fall. Straßen, Regionen und neue Aufnahmen können abweichen. Die Seite ist inoffiziell und gehört nicht zu GeoGuessr oder Google.</p>
+    <h2>Woher die Fotos stammen</h2>
+    <p>Echte Aufnahmen von Straßen in den Ländern, aus <a href="https://panoramax.fr/">Panoramax</a>, <a href="https://kartaview.org/">KartaView</a> und <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>. Googles eigene Bilder darf niemand kopieren, deshalb führt ein Link zur gleichen Stelle in Street View. <a href="#nachweise">Alle Bildnachweise</a></p>
+    <p style="margin-top:10px">Die Seite ist inoffiziell und gehört nicht zu GeoGuessr oder Google.</p>
   </div>
 </div></footer>
 
@@ -104,11 +108,12 @@
 <script src="data/oceania.js"></script>
 <script src="data/extras.js"></script>
 <script src="data/world.js"></script>
-<script src="parts.js"></script>
+<script src="data/fotos.js"></script>
+<script src="data/beispiele.js"></script>
 <script src="clues.js"></script>
-<script src="scene.js"></script>
 <script src="art.js"></script>
 <script src="labels.js"></script>
+<script src="blick.js"></script>
 <script src="app.js"></script>
 <script src="finder.js"></script>
 <script src="training.js"></script>

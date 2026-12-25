@@ -3,9 +3,9 @@
 (window.COUNTRIES ||= []).push(
   {
     id: 'de', name: 'Deutschland', region: 'eu', lat: [47.3, 55], side: 'r', lang: 'de', tld: '.de', tel: '+49',
-    plate: { f: 'white', r: 'white', strip: 'eu', shape: 'long', code: 'D', text: 'HB KU 271', mark: 'dots' },
+    plate: { f: 'white', r: 'white', strip: 'eu', shape: 'long', mark: 'dots' },
     line: { c: 'white', e: 'white' }, bollard: 'de', pole: 'wood metal none', warn: 'tw', chev: 'wr', stop: 'STOP',
-    dir: 'yellow', sign: 'Hamburg; Bremen', road: 'B 75', car: '', gen: '3 4', land: 'temperate', feat: 'flat hills forest',
+    dir: 'yellow', car: '', gen: '3 4', feat: 'flat hills forest',
     tips: [
       'Gelbe Wegweiser und gelbe Ortsschilder mit schwarzer Schrift, an der Autobahn blau.',
       'Leitpfosten mit schrägem schwarzem Band: vorn ein heller Streifen, hinten zwei runde Punkte.',
@@ -22,9 +22,9 @@
   },
   {
     id: 'at', name: 'Österreich', region: 'eu', lat: [46.4, 49], side: 'r', lang: 'de', tld: '.at', tel: '+43',
-    plate: { f: 'white', r: 'white', strip: 'eu', shape: 'long', code: 'A', text: 'W 26285 T', mark: 'redlines crest' },
+    plate: { f: 'white', r: 'white', strip: 'eu', shape: 'long', mark: 'redlines crest' },
     line: { c: 'white', e: 'white' }, bollard: 'at de?', pole: 'double wood', warn: 'tw', chev: 'rw yr', stop: 'STOP',
-    dir: 'white', sign: 'Villach; Spittal', road: 'B 100', car: '', gen: '3 4 bad small', land: 'alpine', feat: 'mountains hills forest',
+    dir: 'white', car: '', gen: '3 4 bad small', feat: 'mountains hills forest',
     tips: [
       'Kennzeichen mit dünnen roten Linien oben und unten, in der Mitte ein Landeswappen.',
       'Leitpfosten mit schwarzer Kappe und schmalem dunkelrotem Reflektor, Rückseite grau.',
@@ -42,9 +42,9 @@
   },
   {
     id: 'ch', name: 'Schweiz', region: 'eu', lat: [45.8, 47.8], side: 'r', lang: 'de fr it', tld: '.ch', tel: '+41',
-    plate: { f: 'white', r: 'white', strip: 'none', shape: 'long', text: 'SG 197 052', mark: 'crest2' },
+    plate: { f: 'white', r: 'white', strip: 'none', shape: 'long', mark: 'crest2' },
     line: { c: 'white', e: 'white' }, bollard: 'ch', pole: 'wood', warn: 'tw', chev: 'kw', stop: 'STOP',
-    dir: 'blue', sign: 'Luzern; Zug', road: '4', car: 'low', gen: '2 3 4 low', land: 'alpine', feat: 'mountains hills forest',
+    dir: 'blue', car: 'low', gen: '2 3 4 low', feat: 'mountains hills forest',
     tips: [
       'Gelbe Zebrastreifen.',
       'Niedrige Kamera: Das Bild wirkt tiefer als üblich, die Unschärfe des Autos ist größer.',
@@ -62,9 +62,9 @@
   },
   {
     id: 'li', name: 'Liechtenstein', region: 'eu', lat: [47, 47.3], side: 'r', lang: 'de', tld: '.li', tel: '+423',
-    plate: { f: 'black', r: 'black', fg: '#fff', strip: 'none', shape: 'long', text: 'FL 40001', mark: 'crest' },
+    plate: { f: 'black', r: 'black', strip: 'none', shape: 'long', mark: 'crest' },
     line: { c: 'white', e: 'white' }, bollard: 'ch', pole: 'wood none?', warn: 'tw', chev: 'kw', stop: 'STOP',
-    dir: 'blue', sign: 'Vaduz; Schaan', road: '28', car: 'low', gen: '4 low', land: 'alpine', feat: 'mountains hills',
+    dir: 'blue', car: 'low', gen: '4 low', feat: 'mountains hills',
     tips: [
       'Schwarze Kennzeichen mit weißer Schrift.',
       'Leitpfosten, gelbe Zebrastreifen und gerahmte Schilder wie beim westlichen Nachbarn.',
@@ -76,9 +76,9 @@
   },
   {
     id: 'nl', name: 'Niederlande', region: 'eu', lat: [50.8, 53.5], side: 'r', lang: 'nl', tld: '.nl', tel: '+31',
-    plate: { f: 'yellow', r: 'yellow', strip: 'eu', shape: 'long', code: 'NL', text: 'J-206-FV' },
+    plate: { f: 'yellow', r: 'yellow', strip: 'eu', shape: 'long' },
     line: { c: 'white green?', e: 'dashed' }, bollard: 'nl', pole: 'none wood?', warn: 'tw', chev: 'wr', stop: 'STOP',
-    dir: 'blue', sign: 'Utrecht; Zeist', road: 'N 237', car: '', gen: '2 3 4 small', land: 'polder', feat: 'flat coast',
+    dir: 'blue', car: '', gen: '2 3 4 small', feat: 'flat coast',
     tips: [
       'Gelbe Kennzeichen vorn und hinten.',
       'Völlig flach: Kanäle, Deiche, Backsteinhäuser mit großen Fenstern, rötliche Radwege.',
@@ -96,9 +96,9 @@
   },
   {
     id: 'be', name: 'Belgien', region: 'eu', lat: [49.5, 51.5], side: 'r', lang: 'nl fr de', tld: '.be', tel: '+32',
-    plate: { f: 'white', r: 'white', fg: '#b3182c', strip: 'eu', shape: 'long', code: 'B', text: '1-ABC-003' },
+    plate: { f: 'white', r: 'white', strip: 'eu', shape: 'long' },
     line: { c: 'white', e: 'white' }, bollard: 'be', pole: 'stepped wood', warn: 'tw', chev: 'wr', stop: 'STOP',
-    dir: 'blue', sign: 'Gent|Gand; Brugge', road: 'N 9', car: 'ant-s', gen: '2 3 4 small', land: 'temperate', feat: 'flat hills',
+    dir: 'blue', car: 'ant-s', gen: '2 3 4 small', feat: 'flat hills',
     tips: [
       'Kennzeichen mit roter Schrift auf weißem Grund.',
       'Betonmasten mit Kerben an den Seiten.',
@@ -116,9 +116,9 @@
   },
   {
     id: 'lu', name: 'Luxemburg', region: 'eu', lat: [49.4, 50.2], side: 'r', lang: 'fr de lb', tld: '.lu', tel: '+352',
-    plate: { f: 'yellow', r: 'yellow', strip: 'eu', shape: 'long', code: 'L', text: 'KS 9412' },
+    plate: { f: 'yellow', r: 'yellow', strip: 'eu', shape: 'long' },
     line: { c: 'white', e: 'white' }, bollard: 'de', pole: 'metal wood', warn: 'tw', chev: 'ky rw#', stop: 'STOP',
-    dir: 'yellow white', sign: 'Ettelbruck; Diekirch', road: 'N 7', car: '', gen: '2 3 4 small', land: 'temperate', feat: 'hills forest',
+    dir: 'yellow white', car: '', gen: '2 3 4 small', feat: 'hills forest',
     tips: [
       'Gelbe Kennzeichen vorn und hinten – aber hügelig und bewaldet.',
       'Schlanke Metallmasten mit hängenden Leitungen.',
@@ -134,9 +134,9 @@
   },
   {
     id: 'fr', name: 'Frankreich', region: 'eu', lat: [41.3, 51.1], side: 'r', lang: 'fr', tld: '.fr', tel: '+33',
-    plate: { f: 'white', r: 'white yellow?', strip: 'blue2', shape: 'long', code: 'F', text: 'BW-818-QR', right: '33' },
+    plate: { f: 'white', r: 'white yellow?', strip: 'blue2', shape: 'long' },
     line: { c: 'white', e: 'dashed' }, bollard: 'fr', pole: 'wood holed', warn: 'tw', chev: 'bw rw#', stop: 'STOP',
-    dir: 'white green', sign: 'Rodez; Millau', road: 'D 911', car: 'ant-s', gen: '1 2 3 4 bad small', land: 'temperate', feat: 'flat hills mountains',
+    dir: 'white green', car: 'ant-s', gen: '1 2 3 4 bad small', feat: 'flat hills mountains',
     tips: [
       'Kurvenpfeile weiß auf blau.',
       'Dicke runde Leitpfosten in Weiß mit rotem Ring.',
@@ -154,9 +154,9 @@
   },
   {
     id: 'mc', name: 'Monaco', region: 'eu', lat: [43.7, 43.8], side: 'r', lang: 'fr', tld: '.mc', tel: '+377',
-    plate: { f: 'white', r: 'white', fg: '#1f5fae', strip: 'none', shape: 'short', text: '4740', mark: 'diamond' },
+    plate: { f: 'white', r: 'white', strip: 'none', shape: 'short', mark: 'diamond' },
     line: { c: 'white', e: 'white' }, bollard: 'mc', pole: 'metal wood', warn: 'tw', chev: '', stop: 'STOP',
-    dir: 'white', sign: 'Port Hercule; Casino', car: '', gen: '1 2 4 small', land: 'city', feat: 'city coast mountains med',
+    dir: 'white', car: '', gen: '1 2 4 small', feat: 'city coast mountains med',
     tips: [
       'Kurze weiße Kennzeichen mit blauer Schrift und rot-weißem Rautenwappen.',
       'Weiße Poller mit zwei roten Ringen.',
@@ -168,9 +168,9 @@
   },
   {
     id: 'gb', name: 'Vereinigtes Königreich', alt: 'Großbritannien England Schottland Wales Nordirland UK', region: 'eu', lat: [50, 59], side: 'l', lang: 'en cy gd', tld: '.uk', tel: '+44',
-    plate: { f: 'white', r: 'yellow', strip: 'none eu', shape: 'long', text: 'BD51 SMR' },
+    plate: { f: 'white', r: 'yellow', strip: 'none eu', shape: 'long' },
     line: { c: 'white', e: 'white' }, bollard: 'gb', pole: 'wood', warn: 'tw', chev: 'kw#', stop: 'STOP',
-    dir: 'green white', sign: 'Lincoln; Newark', road: 'A46', car: '', gen: '2 3 4 bad small', land: 'hedges', feat: 'hills flat coast',
+    dir: 'green white', car: '', gen: '2 3 4 bad small', feat: 'hills flat coast',
     tips: [
       'Kennzeichen vorn weiß, hinten gelb – dazu Linksverkehr.',
       'Entfernungen in Meilen; Vorfahrtschild mit „GIVE WAY“.',
@@ -188,9 +188,9 @@
   },
   {
     id: 'ie', name: 'Irland', region: 'eu', lat: [51.4, 55.4], side: 'l', lang: 'en ga', tld: '.ie', tel: '+353',
-    plate: { f: 'white', r: 'white', strip: 'eu', shape: 'long', code: 'IRL', text: '131-W-12345' },
+    plate: { f: 'white', r: 'white', strip: 'eu', shape: 'long' },
     line: { c: 'white', e: 'yellow' }, bollard: '', pole: 'wood', warn: 'dy', chev: 'ky', stop: 'STOP',
-    dir: 'green white', sign: 'Gaillimh|GALWAY; Luimneach|LIMERICK', road: 'N18', car: '', gen: '2 3 4 small', land: 'hedges', feat: 'hills flat coast',
+    dir: 'green white', car: '', gen: '2 3 4 small', feat: 'hills flat coast',
     tips: [
       'Gelbe, meist gestrichelte Randlinien bei Linksverkehr.',
       'Gelbe Rauten als Warnschilder – in Europa sonst nirgends.',
@@ -204,9 +204,9 @@
   },
   {
     id: 'im', name: 'Isle of Man', alt: 'Insel Man', region: 'eu', lat: [54, 54.4], side: 'l', lang: 'en', tld: '.im', tel: '+44 1624',
-    plate: { f: 'white', r: 'yellow', strip: 'red', shape: 'long', code: 'GBM', text: 'BMN-302-D' },
+    plate: { f: 'white', r: 'yellow', strip: 'red', shape: 'long' },
     line: { c: 'white', e: 'white yellow?' }, bollard: 'gb', pole: 'wood', warn: 'tw', chev: 'kw#', stop: 'STOP',
-    dir: 'green white', sign: 'Douglas; Peel', road: 'A1', car: '', gen: '2', land: 'hedges', feat: 'hills coast',
+    dir: 'green white', car: '', gen: '2', feat: 'hills coast',
     tips: [
       'Kennzeichen mit rotem Streifen und Dreibein-Symbol, hinten gelb.',
       'Nur ältere Gen-2-Bilder mit unscharfem Kreis am Himmel.',
@@ -217,9 +217,9 @@
   },
   {
     id: 'je', name: 'Jersey', region: 'eu', lat: [49.1, 49.3], side: 'l', lang: 'en fr', tld: '.je', tel: '+44 1534',
-    plate: { f: 'white', r: 'yellow', strip: 'red', shape: 'long', code: 'GBJ', text: 'J 21762' },
+    plate: { f: 'white', r: 'yellow', strip: 'red', shape: 'long' },
     line: { c: 'white', e: 'yellow white?' }, bollard: 'gb', pole: 'wood', warn: 'tw', chev: 'kw#', stop: 'STOP',
-    dir: 'white', sign: 'St Helier; Gorey', road: 'A 3', car: '', gen: '2', land: 'hedges', feat: 'hills coast',
+    dir: 'white', car: '', gen: '2', feat: 'hills coast',
     tips: [
       'Kennzeichen: ein J und dahinter nur Ziffern.',
       'Französische Straßennamen (Rue de …), aber englische Schilder und Linksverkehr.',
@@ -231,9 +231,9 @@
   },
   {
     id: 'gi', name: 'Gibraltar', region: 'eu', lat: [36.1, 36.2], side: 'r', lang: 'en es', tld: '.gi', tel: '+350',
-    plate: { f: 'white', r: 'yellow', strip: 'eu', shape: 'long', code: 'GBZ', text: 'G 6442 F' },
+    plate: { f: 'white', r: 'yellow', strip: 'eu', shape: 'long' },
     line: { c: 'white', e: 'white yellow?' }, bollard: '', pole: '', warn: 'tw', chev: 'yk', stop: 'STOP',
-    dir: 'white', sign: 'Main Street; Europa Point', car: 'ant-l', gen: '3', land: 'city', feat: 'city coast med mountains',
+    dir: 'white', car: 'ant-l', gen: '3', feat: 'city coast med mountains',
     tips: [
       'Kennzeichen vorn weiß und hinten gelb, aber Rechtsverkehr.',
       'Google-Auto mit langer Antenne und weißer Spitze.',
@@ -245,9 +245,9 @@
   },
   {
     id: 'dk', name: 'Dänemark', region: 'eu', lat: [54.6, 57.8], side: 'r', lang: 'da', tld: '.dk', tel: '+45',
-    plate: { f: 'white', r: 'white', strip: 'eu none', shape: 'long', code: 'DK', text: 'DD 12 312', mark: 'redborder' },
+    plate: { f: 'white', r: 'white', strip: 'eu none', shape: 'long', mark: 'redborder' },
     line: { c: 'white', e: 'white' }, bollard: 'dk', pole: 'none', warn: 'tw', chev: 'wr', stop: 'STOP',
-    dir: 'whitered', sign: 'Aarhus; Skanderborg', road: '170', car: '', gen: '2 3 4 bad small', land: 'temperate', feat: 'flat coast',
+    dir: 'whitered', car: '', gen: '2 3 4 bad small', feat: 'flat coast',
     tips: [
       'Weiße Wegweiser mit roter Schrift.',
       'Leitpfosten mit gelb-orangem Reflektor und schräger rot-oranger Spitze; steht an fast jeder Landstraße.',
@@ -264,9 +264,9 @@
   },
   {
     id: 'no', name: 'Norwegen', region: 'eu', lat: [58, 71.2], side: 'r', lang: 'no se', tld: '.no', tel: '+47',
-    plate: { f: 'white', r: 'white', strip: 'blue', shape: 'long', code: 'N', text: 'FT 34660' },
+    plate: { f: 'white', r: 'white', strip: 'blue', shape: 'long' },
     line: { c: 'yellow', e: 'dashed' }, bollard: 'no', pole: 'wood', warn: 'tw', chev: 'ky', stop: 'STOP',
-    dir: 'yellow', sign: 'Trondheim; Steinkjer', road: 'E6', car: '', gen: '2 3 4 small', land: 'fjord', feat: 'mountains forest coast',
+    dir: 'yellow', car: '', gen: '2 3 4 small', feat: 'mountains forest coast',
     tips: [
       'Gelbe Mittellinie und gestrichelte weiße Randlinien – in Europa fast einmalig.',
       'Gelbe Wegweiser mit schwarzer Schrift.',
@@ -284,9 +284,9 @@
   },
   {
     id: 'se', name: 'Schweden', region: 'eu', lat: [55.3, 69.1], side: 'r', lang: 'sv', tld: '.se', tel: '+46',
-    plate: { f: 'white', r: 'white', strip: 'eu', shape: 'long', code: 'S', text: 'DLH 15S' },
+    plate: { f: 'white', r: 'white', strip: 'eu', shape: 'long' },
     line: { c: 'white', e: 'dashed' }, bollard: 'se', pole: 'wood', warn: 'ty', chev: 'by ry', stop: 'STOP',
-    dir: 'blue', sign: 'Falun; Borlänge', road: '50', car: 'ant-l?', gen: '2 3 4 bad small', land: 'nordic', feat: 'forest flat hills',
+    dir: 'blue', car: 'ant-l?', gen: '2 3 4 bad small', feat: 'forest flat hills',
     tips: [
       'Kurvenpfeile gelb auf blau – gibt es nur hier.',
       'Gelbe Warnschilder, deren roter Rand bis an die Kante reicht.',
@@ -304,9 +304,9 @@
   },
   {
     id: 'fi', name: 'Finnland', region: 'eu', lat: [59.8, 70.1], side: 'r', lang: 'fi sv', tld: '.fi', tel: '+358',
-    plate: { f: 'white', r: 'white', strip: 'eu', shape: 'long', code: 'FIN', text: 'MMG-418' },
+    plate: { f: 'white', r: 'white', strip: 'eu', shape: 'long' },
     line: { c: 'white yellow?', e: 'white' }, bollard: 'se', pole: 'wood', warn: 'ty', chev: 'ky', stop: 'STOP',
-    dir: 'blue', sign: 'Porvoo|Borgå; Loviisa|Lovisa', road: '7', car: 'ant-l', gen: '2 3 4 bad small', land: 'nordic', feat: 'forest flat',
+    dir: 'blue', car: 'ant-l', gen: '2 3 4 bad small', feat: 'forest flat',
     tips: [
       'Gelbe Warnschilder mit rotem Rand und zusätzlich schmaler gelber Außenkante.',
       'Straßennamen enden auf -tie oder -katu; viele Doppelvokale wie ää, uu, yö.',
@@ -324,9 +324,9 @@
   },
   {
     id: 'ax', name: 'Åland', alt: 'Aland Alandinseln', region: 'eu', lat: [59.9, 60.5], side: 'r', lang: 'sv', tld: '.ax', tel: '+358 18',
-    plate: { f: 'white', r: 'white', fg: '#1f5fae', strip: 'none', shape: 'short', text: 'ÅLG 798', top: 'ÅLAND' },
+    plate: { f: 'white', r: 'white', strip: 'none', shape: 'short' },
     line: { c: 'white', e: 'dashed' }, bollard: 'no', pole: 'wood', warn: 'ty', chev: '', stop: 'STOP',
-    dir: 'blue', sign: 'Mariehamn; Godby', road: '2', car: 'ant-s', gen: '2 3', land: 'nordic', feat: 'flat coast forest',
+    dir: 'blue', car: 'ant-s', gen: '2 3', feat: 'flat coast forest',
     tips: [
       'Rötlicher Asphalt.',
       'Kennzeichen mit blauer Schrift, kurz und ohne EU-Streifen.',
@@ -338,9 +338,9 @@
   },
   {
     id: 'is', name: 'Island', region: 'eu', lat: [63.3, 66.6], side: 'r', lang: 'is', tld: '.is', tel: '+354',
-    plate: { f: 'white', r: 'white', fg: '#1f4f9c', strip: 'blue', shape: 'long', code: 'IS', text: 'MO R58', mark: 'sticker' },
+    plate: { f: 'white', r: 'white', strip: 'blue', shape: 'long', mark: 'sticker' },
     line: { c: 'white', e: 'white' }, bollard: 'is', pole: 'double wood', warn: 'ty', chev: 'ky', stop: 'STOP',
-    dir: 'yellow', sign: 'Akureyri; Húsavík', road: '85', car: 'ant-l pickup?', gen: '3 4', land: 'lava', feat: 'treeless mountains coast volcanic',
+    dir: 'yellow', car: 'ant-l pickup?', gen: '3 4', feat: 'treeless mountains coast volcanic',
     tips: [
       'Gelbe Leitpfosten mit schrägem weißem Reflektor.',
       'Baumlose Lavafelder, Moos, Wasserfälle, frei laufende Schafe.',
@@ -358,9 +358,9 @@
   },
   {
     id: 'fo', name: 'Färöer', alt: 'Färöer-Inseln Faroe', region: 'eu', lat: [61.4, 62.4], side: 'r', lang: 'fo', tld: '.fo', tel: '+298',
-    plate: { f: 'white', r: 'white', fg: '#1f4f9c', strip: 'blue', shape: 'long', code: 'FO', text: 'GT 916' },
+    plate: { f: 'white', r: 'white', strip: 'blue', shape: 'long' },
     line: { c: 'white', e: 'white' }, bollard: 'fo', pole: 'wood', warn: 'tw', chev: 'wr', stop: 'STOP',
-    dir: '', sign: 'Tórshavn; Klaksvík', road: '10', car: 'rack', gen: '3 4', land: 'faroe', feat: 'treeless mountains coast',
+    dir: '', car: 'rack', gen: '3 4', feat: 'treeless mountains coast',
     tips: [
       'Sattgrüne, baumlose Steilhänge direkt am Meer, Schafe, Häuser mit Grasdach.',
       'Winzige Leitpfosten: gelb-roter Stab, kaum kniehoch.',
@@ -372,9 +372,9 @@
   },
   {
     id: 'ee', name: 'Estland', region: 'eu', lat: [57.5, 59.7], side: 'r', lang: 'et', tld: '.ee', tel: '+372',
-    plate: { f: 'white', r: 'white', strip: 'eu', shape: 'long', code: 'EST', text: '307 RTB' },
+    plate: { f: 'white', r: 'white', strip: 'eu', shape: 'long' },
     line: { c: 'white', e: 'white' }, bollard: 'baltic', pole: 'wood round', warn: 'tw', chev: 'rw#', stop: 'STOP',
-    dir: 'blue', sign: 'Haapsalu; Pärnu', road: '9', car: 'ant-s', gen: '3 4 bad small', land: 'baltic', feat: 'flat forest',
+    dir: 'blue', car: 'ant-s', gen: '3 4 bad small', feat: 'flat forest',
     tips: [
       'Buchstabe õ und viele Doppelvokale; Straßen heißen tänav, tee oder maantee.',
       'Leitpfosten schwarz-weiß: vorn weißes oder gelbes Rechteck, hinten zwei Punkte, ohne Nummer.',
@@ -392,9 +392,9 @@
   },
   {
     id: 'lv', name: 'Lettland', region: 'eu', lat: [55.7, 58.1], side: 'r', lang: 'lv', tld: '.lv', tel: '+371',
-    plate: { f: 'white', r: 'white', strip: 'eu', shape: 'long', code: 'LV', text: 'FM-5463' },
+    plate: { f: 'white', r: 'white', strip: 'eu', shape: 'long' },
     line: { c: 'white', e: 'white' }, bollard: 'baltic', pole: 'wood round', warn: 'tw', chev: 'rw#', stop: 'STOP',
-    dir: 'blue', sign: 'Liepāja; Kuldīga', road: 'A9', car: 'ant-s', gen: '3 4 bad small', land: 'baltic', feat: 'flat forest',
+    dir: 'blue', car: 'ant-s', gen: '3 4 bad small', feat: 'flat forest',
     tips: [
       'Straßen heißen iela; Längenstriche (ā ē ī ū) und Häkchen (ķ ļ ņ ģ).',
       'Isolatoren sitzen auf Haken, abwechselnd links und rechts am Holzmast.',
@@ -410,9 +410,9 @@
   },
   {
     id: 'lt', name: 'Litauen', region: 'eu', lat: [53.9, 56.5], side: 'r', lang: 'lt', tld: '.lt', tel: '+370',
-    plate: { f: 'white', r: 'white', strip: 'eu', shape: 'long', code: 'LT', text: 'CHP 670', mark: 'dots' },
+    plate: { f: 'white', r: 'white', strip: 'eu', shape: 'long', mark: 'dots' },
     line: { c: 'white', e: 'white' }, bollard: 'lt', pole: 'square', warn: 'tw', chev: 'wr rw#', stop: 'STOP',
-    dir: 'blue', sign: 'Marijampolė; Alytus', road: 'A5', car: 'ant-s', gen: '3 4 bad small', land: 'baltic', feat: 'flat forest',
+    dir: 'blue', car: 'ant-s', gen: '3 4 bad small', feat: 'flat forest',
     tips: [
       'Leitpfosten mit orange-rotem Reflektor vorn und weißem hinten.',
       'Buchstaben ė, į und ų; Namen enden auf -as, -is oder -ai; Straße heißt gatvė.',
@@ -430,9 +430,9 @@
   },
   {
     id: 'pl', name: 'Polen', region: 'eu', lat: [49, 54.8], side: 'r', lang: 'pl', tld: '.pl', tel: '+48',
-    plate: { f: 'white', r: 'white', strip: 'eu', shape: 'long', code: 'PL', text: 'WW 8653G' },
+    plate: { f: 'white', r: 'white', strip: 'eu', shape: 'long' },
     line: { c: 'white', e: 'white' }, bollard: 'pl', pole: 'holed round', warn: 'ty', chev: 'wr', stop: 'STOP',
-    dir: 'green', sign: 'Suwałki; Augustów', road: '8', car: 'ant-s?', gen: '2 3 4 bad small', land: 'temperate', feat: 'flat forest',
+    dir: 'green', car: 'ant-s?', gen: '2 3 4 bad small', feat: 'flat forest',
     tips: [
       'Leitpfosten mit schrägem rotem Band rundum – gibt es nur hier.',
       'Gelbe Warnschilder mit rotem Rand, bei den Nachbarn sind sie weiß.',
@@ -449,9 +449,9 @@
   },
   {
     id: 'cz', name: 'Tschechien', region: 'eu', lat: [48.6, 51], side: 'r', lang: 'cs', tld: '.cz', tel: '+420',
-    plate: { f: 'white', r: 'white', strip: 'eu none?', shape: 'long', code: 'CZ', text: '4A2 3000' },
+    plate: { f: 'white', r: 'white', strip: 'eu none?', shape: 'long' },
     line: { c: 'white', e: 'white' }, bollard: 'cz', pole: 'round double', warn: 'tw', chev: 'wr yr', stop: 'STOP',
-    dir: 'blue', sign: 'Vyškov; Prostějov', road: '46', car: 'tape', gen: '2 3 4 bad small', land: 'temperate', feat: 'hills forest',
+    dir: 'blue', car: 'tape', gen: '2 3 4 bad small', feat: 'hills forest',
     tips: [
       'Leitpfosten mit zwei orange-roten Rechtecken übereinander.',
       'Lautsprecher an Strom- und Laternenmasten.',
@@ -469,9 +469,9 @@
   },
   {
     id: 'sk', name: 'Slowakei', region: 'eu', lat: [47.7, 49.6], side: 'r', lang: 'sk', tld: '.sk', tel: '+421',
-    plate: { f: 'white', r: 'white', strip: 'eu', shape: 'long', code: 'SK', text: 'IL 485BA', mark: 'crest' },
+    plate: { f: 'white', r: 'white', strip: 'eu', shape: 'long', mark: 'crest' },
     line: { c: 'white', e: 'white' }, bollard: 'cz', pole: 'wood round', warn: 'tw', chev: 'wr yr', stop: 'STOP',
-    dir: 'blue', sign: 'Nitra; Žilina', road: '65', car: 'tape', gen: '3 4 small', land: 'balkan', feat: 'mountains hills forest',
+    dir: 'blue', car: 'tape', gen: '3 4 small', feat: 'mountains hills forest',
     tips: [
       'Leitpfosten mit zwei roten Rechtecken übereinander, wie beim westlichen Nachbarn.',
       'Buchstaben ľ, ĺ, ŕ, ô und ä, aber kein ř, ě oder ů.',
@@ -488,9 +488,9 @@
   },
   {
     id: 'hu', name: 'Ungarn', region: 'eu', lat: [45.7, 48.6], side: 'r', lang: 'hu', tld: '.hu', tel: '+36',
-    plate: { f: 'white', r: 'white', strip: 'eu', shape: 'long', code: 'H', text: 'HKL-008' },
+    plate: { f: 'white', r: 'white', strip: 'eu', shape: 'long' },
     line: { c: 'white', e: 'white' }, bollard: 'hr', pole: 'holed wood', warn: 'tw', chev: 'rw wr', stop: 'STOP',
-    dir: 'green', sign: 'Gyöngyös; Eger', road: '25', car: 'tape ant-s?', gen: '2 3 4 small', land: 'temperate', feat: 'flat',
+    dir: 'green', car: 'tape ant-s?', gen: '2 3 4 small', feat: 'flat',
     tips: [
       'Straßen heißen utca oder út; Buchstaben ő und ű.',
       'Betonmasten mit großen Löchern, meist ohne gelbe Markierung.',
@@ -507,9 +507,9 @@
   },
   {
     id: 'ro', name: 'Rumänien', region: 'eu', lat: [43.6, 48.3], side: 'r', lang: 'ro', tld: '.ro', tel: '+40',
-    plate: { f: 'white', r: 'white', strip: 'eu', shape: 'long', code: 'RO', text: 'BN 18 CTL' },
+    plate: { f: 'white', r: 'white', strip: 'eu', shape: 'long' },
     line: { c: 'white', e: 'white' }, bollard: '', pole: 'holed', polemark: 'yellow', warn: 'tw', chev: 'wr', stop: 'STOP',
-    dir: 'blue', sign: 'Baia Mare; Dej', road: 'DN 1C', car: 'ant-l tape', gen: '2 3 4 bad small', land: 'balkan', feat: 'hills flat mountains',
+    dir: 'blue', car: 'ant-l tape', gen: '2 3 4 bad small', feat: 'hills flat mountains',
     tips: [
       'Betonmasten mit Löchern und gelber Markierung an der Seite.',
       'Bunte Kilometersteine: rot für Nationalstraßen, blau für Kreisstraßen, gelb für Gemeindestraßen.',
@@ -527,9 +527,9 @@
   },
   {
     id: 'bg', name: 'Bulgarien', region: 'eu', lat: [41.2, 44.2], side: 'r', lang: 'bg', tld: '.bg', tel: '+359',
-    plate: { f: 'white', r: 'white', strip: 'eu', shape: 'long', code: 'BG', text: 'A 3362 MB' },
+    plate: { f: 'white', r: 'white', strip: 'eu', shape: 'long' },
     line: { c: 'white', e: 'white' }, bollard: '', pole: 'round wood', warn: 'tw', chev: 'wr rw#', stop: 'STOP',
-    dir: 'blue white', sign: 'Русе|Ruse; Варна|Varna', road: '2', car: 'tape ant-s', gen: '3 4 bad small', land: 'balkan', feat: 'hills mountains snow',
+    dir: 'blue white', car: 'tape ant-s', gen: '3 4 bad small', feat: 'hills mountains snow',
     tips: [
       'Kyrillisch mit lateinischer Umschrift; ъ steht mitten im Wort, ы und э fehlen.',
       'Kennzeichen nur mit Buchstaben, die in beiden Alphabeten gleich aussehen.',
@@ -547,9 +547,9 @@
   },
   {
     id: 'gr', name: 'Griechenland', region: 'eu', lat: [34.9, 41.7], side: 'r', lang: 'el', tld: '.gr', tel: '+30',
-    plate: { f: 'white', r: 'white', strip: 'eu', shape: 'long', code: 'GR', text: 'KNK-6949' },
+    plate: { f: 'white', r: 'white', strip: 'eu', shape: 'long' },
     line: { c: 'white yellow?', e: 'white' }, bollard: 'hr', pole: 'wood', warn: 'ty', chev: 'kw', stop: 'STOP',
-    dir: 'blue', sign: 'Πάτρα|Patra; Αθήνα|Athina', road: '8', car: 'ant-s', gen: '2 3 4 bad small', land: 'med', feat: 'med mountains coast',
+    dir: 'blue', car: 'ant-s', gen: '2 3 4 bad small', feat: 'med mountains coast',
     tips: [
       'Blaue Wegweiser: griechische Namen gelb, lateinische weiß.',
       'Gelbe Warnschilder mit rotem Rand.',
@@ -566,9 +566,9 @@
   },
   {
     id: 'cy', name: 'Zypern', region: 'eu', lat: [34.6, 35.7], side: 'l', lang: 'el tr en', tld: '.cy', tel: '+357',
-    plate: { f: 'white', r: 'white yellow?', strip: 'eu', shape: 'long', code: 'CY', text: 'LAT 416' },
+    plate: { f: 'white', r: 'white yellow?', strip: 'eu', shape: 'long' },
     line: { c: 'white', e: 'white' }, bollard: 'tr', pole: 'wood', warn: 'tw', chev: 'wr', stop: 'STOP',
-    dir: 'blue', sign: 'Λεμεσός|Lemesos; Πάφος|Pafos', road: 'B6', car: '', gen: 'bad small', land: 'med', feat: 'med hills coast',
+    dir: 'blue', car: '', gen: 'bad small', feat: 'med hills coast',
     tips: [
       'Griechische Schrift und Linksverkehr zusammen gibt es nur hier.',
       'Weiße Warnschilder, in Griechenland sind sie gelb.',
@@ -580,9 +580,9 @@
   },
   {
     id: 'tr', name: 'Türkei', region: 'eu', lat: [36, 42], side: 'r', lang: 'tr', tld: '.tr', tel: '+90',
-    plate: { f: 'white', r: 'white', strip: 'blue', shape: 'long', code: 'TR', text: '38 VU 055' },
+    plate: { f: 'white', r: 'white', strip: 'blue', shape: 'long' },
     line: { c: 'white', e: 'white' }, bollard: 'tr', pole: 'metal round wood', warn: 'tw', chev: 'wr ky', stop: 'DUR',
-    dir: 'blue', sign: 'Kayseri; Sivas', road: 'D260', car: 'ant-s?', gen: '3 4 small', land: 'arid', feat: 'hills mountains steppe med',
+    dir: 'blue', car: 'ant-s?', gen: '3 4 small', feat: 'hills mountains steppe med',
     tips: [
       'Stoppschild mit DUR.',
       'Kennzeichen beginnen mit einer Provinznummer von 01 bis 81.',
@@ -600,9 +600,9 @@
   },
   {
     id: 'it', name: 'Italien', region: 'eu', lat: [35.5, 47.1], side: 'r', lang: 'it', tld: '.it', tel: '+39',
-    plate: { f: 'white', r: 'white', strip: 'blue2', shape: 'long', code: 'I', text: 'EM 502LA', right: 'FI' },
+    plate: { f: 'white', r: 'white', strip: 'blue2', shape: 'long' },
     line: { c: 'white', e: 'white' }, bollard: 'it', pole: 'round double', warn: 'tw', chev: 'kw rw', stop: 'STOP',
-    dir: 'blue', sign: 'Empoli; Siena', road: 'SS 429', car: 'ant-s?', gen: '1 2 3 4 bad small', land: 'med', feat: 'med hills mountains coast',
+    dir: 'blue', car: 'ant-s?', gen: '1 2 3 4 bad small', feat: 'med hills mountains coast',
     tips: [
       'Kennzeichen mit blauem Streifen links und rechts.',
       'Leitpfosten mit schwarzer, schräger Spitze und rotem Reflektor.',
@@ -619,9 +619,9 @@
   },
   {
     id: 'sm', name: 'San Marino', region: 'eu', lat: [43.8, 44], side: 'r', lang: 'it', tld: '.sm', tel: '+378',
-    plate: { f: 'white', r: 'white', fg: '#3f8fd0', strip: 'none', shape: 'long', text: 'J0484', mark: 'crestL' },
+    plate: { f: 'white', r: 'white', strip: 'none', shape: 'long', mark: 'crestL' },
     line: { c: 'white', e: 'white' }, bollard: 'it', pole: 'round metal', warn: 'tw ty?', chev: 'yr', stop: 'STOP',
-    dir: 'blue', sign: 'Borgo Maggiore; Rimini', car: 'ant-s?', gen: '2 3 4', land: 'med', feat: 'med hills mountains',
+    dir: 'blue', car: 'ant-s?', gen: '2 3 4', feat: 'med hills mountains',
     tips: [
       'Kennzeichen mit hellblauer Schrift und Wappen links.',
       'Kurvenpfeile rot auf gelb.',
@@ -633,9 +633,9 @@
   },
   {
     id: 'mt', name: 'Malta', region: 'eu', lat: [35.8, 36.1], side: 'l', lang: 'mt en', tld: '.mt', tel: '+356',
-    plate: { f: 'white', r: 'white', strip: 'eu', shape: 'long', code: 'M', text: 'JBT 951' },
+    plate: { f: 'white', r: 'white', strip: 'eu', shape: 'long' },
     line: { c: 'white', e: 'white' }, bollard: '', pole: 'wood', warn: 'tw', chev: 'kw', stop: 'STOP',
-    dir: '', sign: 'Ir-Rabat; Ħal Far', car: '', gen: '3 4', land: 'med', feat: 'med coast city',
+    dir: '', car: '', gen: '3 4', feat: 'med coast city',
     tips: [
       'Linksverkehr zwischen sandfarbenen Kalksteinhäusern und Trockenmauern.',
       'Buchstaben ħ, ġ und ż; Straße heißt Triq.',
@@ -647,9 +647,9 @@
   },
   {
     id: 'es', name: 'Spanien', region: 'eu', lat: [27.6, 43.8], side: 'r', lang: 'es ca gl eu', tld: '.es', tel: '+34',
-    plate: { f: 'white', r: 'white', strip: 'eu', shape: 'long', code: 'E', text: '2008 ZGZ' },
+    plate: { f: 'white', r: 'white', strip: 'eu', shape: 'long' },
     line: { c: 'white', e: 'white' }, bollard: 'es', pole: 'holed wood', warn: 'tw', chev: 'bw kw#', stop: 'STOP',
-    dir: 'white', sign: 'Badajoz; Mérida', road: 'N-630', car: 'ant-s', gen: '2 3 4 bad small', land: 'med', feat: 'med hills mountains coast',
+    dir: 'white', car: 'ant-s', gen: '2 3 4 bad small', feat: 'med hills mountains coast',
     tips: [
       'Leitpfosten mit gelbem Rechteck im schwarzen Band.',
       'Kurvenpfeile weiß auf blau.',
@@ -667,9 +667,9 @@
   },
   {
     id: 'pt', name: 'Portugal', region: 'eu', lat: [32.6, 42.2], side: 'r', lang: 'pt', tld: '.pt', tel: '+351',
-    plate: { f: 'white', r: 'white', strip: 'eu yellowR', shape: 'long', code: 'P', text: '48-DZ-16', right: '07' },
+    plate: { f: 'white', r: 'white', strip: 'eu yellowR', shape: 'long' },
     line: { c: 'white', e: 'white' }, bollard: 'pt', pole: 'holed wood', warn: 'tw', chev: 'ky', stop: 'STOP',
-    dir: 'white', sign: 'Portalegre; Elvas', road: 'N 246', car: 'ant-s', gen: '2 3 4 bad small', land: 'med', feat: 'med hills coast',
+    dir: 'white', car: 'ant-s', gen: '2 3 4 bad small', feat: 'med hills coast',
     tips: [
       'Kennzeichen oft mit gelbem Streifen rechts (bis 2020 vergeben).',
       'Kurvenpfeile gelb auf schwarz.',
@@ -686,9 +686,9 @@
   },
   {
     id: 'ad', name: 'Andorra', region: 'eu', lat: [42.4, 42.7], side: 'r', lang: 'ca es', tld: '.ad', tel: '+376',
-    plate: { f: 'white', r: 'white', strip: 'none', shape: 'mid', text: 'L 3705', mark: 'crestL', sub: 'PRINCIPAT D’ANDORRA' },
+    plate: { f: 'white', r: 'white', strip: 'none', shape: 'mid', mark: 'crestL' },
     line: { c: 'white', e: 'white' }, bollard: 'ad es?', pole: 'square', warn: 'tw', chev: 'bw#', stop: 'STOP',
-    dir: 'white', sign: 'Ordino; Canillo', road: 'CG 3', car: 'ant-s', gen: '2 3', land: 'alpine', feat: 'mountains forest snow',
+    dir: 'white', car: 'ant-s', gen: '2 3', feat: 'mountains forest snow',
     tips: [
       'Zebrastreifen in Rot und Weiß.',
       'Poller mit grün-weißen Ringen.',
@@ -700,9 +700,9 @@
   },
   {
     id: 'si', name: 'Slowenien', region: 'eu', lat: [45.4, 46.9], side: 'r', lang: 'sl', tld: '.si', tel: '+386',
-    plate: { f: 'white', r: 'white', strip: 'eu', shape: 'long', code: 'SLO', text: 'LJ 898-KP', mark: 'greenborder crest' },
+    plate: { f: 'white', r: 'white', strip: 'eu', shape: 'long', mark: 'greenborder crest' },
     line: { c: 'white', e: 'white' }, bollard: 'at', pole: 'double wood round', warn: 'tw', chev: 'wr wk', stop: 'STOP',
-    dir: 'yellow', sign: 'Medvode; Kranj', road: '211', car: 'ant-s', gen: '2 3 4 small', land: 'alpine', feat: 'mountains hills forest',
+    dir: 'yellow', car: 'ant-s', gen: '2 3 4 small', feat: 'mountains hills forest',
     tips: [
       'Kennzeichen mit grünem Rand.',
       'Leitpfosten mit schwarzer Kappe und schmalem rotem Reflektor.',
@@ -720,9 +720,9 @@
   },
   {
     id: 'hr', name: 'Kroatien', region: 'eu', lat: [42.4, 46.6], side: 'r', lang: 'hr', tld: '.hr', tel: '+385',
-    plate: { f: 'white', r: 'white', strip: 'none eu', shape: 'long', code: 'HR', text: 'RI 761-CC', mark: 'checker' },
+    plate: { f: 'white', r: 'white', strip: 'none eu', shape: 'long', mark: 'checker' },
     line: { c: 'white', e: 'white' }, bollard: 'hr', pole: 'wood metal', warn: 'tw', chev: 'wr yr', stop: 'STOP',
-    dir: 'yellow', sign: 'Osijek; Đakovo', road: '7', car: 'ant-s', gen: '3 4 bad small', land: 'med', feat: 'med hills coast mountains',
+    dir: 'yellow', car: 'ant-s', gen: '3 4 bad small', feat: 'med hills coast mountains',
     tips: [
       'Kennzeichen mit rot-weißem Schachbrettwappen, auf älteren Bildern ohne blauen Streifen.',
       'Leitpfosten mit rotem Rechteck im schwarzen Schrägband, hinten weiß.',
@@ -739,9 +739,9 @@
   },
   {
     id: 'ba', name: 'Bosnien und Herzegowina', region: 'eu', lat: [42.6, 45.3], side: 'r', lang: 'bs sr', tld: '.ba', tel: '+387',
-    plate: { f: 'white', r: 'white', strip: 'blue', shape: 'long', code: 'BIH', text: 'M48-E-415' },
+    plate: { f: 'white', r: 'white', strip: 'blue', shape: 'long' },
     line: { c: 'white', e: 'white' }, bollard: 'hr at', pole: 'wood metal', warn: 'tw ty?', chev: 'wr', stop: 'STOP',
-    dir: 'yellow', sign: 'Мостар|Mostar; Чапљина|Čapljina', road: 'M-17', car: 'ant-s?', gen: '4 small', land: 'balkan', feat: 'mountains hills forest',
+    dir: 'yellow', car: 'ant-s?', gen: '4 small', feat: 'mountains hills forest',
     tips: [
       'Kennzeichen ohne Ortskürzel: Buchstabe, zwei Ziffern, Buchstabe, drei Ziffern.',
       'Schilder lateinisch und kyrillisch.',
@@ -758,9 +758,9 @@
   },
   {
     id: 'rs', name: 'Serbien', region: 'eu', lat: [42.2, 46.2], side: 'r', lang: 'sr', tld: '.rs', tel: '+381',
-    plate: { f: 'white', r: 'white', strip: 'blue', shape: 'long', code: 'SRB', text: 'KŠ 055-HI', mark: 'crest' },
+    plate: { f: 'white', r: 'white', strip: 'blue', shape: 'long', mark: 'crest' },
     line: { c: 'white', e: 'white' }, bollard: 'at hr?', pole: 'round metal', warn: 'tw ty?', chev: 'wk', stop: 'STOP',
-    dir: 'yellow', sign: 'Зрењанин|Zrenjanin; Кикинда|Kikinda', road: '13', car: 'ant-s?', gen: '3 4 small', land: 'balkan', feat: 'flat hills mountains',
+    dir: 'yellow', car: 'ant-s?', gen: '3 4 small', feat: 'flat hills mountains',
     tips: [
       'Kurvenpfeile schwarz auf weiß.',
       'Kyrillisch und Lateinisch nebeneinander; Buchstaben ђ, ћ, џ, љ und њ.',
@@ -779,9 +779,9 @@
   },
   {
     id: 'me', name: 'Montenegro', region: 'eu', lat: [41.8, 43.6], side: 'r', lang: 'cnr', tld: '.me', tel: '+382',
-    plate: { f: 'white', r: 'white', strip: 'blue', shape: 'long', code: 'MNE', text: 'PG DK430', mark: 'crest' },
+    plate: { f: 'white', r: 'white', strip: 'blue', shape: 'long', mark: 'crest' },
     line: { c: 'white', e: 'white' }, bollard: 'at', pole: 'wood round', warn: 'tw ty?', chev: 'yr wk', stop: 'STOP',
-    dir: 'yellow', sign: 'Nikšić; Žabljak', road: 'M-3', car: 'ant-s rift', gen: '3 small', land: 'balkan', feat: 'mountains coast med',
+    dir: 'yellow', car: 'ant-s rift', gen: '3 small', feat: 'mountains coast med',
     tips: [
       'Kurvenpfeile rot auf gelb oder schwarz auf weiß.',
       'Risse im Himmel (Sky Rifts) auf vielen Bildern.',
@@ -799,9 +799,9 @@
   },
   {
     id: 'mk', name: 'Nordmazedonien', region: 'eu', lat: [40.8, 42.4], side: 'r', lang: 'mk sq', tld: '.mk', tel: '+389',
-    plate: { f: 'white', r: 'white', strip: 'blue', shape: 'long', code: 'NMK', text: 'SK 8546 AR', mark: 'redbox' },
+    plate: { f: 'white', r: 'white', strip: 'blue', shape: 'long', mark: 'redbox' },
     line: { c: 'white', e: 'white yellow?' }, bollard: 'hr', pole: 'wood holed', warn: 'tw ty?', chev: 'wr', stop: 'STOP',
-    dir: 'blue', sign: 'Охрид|Ohrid; Струга|Struga', road: 'A2', car: '', gen: '3 small', land: 'balkan', feat: 'mountains hills',
+    dir: 'blue', car: '', gen: '3 small', feat: 'mountains hills',
     tips: [
       'Kyrillisch mit den Buchstaben ѓ, ќ und ѕ, darunter Lateinisch.',
       'Kennzeichen mit kleinem rotem Feld zwischen Buchstaben und Ziffern.',
@@ -818,9 +818,9 @@
   },
   {
     id: 'al', name: 'Albanien', region: 'eu', lat: [39.6, 42.7], side: 'r', lang: 'sq', tld: '.al', tel: '+355',
-    plate: { f: 'white', r: 'white', strip: 'blue2 red?', shape: 'long', code: 'AL', text: 'AA 558EE' },
+    plate: { f: 'white', r: 'white', strip: 'blue2 red?', shape: 'long' },
     line: { c: 'white', e: 'white' }, bollard: 'hr', pole: 'metal wood', warn: 'tw', chev: 'kw rw#', stop: 'STOP',
-    dir: 'blue', sign: 'Kudhës; Sarandë', road: 'SH8', car: 'ant-s ant-l? rift', gen: '3 small', land: 'balkan', feat: 'mountains hills coast med',
+    dir: 'blue', car: 'ant-s ant-l? rift', gen: '3 small', feat: 'mountains hills coast med',
     tips: [
       'Risse im Himmel (Sky Rifts) auf vielen Bildern.',
       'Kennzeichen mit blauem Streifen links und rechts, ältere mit einem roten links.',
@@ -836,9 +836,9 @@
   },
   {
     id: 'xk', name: 'Kosovo', region: 'eu', lat: [41.9, 43.3], side: 'r', lang: 'sq sr', tld: '.xk', tel: '+383',
-    plate: { f: 'white', r: 'white', strip: 'blue', shape: 'long', code: 'RKS', text: '01 123 AB' },
+    plate: { f: 'white', r: 'white', strip: 'blue', shape: 'long' },
     line: { c: 'white', e: 'white' }, bollard: '', pole: 'round', warn: 'tw', chev: 'wr wk', stop: 'STOP',
-    dir: '', sign: 'Prizren; Gjakovë|Đakovica', road: 'M 9', car: '', gen: 'small', land: 'balkan', feat: 'hills mountains flat',
+    dir: '', car: '', gen: 'small', feat: 'hills mountains flat',
     tips: [
       'Erst seit Juli 2026 im Spiel: nur Small-Cam-Bilder.',
       'Albanische und serbische Ortsnamen auf demselben Schild.',
@@ -851,9 +851,9 @@
   },
   {
     id: 'ua', name: 'Ukraine', region: 'eu', lat: [44.4, 52.4], side: 'r', lang: 'uk', tld: '.ua', tel: '+380',
-    plate: { f: 'white', r: 'white', strip: 'blue', shape: 'long', code: 'UA', text: 'AK 9265 AK' },
+    plate: { f: 'white', r: 'white', strip: 'blue', shape: 'long' },
     line: { c: 'white', e: 'white' }, bollard: 'ru', pole: 'round square', polebase: 'white', warn: 'tw', chev: 'rw', stop: 'STOP',
-    dir: 'blue', sign: 'Жашків|Zhashkiv; Умань|Uman', road: 'М-05', car: 'red ant-l', gen: '3', land: 'steppe', feat: 'flat steppe',
+    dir: 'blue', car: 'red ant-l', gen: '3', feat: 'flat steppe',
     tips: [
       'Rotes Google-Auto mit langer Antenne, das ist fast überall zu sehen.',
       'Buchstaben і, ї, є und ґ, aber kein ы, э oder ъ.',
@@ -870,9 +870,9 @@
   },
   {
     id: 'ru', name: 'Russland', region: 'eu', lat: [42, 72], side: 'r', lang: 'ru', tld: '.ru', tel: '+7',
-    plate: { f: 'white', r: 'white', strip: 'none', shape: 'long', text: 'С 227 НА', mark: 'ruflag', right: '69' },
+    plate: { f: 'white', r: 'white', strip: 'none', shape: 'long', mark: 'ruflag' },
     line: { c: 'white', e: 'white' }, bollard: 'ru', pole: 'wood holed', polebase: 'white', warn: 'tw', chev: 'rw', stop: 'STOP',
-    dir: 'blue', sign: 'Тюмень; Ишим', road: 'Р-402', car: 'ant-l', gen: '2 3 4', land: 'taiga', feat: 'flat forest steppe mountains',
+    dir: 'blue', car: 'ant-l', gen: '2 3 4', feat: 'flat forest steppe mountains',
     tips: [
       'Kennzeichen ohne blauen Streifen: rechts Regionsnummer, darunter eine kleine Flagge.',
       'Schilderpfosten sind unten schwarz gestrichen.',
@@ -890,9 +890,9 @@
   },
   {
     id: 'ge', name: 'Georgien', region: 'eu', lat: [41, 43.6], side: 'r', lang: 'ka', tld: '.ge', tel: '+995',
-    plate: { f: 'white', r: 'white', strip: 'blue', shape: 'long', code: 'GE', text: 'AB-440-BA' },
+    plate: { f: 'white', r: 'white', strip: 'blue', shape: 'long' },
     line: { c: 'white', e: 'white' }, bollard: '', pole: 'wood metal', warn: 'tw', chev: 'rw', stop: 'STOP',
-    dir: 'blue', sign: 'თელავი|Telavi; გურჯაანი|Gurjaani', road: 'ს 5', car: 'ant-s? rack?', gen: '4 small', land: 'balkan', feat: 'mountains hills',
+    dir: 'blue', car: 'ant-s? rack?', gen: '4 small', feat: 'mountains hills',
     tips: [
       'Eigene Schrift aus runden Bögen, ganz ohne Großbuchstaben: თბილისი.',
       'Erst seit Juni 2026 im Spiel, daher nur neue Bilder.',
@@ -904,9 +904,9 @@
   },
   {
     id: 'sj', name: 'Spitzbergen', alt: 'Svalbard', region: 'eu', lat: [76.5, 80.8], side: 'r', lang: 'no', tld: '.no', tel: '+47 79', cov: 'uncommon',
-    plate: { f: 'black', r: 'black', fg: '#f08a24', strip: 'none', shape: 'long', text: 'ZN 1234' },
+    plate: { f: 'black', r: 'black', strip: 'none', shape: 'long' },
     line: { c: '', e: '' }, bollard: '', pole: 'wood', warn: 'tw', chev: '', stop: '',
-    dir: '', sign: 'Longyearbyen; Flyplass', car: 'atv trekker', gen: '3', land: 'arctic', feat: 'treeless mountains snow coast',
+    dir: '', car: 'atv trekker', gen: '3', feat: 'treeless mountains snow coast',
     tips: [
       'Kein Baum, kahle Berge mit Schnee, eine einzige größere Siedlung mit bunten Holzhäusern.',
       'Aufnahmen vom Quad, zu Fuß oder vom Boot; am Flughafen ein roter Pickup.',

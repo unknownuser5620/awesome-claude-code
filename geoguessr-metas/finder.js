@@ -1,35 +1,9 @@
-// Finder: Hinweise antippen, passende Länder sehen. Die Szene ist das „Phantombild“ der Straße.
+// Finder: Hinweise antippen, passende Länder sehen. Die Antworten zeigen Ausschnitte aus echten Straßenfotos.
 {
   const { App, Clues, Art } = window;
   const { $, esc, state, BY } = App;
-  const { CLUES, BY_ID, label, low1, detect, search, suggest } = Clues;
+  const { CLUES, BY_ID, label, detect, search, suggest } = Clues;
   let words = detect(''), all = [], fit = [], open = [], world = null, more = false;
-  // Welches Merkmal gehört zu welchem Teil der Szene?
-  const SPOT = { pole: 'pole', plate: 'plate', bollard: 'bollard', line: 'center', edge: 'edge', warn: 'warn', chev: 'chev', dir: 'dir', stop: 'stop', car: 'car' };
-  const SIGN = { cyrillic: 'Улица|Ulitsa', greek: 'Οδός|Odos', arabic: 'شارع|Sharia', hebrew: 'רחוב|Rehov', georgian: 'ქუჩა|Kucha', devanagari: 'मार्ग|Marg', bengali: 'সড়ক|Sarak', tamil: 'சாலை|Salai', indic: 'ರಸ್ತೆ|Raste', sinhala: 'පාර|Para', tibetan: 'ལམ|Lam', thai: 'ถนน|Thanon', lao: 'ຖະໜົນ|Thanon', khmer: 'ផ្លូវ|Phlov', han: '道路|Daolu', japanese: 'みち|Michi', hangul: '도로|Doro', latin: 'Nordstadt; Altdorf' };
-  const LAND = { flat: 'steppe', hills: 'temperate', mountains: 'alpine', coast: 'med', forest: 'taiga', treeless: 'faroe', tropic: 'tropic', palms: 'atoll', med: 'med', savanna: 'bush', steppe: 'steppe', desert: 'desert', redsoil: 'redsoil', rice: 'rice', volcanic: 'andes', snow: 'snow', city: 'bigcity' };
-  const one = (id) => state.picks[id]?.[0] || '';
-
-  function phantom() {
-    const col = one('plate'), strip = { left: 'blue', both: 'blue2', none: 'none', top: 'top', red: 'red', gold: 'yellowR' }[one('strip')] || 'none';
-    const [f, r] = { ww: ['white', 'white'], wy: ['white', 'yellow'], yy: ['yellow', 'yellow'], kk: ['black', 'black'], bb: ['blue', 'blue'], rr: ['red', 'red'], nofront: ['none', 'white'] }[col] || ['white', 'white'];
-    const poles = state.picks.pole || [];
-    return {
-      id: 'phantom', side: one('side') || 'r', land: LAND[(state.picks.feat || []).at(-1)] || 'temperate',
-      plate: col || one('strip') || one('shape') ? { f, r, strip, shape: one('shape') || 'long', text: '' } : null,
-      line: { c: one('center'), e: one('edge') }, bollard: one('bollard'), pole: poles.find((v) => !/^[mb]-/.test(v)) || (poles.length ? 'round' : ''),
-      polemark: poles.filter((v) => v.startsWith('m-')).map((v) => v.slice(2)).join(' '), polebase: poles.filter((v) => v.startsWith('b-')).map((v) => v.slice(2))[0] || '',
-      warn: one('warn'), chev: one('chev'), stop: one('stop'), dir: one('dir'), sign: one('script') || one('dir') ? SIGN[one('script') || 'latin'] : '', car: (state.picks.car || []).join(' '),
-    };
-  }
-  function drawScene() {
-    const el = $('#find-scene'), w = el.clientWidth;
-    const tags = Object.entries(SPOT).map(([key, id]) => {
-      const v = state.picks[id] || [];
-      return { key, act: `clue:${id}`, t: v.length ? (id === 'center' ? `Mittellinie ${low1(label(id, v[0]))}` : id === 'edge' ? `Randlinie ${low1(label(id, v[0]))}` : v.length > 1 ? `${BY_ID[id].name}: ${v.length} gewählt` : label(id, v[0])) : `${{ plate: 'Kennzeichen', chev: 'Kurvenpfeil', dir: 'Wegweiser' }[id] || BY_ID[id].name}?`, cls: v.length ? 'done' : 'open' };
-    });
-    App.stage(el, phantom(), { ghost: true, tags, keep: $('#find-stage .gantry'), height: w < 700 ? 320 : Math.round(Math.min(420, Math.max(360, w * 0.28))) });
-  }
 
   function run() {
     words = detect(state.text);
@@ -49,10 +23,13 @@
     // Wie viele Länder blieben bei jeder Antwort übrig?
     const base = split(search({ ...state.picks, [clue.id]: [] }, words))[0];
     const count = (x) => base.filter((r) => clue.of(r.c).some((t) => t.v === x)).length;
-    const opts = Object.entries(clue.o).map(([x, [t, d]]) => ({ x, t, d, n: count(x) }));
-    const slim = clue.id === 'bollard';
+    // Antworten, zu denen noch Länder passen, stehen vorn
+    const opts = Object.entries(clue.o).map(([x, [t, d]]) => ({ x, t, d, n: count(x), pic: Art.option(clue.id, x) })).sort((a, b) => Boolean(b.n || v.includes(b.x)) - Boolean(a.n || v.includes(a.x)));
+    const button = (o) => `<button type="button" class="opt ${o.n ? '' : 'none'} ${o.pic ? '' : 'chip'}" data-opt="${esc(o.x)}" aria-pressed="${v.includes(o.x)}">${o.pic}<span class="t">${esc(o.t)}${o.d ? `<small>${esc(o.d)}</small>` : ''} <em>${o.n === 1 ? '1 Land' : `${o.n} Länder`}</em></span></button>`;
+    const seen = opts.filter((o) => o.pic), plain = opts.filter((o) => !o.pic);
     $('#find-options').innerHTML = `<div class="qhead"><h2>${clue.q}</h2>${v.length ? `<button type="button" class="ghostbtn" style="padding-inline:0" data-act="clear:${clue.id}">Auswahl aufheben</button>` : ''}</div>${clue.tip ? `<p class="note">${clue.tip}</p>` : ''}
-      <div class="options ${slim ? 'slim' : ''}">${opts.map((o) => { const pic = clue.id === 'region' ? '' : Art.option(clue.id, o.x); return `<button type="button" class="opt ${o.n ? '' : 'none'} ${pic ? '' : 'chip'}" data-opt="${esc(o.x)}" aria-pressed="${v.includes(o.x)}">${pic}<span class="t">${esc(o.t)}${o.d && clue.id !== 'script' ? `<small>${esc(o.d)}</small>` : ''} <em>${o.n === 1 ? '1 Land' : `${o.n} Länder`}</em></span></button>`; }).join('')}</div>`;
+      ${seen.length ? `<div class="options ${Art.tall(clue.id) ? 'slim' : ''}">${seen.map(button).join('')}</div>` : ''}
+      ${plain.length ? `${seen.length ? '<p class="note" style="margin-top:20px">Ohne Foto</p>' : ''}<div class="options words">${plain.map(button).join('')}</div>` : ''}`;
   }
   const why = (r) => {
     const bits = [];
@@ -61,7 +38,7 @@
     if (r.unknown.length) bits.push(`keine Angabe: ${[...new Set(r.unknown)].map((k) => BY_ID[k].name).join(', ')}`);
     return bits.join('; ');
   };
-  const hit = (r) => `<a class="hit" href="#land-${r.c.id}">${Art.flag(r.c.id)}<span>${esc(r.c.name)}${why(r) ? `<small>${esc(why(r))}</small>` : ''}</span><span class="bar" title="Übereinstimmung"><i style="width:${Math.round(r.score * 100)}%"></i></span></a>`;
+  const hit = (r) => `<a class="hit" href="#land-${r.c.id}">${Art.karte(r.c.id) || '<i class="pic card32 empty" aria-hidden="true"></i>'}<span><b>${Art.flag(r.c.id)}${esc(r.c.name)}</b>${why(r) ? `<small>${esc(why(r))}</small>` : ''}</span><span class="bar" title="Übereinstimmung"><i style="width:${Math.round(r.score * 100)}%"></i></span></a>`;
   function drawOut() {
     const el = $('#find-out'), any = chosen(), near = any && Object.values(state.picks).filter((v) => v?.length).length + (words.hits.length ? 1 : 0) >= 3 ? all.filter((r) => r.off.length === 1).slice(0, 6) : [];
     const max = more ? fit.length : 14, next = suggest(state.picks, fit);
@@ -96,9 +73,8 @@
     if (state.example && !s) $('.finder').insertAdjacentHTML('beforebegin', '<div class="sample" id="find-sample"><span><b>Beispiel:</b> Linksverkehr, Kennzeichen vorn weiß und hinten gelb, weiße Mittellinie.</span><button type="button" class="ghostbtn" data-act="reset">Leeren und selbst starten</button></div>');
     else if (!state.example && s) s.remove();
   }
-  function update(parts = 'scotn') {
+  function update() {
     run();
-    if (parts.includes('s')) drawScene();
     drawHead(); drawClues(); drawOptions(); drawOut(); drawText();
     App.save();
   }
@@ -122,8 +98,8 @@
     } else if (e.target.dataset?.id && BY[e.target.dataset.id]) location.hash = `land-${e.target.dataset.id}`;
   });
   let wait = 0;
-  $('#find-text').addEventListener('input', (e) => { state.text = e.target.value; state.example = false; clearTimeout(wait); wait = setTimeout(() => update('n'), 120); });
-  $('#find-form').addEventListener('submit', (e) => { e.preventDefault(); update('n'); });
-  $('#find-wipe').addEventListener('click', () => { state.text = ''; $('#find-text').value = ''; update('n'); $('#find-text').focus(); });
-  App.views.finder = { show() { $('#find-text').value = state.text; if (!BY_ID[state.clue]) state.clue = 'side'; update(); }, size() { drawScene(); drawClues(); } };
+  $('#find-text').addEventListener('input', (e) => { state.text = e.target.value; state.example = false; clearTimeout(wait); wait = setTimeout(() => update(), 120); });
+  $('#find-form').addEventListener('submit', (e) => { e.preventDefault(); update(); });
+  $('#find-wipe').addEventListener('click', () => { state.text = ''; $('#find-text').value = ''; update(); $('#find-text').focus(); });
+  App.views.finder = { show() { $('#find-text').value = state.text; if (!BY_ID[state.clue]) state.clue = 'side'; update(); }, size: drawClues };
 }

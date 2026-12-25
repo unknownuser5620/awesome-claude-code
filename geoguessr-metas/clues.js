@@ -76,7 +76,7 @@
         at: ['Schwarze Kappe', 'schmaler dunkelroter Reflektor darin'], it: ['Schwarze Spitze', 'kleiner roter Reflektor, oben keilförmig'], gb: ['Rot in schwarzem Kopf', 'schwarzer Fuß, gerade Oberkante'], ch: ['Rund mit schwarzem Band', 'heller Reflektor darin'], pl: ['Schräges rotes Band', ''],
         nl: ['Rotes Feld oben', 'schlanker weißer Pfosten'], tr: ['Rotes Rechteck', 'weißer Pfosten ohne Band'], au: ['Rotes Rechteck ganz oben', 'schmaler weißer Pfosten'], co: ['Dünn, kleines rotes Feld', ''], nz: ['Rotes Band rundum', 'schmaler Pfosten, oben rund'], fr: ['Dick und rund, roter Ring', ''], mc: ['Zwei rote Ringe', 'schlanker, oben rund'], ec: ['Zwei schmale rote Ringe', 'dicker, oben rund'],
         qa: ['Dünn mit roter Spitze', ''], bd: ['Rot-weiß geringelt', ''], kh: ['Betonklotz, blassrot', 'verwitterte rote Kappe'], vn: ['Kleiner Stein, rote Spitze', ''], th: ['Rund mit schwarzem Fuß', 'kleiner roter Reflektor oben'], mx: ['Weiß mit schwarzem Fuß', 'heller Reflektor oben'],
-        la: ['Schwarz-weiß, oben schwarz', ''], my: ['Schwarz-weiß, oben weiß', ''], ad: ['Grün-weiß geringelt', ''], bw: ['Weiße Pyramide', 'niedriger Betonstein'], uy: ['Flach mit gelbem Feld', ''], dk: ['Orange Kappe', 'gelber Reflektor darunter'], be: ['Kleines oranges Feld', 'schlichter weißer Pfosten'], is: ['Gelber Pfosten', 'heller Streifen oben'], fo: ['Kurz und gelb', 'rote Spitze'], jp: ['Orange Scheibe', 'auf dünner weißer Stange'],
+        la: ['Kurz, schwarz-weiß geringelt', 'dicker Betonpfosten, oben weiß'], my: ['Dünn, schwarz-weiß geringelt', 'roter Reflektor im weißen Kopf'], ad: ['Grün-weiß geringelt', ''], bw: ['Weiße Pyramide', 'niedriger Betonstein'], uy: ['Flach mit gelbem Feld', ''], dk: ['Orange Kappe', 'gelber Reflektor darunter'], be: ['Kleines oranges Feld', 'schlichter weißer Pfosten'], is: ['Gelber Pfosten', 'heller Streifen oben'], fo: ['Kurz und gelb', 'rote Spitze'], jp: ['Orange Scheibe', 'auf dünner weißer Stange'],
       } },
     { id: 'pole', name: 'Strommast', q: 'Wie sehen die Strommasten aus?', of: (c) => uniq([...tokens(c.pole), ...tokens(c.polemark).map((t) => ({ ...t, v: 'm-' + t.v })), ...tokens(c.polebase).map((t) => ({ ...t, v: 'b-' + t.v }))]),
       o: {
@@ -113,7 +113,7 @@
   // ------------------------------------------------------------ Texte je Land
   const MARKS = {
     dots: 'zwei runde Plaketten in der Mitte', crest: 'kleines Wappen in der Mitte', crestL: 'Wappen links', crest2: 'zwei Wappen hinten', redborder: 'dünner roter Rand', greenborder: 'grüner Rand', redlines: 'dünne rote Linien oben und unten', arab: 'arabische Schrift und Ziffern', motif: 'buntes Motiv, Name oben', diamond: 'Rautenwappen links',
-    sticker: 'runder Aufkleber', checker: 'rot-weißes Schachbrettwappen', redbox: 'kleines rotes Feld', ruflag: 'Region mit Flagge rechts', kzflag: 'Flagge links, Region rechts', hat: 'Umriss eines Strohhuts', scenery: 'blasses Landschaftsbild', greenmap: 'blasse grüne Landkarte', redsymbol: 'rotes Symbol links', ind: 'kleines IND links', ps: 'grüne Schrift', crflag: 'kleine Flagge', halfyellow: 'gelbes Feld', houses: 'bunte Häuserzeile',
+    sticker: 'runder Aufkleber', checker: 'rot-weißes Schachbrettwappen', redbox: 'kleines rotes Feld', ruflag: 'Region mit Flagge rechts', kzflag: 'Flagge links, Region rechts', hat: 'Umriss eines Strohhuts', scenery: 'blasses Landschaftsbild', greenmap: 'blasse grüne Landkarte', redsymbol: 'rotes Symbol links', ind: 'kleines IND links', ps: 'grüne Schrift', crflag: 'kleine Flagge', dubai: 'in Dubai mit Schriftzug „Dubai“', halfyellow: 'gelbes Feld', houses: 'bunte Häuserzeile',
   };
   // Adjektive am Anfang klein, Hauptwörter bleiben groß
   const NOUN = /^(Fuß|Holz|Beton|Metall|Gitter|Doppel|Kabel|Generation|Antenne|Dach|Schnorchel|Pickup|Zelte|Begleit|Riss|Schatten|Lenker|Bad Cam|Vulkane|Berge|Hügel|Küste|Savanne|Steppe|Wüste|Reis|Schnee|Mittelmeer)/;
@@ -126,7 +126,7 @@
     out.push(typical.join(' oder ') + (rare.length ? `, teils ${rare.join(' oder ')}` : ''));
     const st = strip(c).filter((t) => !t.maybe && t.v !== 'none').map((t) => (c.plate.strip.includes('maroon') ? 'weinroter Streifen links' : low1(label('strip', t.v))));
     if (st.length) out.push(st.join(' und '));
-    if (MARKS[c.plate.mark]) out.push(MARKS[c.plate.mark]);
+    for (const m of (c.plate.mark || '').split(' ')) if (MARKS[m]) out.push(MARKS[m]);
     return out.join(', ');
   }
   // Kurztext eines Merkmals, z. B. „Holzmast oder Metallmast“

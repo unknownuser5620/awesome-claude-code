@@ -2,9 +2,9 @@
 (window.COUNTRIES ||= []).push(
   {
     id: 'za', name: 'Südafrika', region: 'af', lat: [-34.8, -22.1], side: 'l', lang: 'en af zu xh', tld: '.za', tel: '+27',
-    plate: { f: 'white', r: 'white', strip: 'none', shape: 'long', text: 'DV 45 KL GP' },
+    plate: { f: 'white', r: 'white', strip: 'none', shape: 'long' },
     line: { c: 'white', e: 'yellow' }, bollard: '', pole: 'wood metal', warn: 'tw', chev: '', stop: 'STOP',
-    dir: 'green', sign: 'Kroonstad; Welkom', road: 'R34', car: 'white', gen: '2 3 4 small', land: 'highveld', feat: 'flat hills savanna mountains',
+    dir: 'green', car: 'white', gen: '2 3 4 small', feat: 'flat hills savanna mountains',
     tips: [
       'Gelbe Randlinien bei Linksverkehr.',
       'Auf Gen-3-Bildern ist oft das weiße Heck des Google-Autos zu sehen.',
@@ -23,9 +23,9 @@
   },
   {
     id: 'bw', name: 'Botswana', region: 'af', lat: [-26.9, -17.8], side: 'l', lang: 'en tn', tld: '.bw', tel: '+267',
-    plate: { f: 'white', r: 'yellow', strip: 'none', shape: 'long', text: 'B 962 ATH' },
+    plate: { f: 'white', r: 'yellow', strip: 'none', shape: 'long' },
     line: { c: 'white', e: 'yellow' }, bollard: 'bw', pole: 'wood', warn: 'tw', chev: 'wr', stop: 'STOP',
-    dir: 'green', sign: 'Maun; Ghanzi', road: 'A3', car: 'white', gen: '3', land: 'bush', feat: 'flat savanna desert',
+    dir: 'green', car: 'white', gen: '3', feat: 'flat savanna desert',
     tips: [
       'Kennzeichen vorn weiß, hinten gelb, und sie beginnen mit B.',
       'Völlig flaches, trockenes Buschland.',
@@ -41,9 +41,9 @@
   },
   {
     id: 'na', name: 'Namibia', region: 'af', lat: [-29, -17], side: 'l', lang: 'en af de', tld: '.na', tel: '+264',
-    plate: { f: 'yellow', r: 'yellow', strip: 'none', shape: 'long', text: 'N 108-053 W' },
+    plate: { f: 'yellow', r: 'yellow', strip: 'none', shape: 'long' },
     line: { c: 'white', e: 'yellow' }, bollard: '', pole: 'wood', warn: 'tw', chev: 'wr', stop: 'STOP',
-    dir: 'green', sign: 'Swakopmund; Usakos', road: 'B2', car: '', gen: '4', land: 'desert', feat: 'desert flat mountains treeless',
+    dir: 'green', car: '', gen: '4', feat: 'desert flat mountains treeless',
     tips: [
       'Gelbe Kennzeichen vorn und hinten, sie beginnen mit N.',
       'Wüste und Halbwüste mit weitem, leerem Horizont.',
@@ -59,9 +59,9 @@
   },
   {
     id: 'ls', name: 'Lesotho', region: 'af', lat: [-30.7, -28.6], side: 'l', lang: 'st en', tld: '.ls', tel: '+266',
-    plate: { f: 'white', r: 'white', fg: '#2a4f9e', strip: 'none', shape: 'long', text: 'A 1705', mark: 'hat' },
+    plate: { f: 'white', r: 'white', strip: 'none', shape: 'long', mark: 'hat' },
     line: { c: 'white', e: 'yellow' }, bollard: '', pole: 'wood', warn: 'tw', chev: 'wr', stop: 'STOP',
-    dir: 'green', sign: 'Maseru; Mafeteng', road: 'A2', car: 'white', gen: '3', land: 'highland', feat: 'mountains treeless hills',
+    dir: 'green', car: 'white', gen: '3', feat: 'mountains treeless hills',
     tips: [
       'Kennzeichen mit blauer Schrift und dem Umriss eines spitzen Strohhuts.',
       'Karges, fast baumloses Hochland mit Tafelbergen.',
@@ -76,9 +76,9 @@
   },
   {
     id: 'sz', name: 'Eswatini', alt: 'Swasiland Swaziland', region: 'af', lat: [-27.3, -25.7], side: 'l', lang: 'en ss', tld: '.sz', tel: '+268',
-    plate: { f: 'white', r: 'white', strip: 'none', shape: 'long', text: 'JSD 884 BM', mark: 'scenery' },
+    plate: { f: 'white', r: 'white', strip: 'none', shape: 'long', mark: 'scenery' },
     line: { c: 'white', e: 'yellow' }, bollard: '', pole: 'wood', warn: 'tw', chev: 'wr', stop: 'STOP',
-    dir: 'green', sign: 'Manzini; Siteki', road: 'MR 3', car: 'white', gen: '3', land: 'savanna', feat: 'mountains hills savanna',
+    dir: 'green', car: 'white', gen: '3', feat: 'mountains hills savanna',
     tips: [
       'Kennzeichen mit blassem Landschaftsbild im Hintergrund.',
       'Grüne Berge, Zuckerrohr- und Kiefernplantagen.',
@@ -93,9 +93,9 @@
   },
   {
     id: 'ke', name: 'Kenia', region: 'af', lat: [-4.7, 4.6], side: 'l', lang: 'en sw', tld: '.ke', tel: '+254',
-    plate: { f: 'white', r: 'yellow', strip: 'none', shape: 'long', text: 'KBW 257H' },
+    plate: { f: 'white', r: 'yellow', strip: 'none', shape: 'long' },
     line: { c: 'white', e: 'white yellow?' }, bollard: '', pole: 'wood', warn: 'tw', chev: 'yk', stop: 'STOP',
-    dir: 'green', sign: 'Nakuru; Naivasha', road: 'A104', car: 'snorkel follow?', gen: '3 4 small', land: 'savanna', feat: 'savanna redsoil hills',
+    dir: 'green', car: 'snorkel follow?', gen: '3 4 small', feat: 'savanna redsoil hills',
     tips: [
       'Schwarzer Schnorchel vorn am Google-Auto – das deutlichste Merkmal.',
       'Kennzeichen beginnen mit K, vorn weiß und hinten gelb.',
@@ -112,9 +112,9 @@
   },
   {
     id: 'ug', name: 'Uganda', region: 'af', lat: [-1.4, 4.2], side: 'l', lang: 'en lg sw', tld: '.ug', tel: '+256',
-    plate: { f: 'white', r: 'yellow', strip: 'none', shape: 'long', text: 'UAJ 979B' },
+    plate: { f: 'white', r: 'yellow', strip: 'none', shape: 'long' },
     line: { c: 'white', e: 'white' }, bollard: '', pole: 'wood', warn: 'tw', chev: '', stop: 'STOP',
-    dir: '', sign: 'Kampala; Entebbe', car: 'bar', gen: '3', land: 'redsoil', feat: 'hills redsoil tropic',
+    dir: '', car: 'bar', gen: '3', feat: 'hills redsoil tropic',
     tips: [
       'Die Front des Google-Autos mit schwarzem Bügel ist im Bild.',
       'Kennzeichen beginnen mit U, vorn weiß und hinten gelb.',
@@ -130,9 +130,9 @@
   },
   {
     id: 'rw', name: 'Ruanda', region: 'af', lat: [-2.8, -1.1], side: 'r', lang: 'rw en fr', tld: '.rw', tel: '+250',
-    plate: { f: 'white', r: 'yellow', strip: 'none', shape: 'long', text: 'RAB 454E' },
+    plate: { f: 'white', r: 'yellow', strip: 'none', shape: 'long' },
     line: { c: 'white yellow?', e: 'white' }, bollard: '', pole: 'round wood', warn: 'tw', chev: 'wr#', stop: 'STOP',
-    dir: '', sign: 'Musanze; Huye', road: 'RN4', car: 'black pickup low', gen: '4', land: 'terraces', feat: 'hills redsoil tropic mountains',
+    dir: '', car: 'black pickup low', gen: '4', feat: 'hills redsoil tropic mountains',
     tips: [
       'Schwarzer Pickup und tief sitzende Kamera auf allen Bildern.',
       'Rechtsverkehr, aber hinten gelbe Kennzeichen; sie beginnen mit R.',
@@ -145,9 +145,9 @@
   },
   {
     id: 'gh', name: 'Ghana', region: 'af', lat: [4.7, 11.2], side: 'r', lang: 'en', tld: '.gh', tel: '+233',
-    plate: { f: 'white yellow?', r: 'white yellow?', strip: 'none', shape: 'short', text: 'GS 3493-13' },
+    plate: { f: 'white yellow?', r: 'white yellow?', strip: 'none', shape: 'short' },
     line: { c: 'white', e: 'white' }, bollard: '', pole: 'wood round', warn: 'tw', chev: 'yk#', stop: 'STOP',
-    dir: '', sign: 'Kumasi; Obuasi', road: 'N6', car: 'rack tape', gen: '3 4 small', land: 'redsoil', feat: 'flat hills redsoil tropic',
+    dir: '', car: 'rack tape', gen: '3 4 small', feat: 'flat hills redsoil tropic',
     tips: [
       'Schwarzes Klebeband an einer Stange des Dachträgers – auf fast jedem Bild.',
       'Taxis mit orange-gelben Kotflügeln.',
@@ -164,9 +164,9 @@
   },
   {
     id: 'ng', name: 'Nigeria', region: 'af', lat: [4.3, 13.9], side: 'r', lang: 'en', tld: '.ng', tel: '+234',
-    plate: { f: 'white', r: 'white', fg: '#2a4fa0', strip: 'none', shape: 'short', text: 'APP-456CV', mark: 'greenmap' },
+    plate: { f: 'white', r: 'white', strip: 'none', shape: 'short', mark: 'greenmap' },
     line: { c: 'white', e: 'yellow' }, bollard: '', pole: 'round', warn: 'ty', chev: 'ky yr#', stop: 'STOP',
-    dir: '', sign: 'Ibadan; Abeokuta', road: 'A1', car: 'follow rack', gen: '3 4 bad', land: 'redsoil', feat: 'flat redsoil tropic city',
+    dir: '', car: 'follow rack', gen: '3 4 bad', feat: 'flat redsoil tropic city',
     tips: [
       'Ein Begleitfahrzeug fährt dem Google-Auto voraus oder hinterher.',
       'Kennzeichen mit blauer Schrift und blasser grüner Landkarte.',
@@ -182,9 +182,9 @@
   },
   {
     id: 'sn', name: 'Senegal', region: 'af', lat: [12.3, 16.7], side: 'r', lang: 'fr wo', tld: '.sn', tel: '+221',
-    plate: { f: 'blue', r: 'blue', fg: '#fff', strip: 'none', shape: 'long', text: 'DK-8969-C' },
+    plate: { f: 'blue', r: 'blue', strip: 'none', shape: 'long' },
     line: { c: 'white', e: 'white' }, bollard: '', pole: 'stepped round', warn: 'tw', chev: 'ky#', stop: 'STOP',
-    dir: '', sign: 'Thiès; Kaolack', road: 'N1', car: 'rack rift', gen: '3 4', land: 'sahel', feat: 'flat desert savanna',
+    dir: '', car: 'rack rift', gen: '3 4', feat: 'flat desert savanna',
     tips: [
       'Blaue Kennzeichen mit weißer Schrift.',
       'Risse im Himmel (Sky Rifts) und Dachträger im Bild.',
@@ -201,9 +201,9 @@
   },
   {
     id: 'tn', name: 'Tunesien', region: 'af', lat: [30.2, 37.4], side: 'r', lang: 'ar fr', tld: '.tn', tel: '+216',
-    plate: { f: 'black', r: 'black', fg: '#fff', strip: 'none', shape: 'long', text: '73 تونس 3294' },
+    plate: { f: 'black', r: 'black', strip: 'none', shape: 'long' },
     line: { c: 'white', e: 'dashed' }, bollard: '', pole: 'metal', warn: 'tw', chev: '', stop: 'قف|STOP',
-    dir: '', sign: 'سوسة|Sousse; صفاقس|Sfax', road: 'P1', car: 'follow ant-s', gen: '3', land: 'arid', feat: 'flat med desert coast',
+    dir: '', car: 'follow ant-s', gen: '3', feat: 'flat med desert coast',
     tips: [
       'Schwarze Kennzeichen mit dem arabischen Landesnamen zwischen den Zahlen.',
       'Schilder auf Arabisch und Französisch.',
@@ -219,9 +219,9 @@
   },
   {
     id: 're', name: 'Réunion', alt: 'La Reunion', region: 'af', lat: [-21.4, -20.9], side: 'r', lang: 'fr', tld: '.re', tel: '+262',
-    plate: { f: 'white', r: 'white', strip: 'blue2', shape: 'long', code: 'F', text: 'EB-274-QX', right: '974' },
+    plate: { f: 'white', r: 'white', strip: 'blue2', shape: 'long' },
     line: { c: 'white', e: 'dashed white?' }, bollard: 'fr', pole: 'wood holed', warn: 'tw', chev: 'bw', stop: 'STOP',
-    dir: 'white green', sign: 'St-Pierre; Cilaos', road: 'N 2', car: 'rack tape', gen: '3', land: 'island', feat: 'mountains tropic coast volcanic',
+    dir: 'white green', car: 'rack tape', gen: '3', feat: 'mountains tropic coast volcanic',
     tips: [
       'Französische Schilder mitten in tropischem Grün.',
       'Dachträger mit schwarzem Klebeband im Bild.',
@@ -237,9 +237,9 @@
   },
   {
     id: 'mg', name: 'Madagaskar', region: 'af', lat: [-25.6, -12], side: 'r', lang: 'mg fr', tld: '.mg', tel: '+261', cov: 'uncommon',
-    plate: { f: 'black', r: 'black', fg: '#fff', strip: 'none', shape: 'long', text: '8847 TAK' },
+    plate: { f: 'black', r: 'black', strip: 'none', shape: 'long' },
     line: { c: 'white', e: '' }, bollard: '', pole: 'holed', warn: 'tw', chev: '', stop: 'STOP?',
-    dir: '', sign: 'Antsirabe; Ambositra', road: 'RN 7', car: 'trekker boat', gen: '3', land: 'redsoil', feat: 'hills redsoil tropic coast',
+    dir: '', car: 'trekker boat', gen: '3', feat: 'hills redsoil tropic coast',
     tips: [
       'Fast nur Aufnahmen zu Fuß oder vom Boot.',
       'Schwarze Kennzeichen mit weißer Schrift.',
@@ -251,9 +251,9 @@
   },
   {
     id: 'st', name: 'São Tomé und Príncipe', region: 'af', lat: [-0.1, 1.7], side: 'r', lang: 'pt', tld: '.st', tel: '+239',
-    plate: { f: 'black', r: 'black', fg: '#fff', strip: 'none', shape: 'long', text: 'STP 85-38N' },
+    plate: { f: 'black', r: 'black', strip: 'none', shape: 'long' },
     line: { c: 'white', e: '' }, bollard: '', pole: 'round metal', warn: 'tw', chev: '', stop: 'STOP',
-    dir: '', sign: 'Trindade; Guadalupe', road: 'EN 1', car: 'black pickup', gen: 'bad', land: 'island', feat: 'mountains tropic coast volcanic',
+    dir: '', car: 'black pickup', gen: 'bad', feat: 'mountains tropic coast volcanic',
     tips: [
       'Portugiesische Schilder auf einer kleinen, dicht bewaldeten Vulkaninsel.',
       'Nur unscharfe Bad-Cam-Bilder.',
