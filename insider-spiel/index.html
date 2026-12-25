@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Heißer Tipp</title>
+<meta name="claude:search" content="Ein satirisches Börsenspiel auf Deutsch über Insiderhandel. Zwielichtige Tiere schicken Tipps aufs Handy, man wettet mit Hebel von 1× bis 50× auf steigende oder fallende Kurse erfundener Firmen und muss dabei der Börsenaufsicht entkommen. Lachsrosa Zeitungslook mit Kurschart, Hebelmaschine und Handy. Trading-Simulator, Aktien-Spiel, insider trading game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffc4a6,#2a0d20);--card:light-dark(#ffe9dd,#40182f);--ink:light-dark(#2a0d20,#ffe6d9);--soft:light-dark(#6f3f4b,#d9a9a4);
+--line:light-dark(#e79f80,#64304a);--up:light-dark(#00655a,#5fdcc0);--down:light-dark(#c4122c,#ff8080);--on:light-dark(#fff,#2a0d20);
+--phone:light-dark(#2a0d20,#14040e);--screen:light-dark(#fff6f0,#331226)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}
+h1,h2,.big{font-family:"Bowlby One","Arial Black",sans-serif;font-weight:400;line-height:1.05}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:10px;padding:8px 14px;background:var(--card);font-weight:600;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.up{color:var(--up)}.down{color:var(--down)}
+small{font-size:13px;color:var(--soft)}
+.app{min-height:100%;max-width:1320px;margin:auto;padding:14px 16px;display:grid;gap:12px;grid-template-rows:auto 1fr}
+header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 28px;align-items:center}
+.geld .big{font-size:clamp(26px,3.6vw,40px);white-space:nowrap}
+.tools{display:flex;gap:8px}
+.jagd{display:grid;gap:4px}
+.jagd div:first-child{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:14px}
+.bahn{position:relative;height:34px}
+.bahn::before{content:"";position:absolute;inset:14px 0 10px;border-radius:9px;background:var(--card)}
+.bahn i{position:absolute;left:0;top:14px;bottom:10px;border-radius:9px;background:var(--down);transition:width .4s}
+.bahn svg{position:absolute;top:0;width:34px;height:34px;border-radius:50%;transition:left .4s}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(250px,30vw,370px);gap:16px}
+#markt{display:grid;gap:10px;grid-template-rows:auto auto minmax(190px,1fr) auto auto}
+#aktien{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+#aktien button{padding:7px 9px;text-align:left;line-height:1.25;position:relative;font-weight:400;font-size:14px}
+#aktien b{display:block;font-weight:800}#aktien i{font-style:normal;white-space:nowrap;display:inline-block}
+#aktien [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#aktien [aria-pressed=true] span{color:inherit}
+#aktien .tip::after{content:"";position:absolute;right:8px;top:9px;width:11px;height:11px;border-radius:50%;background:var(--down);border:2px solid var(--card)}
+#news{background:var(--ink);color:var(--bg);border-radius:10px;padding:9px 14px;font-weight:600;min-height:44px;display:flex;align-items:center;line-height:1.25}
+.chart{background:var(--card);border-radius:14px;position:relative;overflow:hidden;min-height:190px}
+.chart>div{position:absolute;left:14px;top:10px;right:14px;display:flex;justify-content:space-between;gap:10px;align-items:baseline;pointer-events:none}
+.chart h2{font-size:18px}.chart strong{font-size:18px;white-space:nowrap}
+.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.chart text{font:600 13px Figtree,system-ui,sans-serif;fill:var(--soft)}
+.ticket{background:var(--card);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:210px minmax(0,1fr) minmax(150px,200px);gap:8px 18px;align-items:center}
+.hebel{text-align:center}
+.hebel svg{display:block;width:100%;max-width:210px;margin:auto;touch-action:manipulation}
+.hebel svg text{font:800 14px Figtree,system-ui,sans-serif;fill:var(--ink);cursor:pointer;text-anchor:middle}
+#arm{transition:transform .2s cubic-bezier(.3,1.6,.6,1);transform-origin:110px 112px}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--down);display:block}
+.einsatz{display:grid;gap:8px}
+.einsatz strong{font-size:22px;line-height:1.1}
+.chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.chips button{padding:4px 0;background:var(--bg);font-size:14px}
+.chips [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.go{display:grid;gap:8px}
+.go button{min-height:58px;color:var(--on);font-weight:800;font-size:18px}
+#long{background:var(--up)}#short{background:var(--down)}
+#depot{display:grid;gap:6px;align-content:start;min-height:52px}
+#depot>p{padding:12px 14px;border:2px dashed var(--line);border-radius:12px;color:var(--soft);font-size:15px}
+.pos{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border-radius:12px;padding:6px 6px 6px 14px;line-height:1.25}
+.pos b{font-weight:800}.pos div:nth-child(2){text-align:right;font-weight:800}
+.pos small{display:block;font-weight:400}
+.pos button{background:var(--ink);color:var(--bg)}
+#handy{position:relative;min-height:420px}
+.geraet{position:absolute;inset:0;background:var(--phone);border-radius:38px;padding:11px;box-shadow:inset 0 0 0 2px light-dark(#5b2a48,#64304a)}
+.schirm{height:100%;background:var(--screen);border-radius:28px;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr)}
+.leiste{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:9px 18px 7px;font-weight:800;font-size:15px}
+.leiste i{width:74px;height:20px;border-radius:20px;background:var(--phone)}.leiste span:last-child{text-align:right;font-weight:600;font-size:14px}
+#msgs{overflow-y:auto;padding:4px 12px 16px;display:grid;gap:14px;align-content:start;overscroll-behavior:contain}
+.msg{display:grid;grid-template-columns:42px minmax(0,1fr);gap:3px 9px}
+.msg>svg{width:42px;height:42px;border-radius:50%;grid-row:span 2}
+.msg header{display:flex;flex-wrap:wrap;gap:0 8px;align-items:baseline;font-size:15px;line-height:1.2}
+.msg header b{font-weight:800}
+.blase{background:var(--bg);border-radius:4px 16px 16px 16px;padding:9px 12px;font-size:15px;line-height:1.35}
+.blase p+p{margin-top:6px;font-weight:800}
+.blase button{margin-top:8px;width:100%;background:var(--ink);color:var(--bg);font-size:14px;padding:6px}
+.alt{opacity:.72}
+.neu{animation:rein .35s ease-out}
+@keyframes rein{from{transform:translateY(-18px)}}
+nav{display:none}
+#toast{position:fixed;z-index:5;left:50%;top:12px;transform:translateX(-50%);width:min(440px,calc(100% - 24px));display:grid;gap:8px;pointer-events:none}
+#toast button{pointer-events:auto;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;text-align:left;background:var(--phone);color:#ffe6d9;border-radius:16px;padding:10px 14px;line-height:1.3;font-size:15px;font-weight:600;box-shadow:0 6px 0 #0003}
+#toast svg{width:38px;height:38px;border-radius:50%}
+#deck{position:fixed;inset:0;z-index:4;overflow-y:auto;background:var(--bg);display:grid}
+.blatt{margin:auto;width:min(980px,100%);padding:24px 16px;display:grid;gap:20px}
+.blatt h1{font-size:clamp(40px,9vw,92px);letter-spacing:-.01em}
+.blatt h2{font-size:clamp(28px,5vw,46px)}
+.blatt>p{font-size:18px;max-width:62ch}
+.crew{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.crew svg{width:100%;border-radius:16px;display:block}
+.crew b{display:block;font-weight:800;margin-top:6px;line-height:1.15}
+.crew small{display:block;line-height:1.3}
+.start{background:var(--ink);color:var(--bg);font-size:20px;font-weight:800;padding:14px 30px;justify-self:start}
+.kopf{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-block:3px solid var(--ink);padding:6px 0;font-weight:800;flex-wrap:wrap}
+.titel{display:grid;grid-template-columns:minmax(0,1fr) clamp(110px,24vw,230px);gap:24px;align-items:center}
+.titel svg{width:100%;border-radius:18px;display:block}
+.titel p{font-size:18px;margin-top:12px}
+.zahlen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.zahlen strong{display:block;font-size:clamp(19px,3.6vw,32px);font-weight:800;line-height:1.1;overflow-wrap:anywhere}
+.wahl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.wahl button{text-align:left;padding:14px;display:grid;gap:4px;align-content:start;font-weight:400;font-size:15px;line-height:1.35}
+.wahl b{font-weight:800;font-size:17px;line-height:1.2}
+.wahl button:hover:enabled{background:var(--ink);color:var(--bg)}.wahl button:hover:enabled small{color:inherit}
+@media(max-width:1080px){.ticket{grid-template-columns:170px minmax(0,1fr)}.go{grid-column:1/-1;grid-template-columns:1fr 1fr}#aktien{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:820px){.wahl{grid-template-columns:1fr 1fr}header{gap:8px 16px}}
+@media(max-width:660px){
+.app{padding:10px 12px 146px}[data-view=handy].app{padding-bottom:76px}#toast{top:68px}.chart h2,.chart strong{font-size:15px}
+.go{position:fixed;z-index:3;left:0;right:0;bottom:60px;padding:8px 12px 2px;background:var(--bg);border-top:2px solid var(--line)}.go button{min-height:52px}header{grid-template-columns:minmax(0,1fr) auto}.jagd{grid-column:1/-1;grid-row:2}
+main{display:block}#handy{display:none;height:calc(100dvh - 210px)}
+[data-view=handy] #handy{display:block}[data-view=handy] #markt{display:none}
+#markt{grid-template-rows:auto auto 190px auto auto}
+.ticket{grid-template-columns:128px minmax(0,1fr);padding:10px;gap:8px 10px}
+.chips button{font-size:13px}
+nav{position:fixed;z-index:3;bottom:0;left:0;right:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 12px max(8px,env(safe-area-inset-bottom,0px));background:var(--bg)}
+nav [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.crew{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app" data-view="markt">
+  <header>
+    <div class="geld"><div class="big" id="eq">10.000 €</div><small id="ziel">Ziel: 1.000.000 € bis Freitag</small></div>
+    <div class="jagd"><div><span id="stufe">Unauffällig</span><span id="susp">Verdacht 0 %</span></div><div class="bahn" id="bahn"><i></i></div></div>
+    <div class="tools"><button id="ton">Ton aus</button><button id="pause">Pause</button></div>
+  </header>
+  <main>
+    <section id="markt" aria-label="Markt">
+      <div id="aktien"></div>
+      <div id="news" aria-live="polite">Die Börse öffnet gleich.</div>
+      <div class="chart"><svg id="chart" role="img" aria-label="Kursverlauf der gewählten Aktie"></svg><div><h2 id="cname"></h2><strong id="cpreis"></strong></div></div>
+      <div class="ticket">
+        <div class="hebel"><svg id="lever" viewBox="0 0 220 128" aria-hidden="true"></svg><input id="hebel" type="range" min="0" max="5" step="1" value="2" aria-label="Hebel"></div>
+        <div class="einsatz"><div><small>Einsatz</small><br><strong id="stake"></strong></div><div class="chips" id="chips"></div><small id="risk"></small></div>
+        <div class="go"><button id="long">▲ Steigt</button><button id="short">▼ Fällt</button></div>
+      </div>
+      <div id="depot"></div>
+    </section>
+    <section id="handy" aria-label="Nachrichten"><div class="geraet"><div class="schirm"><div class="leiste"><span id="uhr">09:00</span><i></i><span id="tag">Montag</span></div><div id="msgs"></div></div></div></section>
+  </main>
+  <nav><button id="vm" aria-pressed="true">Markt</button><button id="vh" aria-pressed="false">Nachrichten</button></nav>
+</div>
+<div id="toast" aria-live="polite"></div>
+<div id="deck"></div>
+
+<script id="engine">
+// Spiellogik ohne Oberfläche. Der Zustand S ist reines JSON.
+const Engine = (() => {
+  const TPS = 4, DAY = 95 * TPS, START = 10000, GOAL = 1000000, MAXPOS = 4;
+  const LEV = [1, 2, 5, 10, 25, 50], TAGE = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag'];
+  // up/down: [Tipp, Schlagzeile]
+  const STOCKS = [
+    { id: 'KNOL', name: 'Knollinger Kartoffel', p: 42, vol: .0013, up: [
+      ['Knollinger hat die Pommes erfunden, die nie kalt wird. Patent ist durch.', 'Knollinger patentiert ewig heiße Pommes'],
+      ['Die Bahn kauft bei Knollinger 40 Millionen Portionen Kartoffelsalat.', 'Großauftrag: Bahn setzt auf Knollinger-Kartoffelsalat']], down: [
+      ['Im Knollinger-Lager sitzt der Kartoffelkäfer. Alles weg.', 'Käferplage vernichtet Knollinger-Ernte'],
+      ['Knollinger verkauft seit Jahren Rüben als Kartoffeln.', 'Rübenskandal bei Knollinger']] },
+    { id: 'ORBT', name: 'Orbitbahn', p: 128, vol: .0021, up: [
+      ['Die Orbitbahn-Rakete ist pünktlich gestartet. Ja, wirklich pünktlich.', 'Sensation: Orbitbahn startet pünktlich'],
+      ['Orbitbahn kriegt den Zuschlag für die Mondlinie.', 'Orbitbahn baut die Strecke zum Mond']], down: [
+      ['Orbitbahn hat die Rakete falsch herum aufgestellt.', 'Orbitbahn-Rakete bohrt sich in Parkplatz'],
+      ['Weichenstörung im All. Orbitbahn stellt den Betrieb ein.', 'Orbitbahn: Totalausfall wegen Weichenstörung']] },
+    { id: 'HOPF', name: 'Hopfen & Söhne', p: 67, vol: .0012, up: [
+      ['Hopfen & Söhne braut Bier ohne Kater. Die Studie ist echt.', 'Kein Kater mehr: Wunderbier von Hopfen & Söhne'],
+      ['Hopfen & Söhne wird Alleinausschank auf dem größten Volksfest.', 'Hopfen & Söhne sichert sich Volksfest-Monopol']], down: [
+      ['Den Söhnen von Hopfen & Söhne ist das Bier ausgelaufen. In den Fluss.', 'Fluss schäumt: Hopfen & Söhne verliert Jahresproduktion'],
+      ['Die Söhne von Hopfen & Söhne trinken nur noch Tee und steigen aus.', 'Söhne verlassen Hopfen & Söhne']] },
+    { id: 'NICK', name: 'Nickerchen Pharma', p: 215, vol: .0018, up: [
+      ['Die Schlafpille von Nickerchen Pharma ist zugelassen. Prüfer sind begeistert eingeschlafen.', 'Zulassung für Schlafpille von Nickerchen Pharma'],
+      ['Ein Riese will Nickerchen Pharma kaufen, weit über Kurs.', 'Übernahmeangebot für Nickerchen Pharma']], down: [
+      ['Die Schlafpille von Nickerchen macht hellwach. Studie geplatzt.', 'Studie geplatzt: Nickerchen-Pille macht wach'],
+      ['Der Chef von Nickerchen Pharma hat die Bilanz verschlafen. Buchstäblich.', 'Nickerchen Pharma legt keine Bilanz vor']] },
+    { id: 'BLEK', name: 'Blechkamerad Robotik', p: 88, vol: .0025, up: [
+      ['Der neue Roboter von Blechkamerad räumt die Spülmaschine richtig ein.', 'Blechkamerad-Roboter besteht Spülmaschinentest'],
+      ['Blechkamerad liefert 90.000 Roboter an die Behörden.', 'Ämter bestellen 90.000 Blechkameraden']], down: [
+      ['Die Roboter von Blechkamerad haben einen Betriebsrat gegründet und streiken.', 'Streik: Blechkamerad-Roboter legen Arbeit nieder'],
+      ['Blechkamerad ruft alles zurück. Die Staubsauger siezen die Katze nicht mehr.', 'Rückruf aller Blechkamerad-Geräte']] },
+    { id: 'DUFT', name: 'Duftmarke Parfüm', p: 31, vol: .0029, up: [
+      ['Eine Königin trägt das neue Parfüm von Duftmarke. Fotos kommen.', 'Königlicher Duft: Run auf Duftmarke'],
+      ['Duftmarke verdreifacht den Gewinn. Zahlen lagen im Drucker.', 'Duftmarke verdreifacht Gewinn']], down: [
+      ['Das neue Parfüm von Duftmarke zieht Wespen an.', 'Wespenalarm: Duftmarke stoppt Verkauf'],
+      ['Bei Duftmarke riecht es: Die Buchhaltung ist komplett erfunden.', 'Bilanzbetrug bei Duftmarke']] }];
+  const WHO = {
+    mole: { name: 'Maulwurf', rel: .88 }, elster: { name: 'Frau Elster', rel: .96 }, koko: { name: 'Koko', rel: .52 },
+    hai: { name: 'Dr. Hai', rel: .2 }, unk: { name: 'Unbekannt', rel: 0 }, mama: { name: 'Mama', rel: 1 } };
+  const MAMA = ['Hast du heute schon was gegessen?', 'Der Nachbarsjunge ist jetzt Beamter. Nur so.', 'Was genau machst du eigentlich beruflich?', 'Ich hab dir einen Pullover gestrickt. Einen gestreiften.', 'Da war ein netter Herr mit Schlapphut und hat nach dir gefragt.'];
+  const R = Math.random, rnd = (a, b) => a + R() * (b - a), pick = a => a[Math.floor(R() * a.length)];
+  const gauss = () => Math.sqrt(-2 * Math.log(1 - R())) * Math.cos(2 * Math.PI * R());
+  const stock = id => STOCKS.find(x => x.id === id);
+  const clock = t => { const m = 540 + Math.round(t / DAY * 510); return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
+  const about = t => { const m = Math.round((540 + t / DAY * 510) / 10) * 10; return Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0'); };
+
+  function create() {
+    const S = { v: 1, phase: 'start', day: 0, t: 0, T: 0, uid: 1, cash: START, susp: 0, px: {}, open: {}, anchor: {}, hist: {}, push: [], events: [], msgs: [], marks: [], news: '', pos: [], trust: {}, fx: [], perk: '', nextTip: 0, dayStart: START, trades: 0, best: 0, top: '', end: '' };
+    for (const s of STOCKS) { S.px[s.id] = S.anchor[s.id] = S.open[s.id] = s.p; S.hist[s.id] = [s.p]; }
+    for (let i = 0; i < 239; i++) prices(S);
+    S.T = 0; for (const s of STOCKS) S.open[s.id] = S.px[s.id];
+    return S;
+  }
+  function prices(S) {
+    for (const s of STOCKS) {
+      let d = 0;
+      for (const p of S.push) if (p.s === s.id && p.left > 0) { d += p.per; p.left--; }
+      S.anchor[s.id] *= Math.exp(d);
+      S.px[s.id] *= Math.exp(d + s.vol * gauss() + .006 * Math.log(S.anchor[s.id] / S.px[s.id]));
+      const h = S.hist[s.id]; h.push(+S.px[s.id].toFixed(3)); if (h.length > 240) h.shift();
+    }
+    S.push = S.push.filter(p => p.left > 0);
+  }
+  const shove = (S, s, move, ticks) => S.push.push({ s, per: Math.log(1 + move) / ticks, left: ticks });
+  const value = (S, p) => Math.max(0, p.stake * (1 + p.lev * (p.dir * (S.px[p.s] / p.entry - 1) - .0006)));
+  const equity = S => S.cash + S.pos.reduce((a, p) => a + value(S, p), 0);
+  const live = (S, id) => S.events.find(e => e.s === id && !e.done);
+  const heat = (S, x) => { S.susp = Math.max(0, Math.min(100, S.susp + x)); };
+
+  function say(S, from, text, extra) {
+    const m = { id: S.uid++, from, text, at: clock(S.t), day: S.day, ...extra };
+    S.msgs.unshift(m); if (S.msgs.length > 24) S.msgs.pop();
+    S.fx.push({ k: 'msg', id: m.id }); return m;
+  }
+  function tip(S) {
+    const free = STOCKS.filter(s => !live(S, s.id)); if (!free.length) return;
+    const first = S.day === 0 && !S.events.length, s = pick(free);
+    const w = { mole: S.perk === 'mole' ? 7 : 4, elster: 2.4, koko: 2.6, hai: S.day || S.t > DAY / 3 ? 1.8 : 0, unk: S.perk === 'sim' || !S.day ? 0 : .7 + S.susp / 40 };
+    let r = R() * Object.values(w).reduce((a, b) => a + b), from = 'mole';
+    if (!first) for (const k in w) { r -= w[k]; if (r < 0) { from = k; break; } }
+    const told = from === 'hai' ? 1 : R() < .5 ? 1 : -1;
+    const ok = first || (from === 'mole' && S.perk === 'mole') || R() < WHO[from].rel;
+    const [text, head] = pick(told > 0 ? s.up : s.down), newsT = S.t + Math.round(rnd(14, 24) * TPS), um = about(newsT);
+    const e = { id: S.uid++, s: s.id, from, told, ok, head, newsT, mag: rnd(.06, .15), done: false };
+    e.kind = from === 'unk' ? 'trap' : ok ? 'real' : from === 'hai' ? 'pump' : 'fake';
+    S.events.push(e);
+    let t = `${text} Kommt gegen ${um} Uhr raus.`, x = { ev: e.id, s: s.id };
+    if (from === 'koko') t = pick([`Krah! Aufgeschnappt: ${text} So gegen ${um} Uhr. Krah!`, `Psst, krah! ${text} Sagt jedenfalls der Pförtner. ${um} Uhr!`]);
+    if (from === 'hai') t = pick([`${s.name}. Kaufen. Jetzt. Gegen ${um} Uhr knallt es. Frag nicht.`, `Alle meine Freunde kaufen ${s.name}. Du bist doch mein Freund? Bis ${um} Uhr bist du reich.`]);
+    if (from === 'unk') t = pick([`Guten Tag. Als gewöhnlicher Insider teile ich mit: ${s.name} wird ${told > 0 ? 'steigen' : 'fallen'}. Um zeitnahen Handel wird gebeten.`, `Hallo, Mitkrimineller! ${s.name} wird ${told > 0 ? 'steigen' : 'fallen'}, das ist garantiert. Bitte benutzen Sie Ihren vollen Namen.`]);
+    if (from === 'elster') { x.price = Math.max(150, Math.round(equity(S) * .03 / 10) * 10); x.secret = t; t = `Ich weiß etwas über ${s.name}, Herzchen. Gegen ${um} Uhr weiß es jeder. Umsonst ist nur der Käse in der Falle.`; }
+    if (e.kind === 'pump') shove(S, s.id, rnd(.03, .055), Math.round((newsT - S.t) * .8));
+    if (e.kind === 'real') shove(S, s.id, told * e.mag * .08, newsT - S.t);
+    const m = say(S, from, t, x); e.msg = m.id;
+  }
+  function publish(S, e) {
+    e.done = true; const s = stock(e.s); let dir = e.told, move = e.mag;
+    if (e.kind === 'pump') { dir = -1; move = rnd(.11, .19); S.news = `${s.name} stürzt ab. Dr. Hai hat alles verkauft.`; }
+    else if (e.kind === 'trap') { dir = 0; S.news = `${s.name}: heute keine Neuigkeiten.`; }
+    else if (e.kind === 'fake') { if (R() < .55) { dir = -dir; move *= .7; S.news = pick(dir > 0 ? s.up : s.down)[1]; } else { dir = 0; S.news = `${s.name} dementiert Gerüchte.`; } }
+    else S.news = e.head;
+    if (dir) { shove(S, e.s, dir * move * .7, 6); shove(S, e.s, dir * move * .3, 26); }
+    if (move > S.best && dir) { S.best = move; S.top = S.news; }
+    S.marks.push({ s: e.s, T: S.T, dir });
+    const tr = S.trust[e.from] ||= { ok: 0, n: 0 }; tr.n++; if (e.ok && e.kind === 'real') tr.ok++;
+    const m = S.msgs.find(m => m.id === e.msg); if (m) m.fate = e.kind === 'trap' ? 'War eine Falle' : e.kind === 'real' ? 'Hat gestimmt' : 'War falsch';
+    S.fx.push({ k: 'news', s: e.s, dir });
+  }
+  function open(S, id, dir, lev, stake) {
+    stake = Math.floor(stake);
+    if (S.phase !== 'day' || S.pos.length >= MAXPOS || stake < 10 || stake > S.cash) return false;
+    const e = live(S, id), eq = equity(S);
+    S.cash -= stake; S.trades++;
+    S.pos.push({ id: S.uid++, s: id, dir, lev, stake, entry: S.px[id], T: S.T, ev: e ? e.id : 0, share: stake / eq });
+    if (e && e.kind === 'trap' && e.told === dir) { heat(S, 24); S.fx.push({ k: 'trap' }); say(S, 'unk', 'Vielen Dank für Ihre Mitarbeit. Mit freundlichen Grüßen, Ihre Börsenaufsicht.', { trap: 1 }); }
+    check(S); return true;
+  }
+  function close(S, pid, why) {
+    const i = S.pos.findIndex(p => p.id === pid); if (i < 0) return null;
+    const p = S.pos[i], eq = equity(S), v = value(S, p), win = v - p.stake, before = S.susp;
+    S.pos.splice(i, 1); S.cash += v;
+    if (p.ev && win > 0) heat(S, 3 + 27 * Math.min(1.3, win / Math.max(1, eq - win)) + p.lev * .12);
+    else if (p.ev) heat(S, -2);
+    else if (S.T - p.T >= 8 * TPS && p.share >= .05) heat(S, -4);
+    const r = { k: why || 'close', s: p.s, win, heat: S.susp - before }; S.fx.push(r); check(S); return r;
+  }
+  function buy(S, mid) {
+    const m = S.msgs.find(m => m.id === mid); if (!m || !m.secret || m.price > S.cash) return false;
+    S.cash -= m.price; m.text = m.secret; m.paid = 1; delete m.secret; return true;
+  }
+  function finish(S, end) { S.phase = 'end'; S.end = end; S.fx.push({ k: 'end' }); }
+  function check(S) {
+    if (S.phase !== 'day') return;
+    if (S.susp >= 100) finish(S, 'knast');
+    else if (!S.pos.length && S.cash < 100) finish(S, 'pleite');
+  }
+  function step(S) {
+    if (S.phase !== 'day') return;
+    S.t++; S.T++; prices(S); heat(S, -.02);
+    for (const p of [...S.pos]) if (value(S, p) <= 0) close(S, p.id, 'liq');
+    if (S.phase !== 'day') return;
+    for (const e of S.events) if (!e.done && S.t >= e.newsT) publish(S, e);
+    if (S.t >= S.nextTip && S.t < DAY - 27 * TPS) { tip(S); S.nextTip = S.t + Math.round(rnd(8, 13) * TPS); }
+    if (R() < 1 / (75 * TPS) && S.t < DAY - 12 * TPS) {
+      const s = pick(STOCKS.filter(s => !live(S, s.id)));
+      if (s) { const d = R() < .5 ? 1 : -1; S.news = d > 0 ? `Überraschung: Analysten lieben plötzlich ${s.name}` : `Überraschung: Analysten warnen vor ${s.name}`; shove(S, s.id, d * rnd(.03, .07), 10); S.marks.push({ s: s.id, T: S.T, dir: d }); S.fx.push({ k: 'news', s: s.id, dir: d }); }
+    }
+    if (S.t === Math.round(DAY * .55)) say(S, 'mama', MAMA[S.day]);
+    if (S.t >= DAY) {
+      for (const p of [...S.pos]) close(S, p.id, 'bell');
+      if (S.phase !== 'day') return;
+      if (S.day === 4) finish(S, S.cash >= GOAL ? 'million' : 'arm'); else { S.phase = 'evening'; S.fx.push({ k: 'evening' }); }
+    }
+  }
+  function begin(S) { S.phase = 'day'; S.t = 0; S.nextTip = 3 * TPS; S.events = []; S.push = []; S.dayStart = S.cash; S.best = 0; S.top = ''; S.news = `${TAGE[S.day]}, 9 Uhr. Die Börse ist eröffnet.`; for (const s of STOCKS) S.open[s.id] = S.px[s.id]; }
+  const PERKS = [
+    { id: 'schlaf', name: 'Früh ins Bett', txt: 'Verdacht −12', cost: 0 },
+    { id: 'akten', name: 'Akten schreddern', txt: 'Verdacht −35', cost: .1 },
+    { id: 'mole', name: 'Regenwürmer für den Maulwurf', txt: 'Morgen tippt er öfter und immer richtig', cost: .07 },
+    { id: 'sim', name: 'Neue SIM-Karte', txt: 'Verdacht −8, morgen keine Fallen', cost: .04 }];
+  function evening(S, id) {
+    if (S.phase !== 'evening') return;
+    if (id === 'flucht') return finish(S, 'flucht');
+    const p = PERKS.find(p => p.id === id); S.cash -= Math.round(S.cash * p.cost); S.perk = id;
+    heat(S, id === 'schlaf' ? -12 : id === 'akten' ? -35 : id === 'sim' ? -8 : 0);
+    S.day++; begin(S);
+  }
+  return { TPS, DAY, START, GOAL, MAXPOS, LEV, TAGE, STOCKS, WHO, PERKS, create, step, begin, open, close, buy, evening, equity, value, live, stock, clock };
+})();
+</script>
+<script>
+{
+const E = Engine, $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const eur = n => Math.round(n).toLocaleString('de-DE') + ' €', sig = n => (n < 0 ? '−' : '+') + eur(Math.abs(n));
+const pct = (n, d = 1) => (n < 0 ? '−' : '+') + Math.abs(n * 100).toLocaleString('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d }) + ' %';
+const kurs = n => n.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const eye = (x, y, r = 5) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/><circle cx="${x + 1}" cy="${y + 1}" r="${r * .55}" fill="#1b0a14"/>`;
+const FACE = {
+  mole: '<rect width="100" height="100" fill="#e8a33d"/><path d="M12 100c0-52 14-74 38-74s38 22 38 74z" fill="#4a3140"/><path d="M50 26c24 0 38 22 38 74H64c8-30 2-60-14-74z" fill="#35202e"/><path d="M22 40c2-18 14-26 28-26s26 8 28 26z" fill="#ffe14d"/><path d="M50 14c14 0 26 8 28 26H62c0-12-4-22-12-26z" fill="#e0b91f"/><rect x="16" y="37" width="68" height="7" rx="3.500" fill="#e0b91f"/><circle cx="50" cy="26" r="7" fill="#fff"/><g fill="none" stroke="#fff" stroke-width="3"><circle cx="36" cy="54" r="9"/><circle cx="64" cy="54" r="9"/><path d="M45 54h10"/></g><circle cx="36" cy="55" r="2.500" fill="#fff"/><circle cx="64" cy="55" r="2.500" fill="#fff"/><ellipse cx="50" cy="71" rx="12" ry="9" fill="#ff8fa0"/><ellipse cx="46" cy="68" rx="4" ry="2.500" fill="#ffc6cd"/><path d="M42 84q8 6 16 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>',
+  elster: '<rect width="100" height="100" fill="#8fc7d6"/><path d="M16 100c0-20 10-30 18-34V38c0-16 10-24 22-24s22 10 22 24c0 24 8 40 8 62z" fill="#1f1a2e"/><path d="M30 100c0-20 8-30 24-30s22 12 22 30z" fill="#fff"/><path d="M70 60c8 12 16 24 16 40H76c0-16-2-28-6-40z" fill="#2f6f9e"/><path d="M36 36L6 47l30 8z" fill="#3b3550"/><path d="M36 46L6 47l30 8z" fill="#29243b"/>' + eye(50, 36, 7) + '<path d="M42 28q8-6 17 0" stroke="#e9c84a" stroke-width="3" fill="none"/><g fill="#fff5dc" stroke="#d9b98a"><circle cx="36" cy="69" r="4.500"/><circle cx="44" cy="74" r="4.500"/><circle cx="54" cy="76" r="4.500"/><circle cx="64" cy="74" r="4.500"/><circle cx="72" cy="68" r="4.500"/></g>',
+  koko: '<rect width="100" height="100" fill="#ffd84a"/><path d="M18 100c0-50 8-80 36-80 26 0 32 26 32 80z" fill="#d92b3a"/><path d="M66 100c10-18 10-40 4-60 14 10 16 34 16 60z" fill="#2b62c9"/><path d="M46 22c-4-10 0-16 8-18-2 6 2 8 8 6-4 4-4 8-2 12z" fill="#d92b3a"/><ellipse cx="46" cy="44" rx="18" ry="16" fill="#fff3e4"/>' + eye(50, 42, 7) + '<path d="M34 42c-18 0-26 14-20 34 4-8 12-10 22-12z" fill="#3a2530"/><path d="M34 42c-12 2-18 10-19 20 5-7 12-8 20-8z" fill="#5d4150"/><path d="M24 70q8 8 16-3l-4-6z" fill="#241019"/>',
+  hai: '<rect width="100" height="100" fill="#f27a5e"/><path d="M50 4c22 14 34 38 34 66v30H16V70C16 42 28 18 50 4z" fill="#64788f"/><path d="M50 4c22 14 34 38 34 66v30H70c4-40-2-74-20-96z" fill="#4c5e73"/><path d="M22 62q28-14 56 0c0 14-10 24-28 24S22 76 22 62z" fill="#eef3f5"/><path d="M26 64q24-10 48 0-6 16-24 16T26 64z" fill="#6b1023"/><path d="M27 63l5 8 5-10 5 9 5-10 5 0 5 10 5-9 5 10 5-8q-22-9-45 0z" fill="#fff"/>' + eye(32, 42, 5) + eye(68, 42, 5) + '<path d="M24 34l14 5M76 34l-14 5" stroke="#22303f" stroke-width="4" stroke-linecap="round"/><path d="M34 100l10-11h12l10 11z" fill="#fff"/><path d="M46 89h8l3 11H43z" fill="#d92b3a"/>',
+  hund: '<rect width="100" height="100" fill="#4f7d8c"/><path d="M20 100c2-16 14-22 30-22s28 6 30 22z" fill="#c9a877"/><ellipse cx="50" cy="56" rx="27" ry="30" fill="#b9753f"/><path d="M27 38C10 40 8 62 14 82c10 0 16-14 16-34z" fill="#7a4522"/><path d="M73 38c17 2 19 24 13 44-10 0-16-14-16-34z" fill="#653719"/><path d="M50 50c12 0 20 8 20 18s-8 16-20 16-20-6-20-16 8-18 20-18z" fill="#eccfa4"/><ellipse cx="50" cy="60" rx="9" ry="6.500" fill="#241019"/><path d="M50 66v8m-10 0q10 6 20 0" stroke="#241019" stroke-width="3" fill="none" stroke-linecap="round"/>' + eye(39, 46, 5) + eye(60, 46, 5) + '<path d="M12 34q38-12 76 0-38 9-76 0z" fill="#54402f"/><path d="M28 31c2-18 8-23 22-20 14-3 20 2 22 20-14-4-30-4-44 0z" fill="#6d543f"/><path d="M28 31q22-6 44 0v-6q-22-6-44 0z" fill="#241019"/>',
+  unk: '<rect width="100" height="100" fill="#a9808c"/><g fill="#4a2c3a"><path d="M16 100c4-16 16-22 34-22s30 6 34 22z"/><ellipse cx="50" cy="56" rx="27" ry="30"/><path d="M27 38C10 40 8 62 14 82c10 0 16-14 16-34zM73 38c17 2 19 24 13 44-10 0-16-14-16-34zM12 34q38-12 76 0-38 9-76 0z"/><path d="M28 34c2-20 8-26 22-23 14-3 20 3 22 23z"/></g><path d="M42 50c0-11 17-11 17 0 0 8-9 7-9 16" stroke="#ffe6d9" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="50" cy="75" r="3.500" fill="#ffe6d9"/>',
+  mama: '<rect width="100" height="100" fill="#9fc98a"/><path d="M18 100c-2-40 8-70 32-70s34 30 32 70z" fill="#fff8ef"/><path d="M50 30c24 0 34 30 32 70H66c6-30 0-56-16-70z" fill="#ead9c8"/><path d="M36 32c-6-10 2-16 7-10 0-10 12-10 13 0 6-5 13 1 7 11-8-4-18-4-27-1z" fill="#d92b3a"/>' + eye(39, 50, 6) + eye(61, 50, 6) + '<path d="M42 58h16l-8 13z" fill="#f29b1d"/><path d="M50 71c6 4 5 13 0 14-5-1-6-10 0-14z" fill="#d92b3a"/><g fill="none" stroke="#6b3f7a" stroke-width="2.500"><circle cx="39" cy="50" r="9"/><circle cx="61" cy="50" r="9"/><path d="M48 50h4"/></g>'
+};
+const face = k => `<svg viewBox="0 0 100 100" aria-hidden="true">${FACE[k]}</svg>`;
+const NAME = m => m.trap ? 'Kommissar Schnüffel' : E.WHO[m.from].name;
+let S = E.create(), sel = 'KNOL', share = .25, li = 2, paused = false, ton = true, ac = null, posKey = '', unread = 0;
+let best = 0; try { best = +localStorage.getItem('heisser-tipp-best') || 0; ton = localStorage.getItem('heisser-tipp-ton') !== '0'; } catch {}
+
+function beep(...f) { if (!ton || !ac) return; f.forEach((h, i) => { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * .09; o.frequency.value = h; o.type = 'triangle'; g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + .16); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .17); }); }
+function toast(html, fn, ms = 3200) { const b = document.createElement('button'); b.innerHTML = html; b.onclick = () => { b.remove(); fn && fn(); }; $('toast').append(b); while ($('toast').children.length > 2) $('toast').firstChild.remove(); setTimeout(() => b.remove(), ms); }
+const phoneView = () => matchMedia('(max-width:660px)').matches;
+function view(v) { $('app').dataset.view = v; $('vm').ariaPressed = v === 'markt'; $('vh').ariaPressed = v === 'handy'; if (v === 'handy') { unread = 0; $('toast').textContent = ''; } $('vh').textContent = unread ? `Nachrichten (${unread})` : 'Nachrichten'; draw(); }
+
+// Hebelmaschine
+const ang = i => -62 + i * 24.8, at = (i, r) => { const a = (ang(i) - 90) * Math.PI / 180; return [110 + r * Math.cos(a), 112 + r * Math.sin(a)]; };
+$('lever').innerHTML = `<path d="M${at(0, 72)}A72 72 0 0 1 ${at(5, 72)}" fill="none" stroke="var(--ink)" stroke-width="15" stroke-linecap="round"/><path d="M${at(3, 72)}A72 72 0 0 1 ${at(5, 72)}" fill="none" stroke="var(--down)" stroke-width="7" stroke-linecap="round"/>`
+  + E.LEV.map((l, i) => { const [x, y] = at(i, 95); return `<g data-i="${i}"><circle cx="${x}" cy="${y}" r="18" fill="transparent"/><text x="${x}" y="${y + 5}">${l}×</text></g>`; }).join('')
+  + '<g id="arm"><rect x="105" y="42" width="10" height="70" rx="5" fill="#8d8390"/><rect x="105" y="42" width="4" height="70" rx="2" fill="#c9c1cb"/><circle cx="110" cy="40" r="15" fill="#d6172f"/><ellipse cx="105" cy="34" rx="5" ry="3.500" fill="#ff9aa2"/></g><path d="M76 128c0-24 14-34 34-34s34 10 34 34z" fill="var(--ink)"/><circle cx="110" cy="112" r="6" fill="#c9c1cb"/>';
+function setLev(i) { li = i; $('hebel').value = i; $('hebel').setAttribute('aria-valuetext', E.LEV[i] + '-fach'); $('arm').style.transform = `rotate(${ang(i)}deg)`; hud(); }
+$('lever').onclick = e => { const g = e.target.closest('[data-i]'); if (g) setLev(+g.dataset.i); };
+$('hebel').oninput = e => setLev(+e.target.value);
+const SH = [.1, .25, .5, .75, 1];
+$('chips').innerHTML = SH.map(s => `<button data-s="${s}" aria-label="${s * 100} Prozent einsetzen">${s === 1 ? 'Alles' : s * 100 + ' %'}</button>`).join('');
+$('chips').onclick = e => { const b = e.target.closest('button'); if (b) { share = +b.dataset.s; hud(); } };
+$('aktien').innerHTML = E.STOCKS.map(s => `<button data-s="${s.id}" title="${esc(s.name)}"><b>${s.id}</b><span></span></button>`).join('');
+$('aktien').onclick = e => { const b = e.target.closest('button'); if (b) choose(b.dataset.s); };
+$('bahn').insertAdjacentHTML('beforeend', face('hund'));
+function choose(id) { sel = id; hud(); draw(); }
+
+function trade(dir) {
+  if (paused || S.phase !== 'day') return;
+  if (S.pos.length >= E.MAXPOS) return toast('<span></span>Mehr als vier Wetten gehen nicht gleichzeitig.');
+  if (E.open(S, sel, dir, E.LEV[li], S.cash * share)) beep(dir > 0 ? 440 : 330); flush(); render();
+}
+$('long').onclick = () => trade(1); $('short').onclick = () => trade(-1);
+$('depot').onclick = e => { const b = e.target.closest('button'); if (b && !paused) { E.close(S, +b.dataset.p); flush(); render(); } };
+$('msgs').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.buy) { if (paused) return; if (E.buy(S, +b.dataset.buy)) { beep(700, 900); messages(); hud(); } else toast('<span></span>Dafür reicht dein freies Geld nicht.'); }
+  else { choose(b.dataset.s); if (phoneView()) view('markt'); }
+};
+
+function messages(fresh) {
+  $('msgs').innerHTML = S.msgs.map(m => {
+    const tr = S.trust[m.from], done = m.fate || m.day !== S.day, k = m.trap ? 'hund' : m.from;
+    const rec = m.trap || m.from === 'mama' || m.from === 'unk' ? '' : tr ? `${tr.ok} von ${tr.n} richtig` : 'noch keine Bilanz';
+    return `<article class="msg ${done ? 'alt' : ''} ${m.id === fresh ? 'neu' : ''}">${face(k)}<header><b>${NAME(m)}</b><small>${m.day !== S.day ? E.TAGE[m.day].slice(0, 2) + ' ' : ''}${m.at}</small><small>${rec}</small></header><div class="blase"><p>${esc(m.text)}</p>${m.fate ? `<p class="${m.fate === 'Hat gestimmt' ? 'up' : 'down'}">${m.fate}</p>` : ''}${done || !m.s ? '' : (m.secret ? `<button data-buy="${m.id}">Für ${eur(m.price)} kaufen</button>` : '') + `<button data-s="${m.s}">${m.s} ansehen</button>`}</div></article>`;
+  }).join('') || '<p style="padding:20px 6px">Noch keine Nachrichten.</p>';
+}
+function depot() {
+  const key = S.pos.map(p => p.id).join();
+  if (key !== posKey || !$('depot').firstChild) {
+    posKey = key;
+    $('depot').innerHTML = S.pos.map(p => `<div class="pos"><div><b>${p.s}</b> <span class="${p.dir > 0 ? 'up' : 'down'}">${p.dir > 0 ? '▲ steigt' : '▼ fällt'}</span> ${p.lev}×<small>${eur(p.stake)} eingesetzt</small></div><div></div><button data-p="${p.id}" aria-label="${p.s}-Wette schließen">Schließen</button></div>`).join('') || '<p>Noch keine Wette offen. Warte auf einen Tipp oder tarne dich mit einer harmlosen Wette.</p>';
+  }
+  S.pos.forEach((p, i) => { const w = E.value(S, p) - p.stake, d = $('depot').children[i].children[1]; d.className = w < 0 ? 'down' : 'up'; d.innerHTML = `${sig(w)}<small>${pct(w / p.stake, 0)}</small>`; });
+}
+function hud() {
+  const eq = E.equity(S), sp = Math.round(S.susp), stake = Math.floor(S.cash * share), l = E.LEV[li];
+  $('eq').textContent = eur(eq); $('ziel').textContent = eq >= E.GOAL ? 'Ziel erreicht. Jetzt nur nicht erwischen lassen.' : `Ziel: ${eur(E.GOAL)} bis Freitag`;
+  $('stufe').textContent = sp < 30 ? 'Unauffällig' : sp < 55 ? 'Unter Beobachtung' : sp < 80 ? 'Akte ist offen' : 'Zugriff steht bevor'; $('susp').textContent = `Verdacht ${sp} %`;
+  $('bahn').children[0].style.width = sp + '%'; $('bahn').children[1].style.left = `calc(${sp}% - ${sp * .34}px)`;
+  $('uhr').textContent = E.clock(S.t); $('tag').textContent = E.TAGE[S.day]; $('news').textContent = S.news || 'Die Börse öffnet gleich.';
+  $('stake').textContent = eur(stake); $('risk').textContent = l === 1 ? 'Ohne Hebel: Gewinn und Verlust 1 zu 1.' : `${l}×: Alles weg, wenn der Kurs ${kurs(100 / l).replace(',00', '')} % gegen dich läuft.`;
+  for (const b of $('chips').children) b.ariaPressed = +b.dataset.s === share;
+  $('long').disabled = $('short').disabled = paused || S.phase !== 'day' || stake < 10;
+  for (const b of $('aktien').children) { const id = b.dataset.s, c = S.px[id] / S.open[id] - 1; b.ariaPressed = id === sel; b.classList.toggle('tip', !!E.live(S, id)); b.children[1].innerHTML = `<i>${kurs(S.px[id])}</i> <i>${c < 0 ? '▼' : '▲'} ${pct(c).slice(1)}</i>`; b.children[1].className = c < 0 ? 'down' : 'up'; }
+  $('pause').textContent = paused ? 'Weiter' : 'Pause'; $('ton').textContent = ton ? 'Ton aus' : 'Ton an';
+}
+function draw() {
+  const el = $('chart'), W = el.clientWidth, H = el.clientHeight; if (!W || !H) return;
+  const h = S.hist[sel], c = S.px[sel] / S.open[sel] - 1, ps = S.pos.filter(p => p.s === sel);
+  $('cname').textContent = E.stock(sel).name; $('cpreis').textContent = `${kurs(S.px[sel])} € ${pct(c)}`; $('cpreis').className = c < 0 ? 'down' : 'up';
+  let lo = Math.min(...h, ...ps.map(p => p.entry)), hi = Math.max(...h, ...ps.map(p => p.entry)); const mid = (lo + hi) / 2, half = Math.max((hi - lo) / 2 * 1.08, mid * .02); lo = mid - half; hi = mid + half;
+  const R = 58, T = 48, B = 14, x = i => (i + 240 - h.length) / 239 * (W - R), y = v => T + (hi - v) / (hi - lo) * (H - T - B);
+  let o = [.1, .5, .9].map(f => { const v = lo + (hi - lo) * f; return `<path d="M0 ${y(v)}H${W - R}" stroke="var(--line)"/><text x="${W - R + 8}" y="${y(v) + 4}">${kurs(v)}</text>`; }).join('');
+  const pts = h.map((v, i) => x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join('L'), col = c < 0 ? 'var(--down)' : 'var(--up)';
+  o += `<path d="M${pts}L${W - R} ${H}L0 ${H}Z" fill="${col}" opacity=".14"/>`;
+  for (const m of S.marks) { const i = 239 - (S.T - m.T); if (m.s !== sel || i < 0) continue; o += `<path d="M${x(i)} ${T}V${H}" stroke="var(--ink)" stroke-dasharray="3 4"/><text x="${x(i)}" y="${T - 2}" text-anchor="${i > 200 ? 'end' : i < 30 ? 'start' : 'middle'}">Meldung</text>`; }
+  ps.forEach((p, n) => {
+    o += `<path d="M0 ${y(p.entry)}H${W - R}" stroke="var(--ink)" stroke-width="1.500"/><text x="${8 + n * Math.min(118, (W - R) / 4)}" y="${y(p.entry) - 5}" style="fill:var(--ink)">${p.dir > 0 ? '▲' : '▼'} ${W < 480 ? '' : 'Einstieg '}${p.lev}×</text>`;
+    const q = p.entry * (1 - p.dir / p.lev); if (q > lo && q < hi) o += `<path d="M0 ${y(q)}H${W - R}" stroke="var(--down)" stroke-width="2" stroke-dasharray="7 5"/><text x="${W - R - 8}" y="${y(q) - 5}" text-anchor="end" style="fill:var(--down)">Totalverlust</text>`;
+  });
+  o += `<path d="M${pts}" fill="none" stroke="${col}" stroke-width="3" stroke-linejoin="round"/><circle cx="${W - R}" cy="${y(h[h.length - 1])}" r="6" fill="${col}"/>`;
+  el.innerHTML = o;
+}
+function render() { hud(); depot(); draw(); }
+function flush() {
+  const fx = S.fx; S.fx = [];
+  for (const f of fx) {
+    if (f.k === 'msg') {
+      const m = S.msgs.find(m => m.id === f.id); beep(880, 1175);
+      if (phoneView() && $('app').dataset.view === 'markt') { unread++; $('vh').textContent = `Nachrichten (${unread})`; if (m) toast(face(m.trap ? 'hund' : m.from) + `<span>${esc(m.text)}</span>`, () => { if (m.secret || !m.s) view('handy'); else choose(m.s); }, 6500); }
+      else if (m && m.trap) toast(face('hund') + '<span>Falle! Die Börsenaufsicht hat mitgelesen. Verdacht +24.</span>');
+      messages(f.id);
+    }
+    if (f.k === 'news') { messages(); beep(f.dir > 0 ? 520 : f.dir < 0 ? 260 : 390); }
+    if (f.k === 'close' || f.k === 'bell') { const n = Math.round(f.heat); beep(...(f.win > 0 ? [520, 660, 880] : [300, 220])); toast(`<span class="big">${f.win > 0 ? '▲' : '▼'}</span><span>${f.k === 'bell' ? 'Börsenschluss. ' : ''}${f.s} bringt ${sig(f.win)}.${n > 0 ? ` Verdacht +${n}.` : n < 0 ? ` Gut getarnt: Verdacht −${-n}.` : ''}</span>`); }
+    if (f.k === 'liq') { beep(200, 150, 100); toast(`<span class="big">▼</span><span>Totalverlust bei ${f.s}. ${eur(-f.win)} sind weg.</span>`, null, 4500); }
+    if (f.k === 'evening' || f.k === 'end') { posKey = '-'; deck(); }
+  }
+}
+function deck() {
+  const d = $('deck'); d.hidden = S.phase === 'day'; $('app').inert = !d.hidden; if (d.hidden) return;
+  if (S.phase === 'start') d.innerHTML = `<div class="blatt"><h1>Heißer Tipp</h1><p>Mach aus ${eur(E.START)} bis Freitagabend eine Million. Deine Kontakte schreiben dir, was morgen in der Zeitung steht. Du wettest mit Hebel auf steigende oder fallende Kurse. Je auffälliger du gewinnst, desto näher kommt der Spürhund.</p>
+    <div class="crew">${[['mole', 'Maulwurf', 'Sitzt an der Quelle'], ['elster', 'Frau Elster', 'Weiß alles, will Geld'], ['koko', 'Koko', 'Plappert nur nach'], ['hai', 'Dr. Hai', 'Meint es gut mit sich'], ['hund', 'Schnüffel', 'Börsenaufsicht']].map(c => `<div>${face(c[0])}<b>${c[1]}</b><small>${c[2]}</small></div>`).join('')}</div>
+    <p>Wetten ohne Tipp, mindestens acht Sekunden gehalten, senken den Verdacht. Mit Pause kannst du in Ruhe lesen.</p>
+    <button class="start" data-a="start">Börse eröffnen</button><small>${best ? `Dein Rekord: ${eur(best)}. ` : ''}Satire mit erfundenen Firmen und Spielgeld. Echter Insiderhandel ist strafbar.</small></div>`;
+  if (S.phase === 'evening') {
+    const g = S.cash - S.dayStart, up = g >= 0, k = S.susp > 60 ? 'hund' : up ? 'mole' : 'mama';
+    d.innerHTML = `<div class="blatt"><div class="kopf"><span>Der Parkettbote</span><span>${E.TAGE[S.day]}, Abendausgabe</span></div><div class="titel"><div><h2>${S.susp > 60 ? 'Aufsicht jagt Phantom-Händler' : g > S.dayStart ? 'Unbekannter verdoppelt sein Geld an einem Tag' : up ? 'Kleinanleger mit gutem Riecher' : 'Kleinanleger verbrennt sich die Finger'}</h2><p>${S.top ? 'Außerdem: ' + esc(S.top.replace(/\.$/, '')) + '.' : 'Sonst war nicht viel los.'}</p></div>${face(k)}</div>
+    <div class="zahlen"><div><small>Heute</small><strong class="${up ? 'up' : 'down'}">${sig(g)}</strong></div><div><small>Vermögen</small><strong>${eur(S.cash)}</strong></div><div><small>Verdacht</small><strong>${Math.round(S.susp)} %</strong></div></div>
+    <h3>Was machst du heute Abend? Eins geht.</h3><div class="wahl">${E.PERKS.map(p => `<button data-a="${p.id}"><b>${p.name}</b><span>${p.txt}</span><small>${p.cost ? 'Kostet ' + eur(S.cash * p.cost) : 'Kostet nichts'}</small></button>`).join('')}</div>
+    ${S.cash >= E.GOAL ? '<button class="start" data-a="flucht">Mit dem Geld auf die Insel verschwinden</button>' : ''}</div>`;
+  }
+  if (S.phase === 'end') {
+    const T = { knast: ['Erwischt! Spürhund stellt Insider', 'Um 6 Uhr früh klingelt es. Kommissar Schnüffel hat Croissants dabei und einen Haftbefehl. Das Geld ist beschlagnahmt.', 'hund'], pleite: ['Pleite. Alles verzockt', 'Der Hebel wirkt eben in beide Richtungen. Mama hat dein altes Zimmer schon hergerichtet.', 'mama'], arm: ['Freitag, und keine Million', 'Du bist frei und hast noch Geld. Das ist mehr, als die meisten deiner Kontakte von sich sagen können.', 'koko'], million: ['Millionär über Nacht verschwunden', 'Niemand weiß, wer es war. Der Maulwurf bekommt lebenslang Regenwürmer.', 'mole'], flucht: ['Leeres Büro, volles Konto', 'Du bist rechtzeitig ausgestiegen. Auf der Insel gibt es kein Netz und keinen Hebel.', 'mole'] }[S.end];
+    const sum = E.equity(S), counts = S.end !== 'knast', rec = counts && sum > best; if (rec) { best = Math.round(sum); try { localStorage.setItem('heisser-tipp-best', best); } catch {} }
+    d.innerHTML = `<div class="blatt"><div class="kopf"><span>Der Parkettbote</span><span>${E.TAGE[S.day]}, Sonderausgabe</span></div><div class="titel"><div><h2>${T[0]}</h2><p>${T[1]}</p></div>${face(T[2])}</div><div class="zahlen"><div><small>${counts ? 'Vermögen' : 'Beschlagnahmt'}</small><strong>${eur(sum)}</strong></div><div><small>${rec ? 'Neuer Rekord' : 'Rekord'}</small><strong>${best ? eur(best) : 'Noch keiner'}</strong></div><div><small>Wetten</small><strong>${S.trades}</strong></div></div><button class="start" data-a="neu">Neue Woche starten</button></div>`;
+  }
+  d.scrollTop = 0; d.querySelector('button').focus({ preventScroll: true });
+}
+$('deck').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return; const a = b.dataset.a;
+  try { ac ||= new AudioContext(); ac.resume(); } catch {}
+  if (a === 'neu') { S = E.create(); E.begin(S); } else if (a === 'start') E.begin(S); else E.evening(S, a);
+  paused = false; posKey = '-'; unread = 0; $('toast').textContent = ''; view('markt'); messages(); flush(); deck(); render();
+};
+function pause(p) { if (S.phase === 'day') { paused = p; hud(); } }
+$('pause').onclick = () => pause(!paused);
+$('ton').onclick = () => { ton = !ton; try { localStorage.setItem('heisser-tipp-ton', ton ? '1' : '0'); } catch {} hud(); };
+$('vm').onclick = () => view('markt'); $('vh').onclick = () => view('handy');
+document.addEventListener('visibilitychange', () => { if (document.hidden) pause(true); });
+document.addEventListener('keydown', e => {
+  if (S.phase !== 'day' || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return; const k = e.key.toLowerCase();
+  if (k === 'p') pause(!paused); else if (k === 's') trade(1); else if (k === 'f') trade(-1);
+  else if (k === 'x' && S.pos.length && !paused) { E.close(S, S.pos[S.pos.length - 1].id); flush(); render(); }
+  else if (/^[1-6]$/.test(k)) choose(E.STOCKS[k - 1].id);
+});
+$('long').title = 'Taste S'; $('short').title = 'Taste F'; $('pause').title = 'Taste P';
+const ro = new ResizeObserver(draw); ro.observe($('chart'));
+function boot(d) {
+  if (d && d.S && d.S.v === 1) { S = d.S; sel = d.sel; share = d.share; li = d.li; paused = S.phase === 'day'; }
+  setLev(li); messages(); deck(); render();
+  setInterval(() => { if (paused || S.phase !== 'day') return; E.step(S); flush(); render(); }, 1000 / E.TPS);
+}
+const hot = window.claude && window.claude.hot;
+if (hot && hot.snapshot) hot.snapshot(() => ({ S, sel, share, li }));
+if (hot && hot.ready) hot.ready(boot); else boot(hot && hot.data);
+}
+</script>
+</body>
+</html>
