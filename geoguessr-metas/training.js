@@ -74,12 +74,11 @@
 
   function verdict() {
     const q = Q.q, c = BY[q.id], ok = q.answer === q.id, other = !ok && BY[q.answer];
-    const hint = other && (c.mix?.[other.id] || other.mix?.[c.id]);
-    const diff = other && !other.special ? PARTS.filter(([k]) => SAME[k](c) && SAME[k](other) && SAME[k](c) !== SAME[k](other)).slice(0, 3).map(([k, n]) => `${n}: ${c.name} (${low1(App.partText(k, c).split(':')[0])}), ${other.name} (${low1(App.partText(k, other).split(':')[0])}).`) : [];
+    const [first, ...more] = other ? App.versus(c, other) : [];
     const tips = c.tips.slice(0, 3).map((t) => t.replace(/^!/, ''));
-    return `<div class="verdict" id="quiz-verdict"><div><h2>${ok ? `Richtig, ${esc(c.name)}` : `Es war ${esc(c.name)}`}</h2>
-      ${other ? `<p class="lead"><b>So unterscheidest du die beiden:</b> ${esc(hint && c.mix?.[other.id] ? hint : diff[0] || '')}</p>` : ''}
-      ${q.mode === 'szene' ? `<p class="cred" style="margin-bottom:6px">${App.credit(Art.fotos(c.id)[q.foto])}</p>` : ''}<ul class="tips">${[...tips, ...(other ? diff.slice(hint ? 0 : 1, 2) : [])].map((t) => `<li><span>${esc(t)}</span></li>`).join('')}</ul></div>
+    return `<div class="verdict" id="quiz-verdict"><div><h2>${ok ? `Richtig, ${esc(App.mit(c))}` : esc(App.es(c))}</h2>
+      ${first ? `<p class="lead"><b>So unterscheidest du die beiden:</b> ${esc(first)}</p>` : ''}
+      ${q.mode === 'szene' ? `<p class="cred" style="margin-bottom:6px">${App.credit(Art.fotos(c.id)[q.foto])}</p>` : ''}<ul class="tips">${[...tips, ...more.slice(0, 2)].map((t) => `<li><span>${esc(t)}</span></li>`).join('')}</ul></div>
       <div class="row"><button type="button" class="btn" id="quiz-next">Nächstes Land</button><a class="ghostbtn" href="#land-${c.id}">Zum Profil</a>${other && !other.special ? `<button type="button" class="ghostbtn" data-pair="${c.id} ${other.id}">Vergleichen</button>` : ''}</div></div>`;
   }
   const answers = () => {
@@ -124,8 +123,11 @@
     world.region(Q.region);
   }
   function render() {
-    const q0 = Q.q; // Eine gemerkte Frage gilt nur weiter, wenn es ihr Bild noch gibt
-    if (!q0 || !BY[q0.id] || (q0.mode !== Q.mode && !(Q.mode === 'merkmal' && q0.mode === 'szene')) || (q0.mode === 'szene' && !Art.fotos(q0.id)[q0.foto]) || (q0.mode === 'merkmal' && !window.KACHELN[q0.id]?.[q0.crop])) make();
+    // Eine gemerkte Frage gilt nur weiter, wenn es ihr Bild und ihre Antworten noch gibt
+    if (!MODES[Q.mode]) Q.mode = 'szene';
+    if (!REGIONS[Q.region]) Q.region = '';
+    const q0 = Q.q, fits = q0 && BY[q0.id] && (q0.mode === 'hinweise' || q0.opts?.every((id) => BY[id])) && (q0.mode === Q.mode || (Q.mode === 'merkmal' && q0.mode === 'szene'));
+    if (!fits || (q0.mode === 'szene' && !Art.fotos(q0.id)[q0.foto]) || (q0.mode === 'merkmal' && App.crop(q0.part, q0.id, true) !== q0.crop)) make();
     stage();
     const q = Q.q, pct = Q.total ? ` (${Math.round((Q.right / Q.total) * 100)} %)` : '';
     $('#quiz-body').innerHTML = `${q.opts ? answers() : ''}${q.answer ? verdict() : ''}${controls()}
@@ -157,9 +159,10 @@
   };
 
   // ------------------------------------------------------------ Lernstand auf allen Geräten (nur auf claude.ai, privat je Person)
-  const pack = () => ({ progress: state.progress, best: Q.best, cleared: state.cleared });
+  const pack = () => ({ progress: state.progress, best: Q.best, cleared: state.cleared, orte: state.ort.rekord });
   // Je Land gewinnt der Stand mit mehr Übungen; ein Zurücksetzen gilt überall
   function join(d) {
+    for (const k of ['welt', ...Object.keys(REGIONS)]) { const n = Number(d.orte?.[k]) || 0; if (n > (state.ort.rekord[k] || 0)) state.ort.rekord[k] = n; } // beste Punktzahl im Quiz
     if ((d.cleared || 0) < state.cleared) return;
     if ((d.cleared || 0) > state.cleared) { state.progress = {}; Q.best = 0; state.cleared = d.cleared; }
     for (const [k, v] of Object.entries(d.progress || {})) if (BY[k] && Array.isArray(v) && (v[0] || 0) > (state.progress[k]?.[0] || 0)) state.progress[k] = v.slice(0, 3).map((n) => Number(n) || 0);

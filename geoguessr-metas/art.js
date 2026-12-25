@@ -67,9 +67,19 @@
   // Breite und Länge auf die Karte legen (Projektion „Natural Earth“, wie in tools/build-assets.mjs)
   const SIZE = 10000 / (2 * Math.PI * 0.8707);
   const rise = (p) => { const a = p * p, b = a * a; return p * (1.007226 + a * (0.015085 + b * (-0.044475 + 0.028874 * a - 0.005916 * b))); };
+  const TOP = (84.2 * Math.PI) / 180, bend = (a, b) => 0.8707 - 0.131979 * a + b * (-0.013791 + b * (0.003971 * a - 0.001529 * b));
   function spot(lat, lng) {
     const p = (lat * Math.PI) / 180, a = p * p, b = a * a;
-    return [5000 + SIZE * ((lng * Math.PI) / 180) * (0.8707 - 0.131979 * a + b * (-0.013791 + b * (0.003971 * a - 0.001529 * b))), SIZE * (rise((84.2 * Math.PI) / 180) - rise(p))];
+    return [5000 + SIZE * ((lng * Math.PI) / 180) * bend(a, b), SIZE * (rise(TOP) - rise(p))];
+  }
+  // Zurück von der Karte zu Breite und Länge
+  function place(x, y) {
+    const goal = rise(TOP) - y / SIZE;
+    let p = goal;
+    for (let i = 0; i < 12; i++) p -= (rise(p) - goal) / ((rise(p + 1e-5) - rise(p - 1e-5)) / 2e-5);
+    p = Math.max(-1.5, Math.min(1.5, p));
+    const a = p * p, b = a * a, lng = ((x - 5000) / SIZE / bend(a, b)) * (180 / Math.PI);
+    return [(p * 180) / Math.PI, Math.max(-180, Math.min(180, lng))];
   }
   const VIEW = { '': [0, 60, 10000, 4240], eu: [4480, 330, 1900, 1160], af: [4450, 1330, 2200, 2360], as: [5880, 640, 3320, 2360], na: [300, 260, 3420, 2320], sa: [2600, 2120, 1500, 2180], oc: [7820, 1960, 2180, 2000] };
   // Karte einmal anlegen, danach nur noch Klassen und Ausschnitt ändern
@@ -106,5 +116,5 @@
     return api;
   }
 
-  window.Art = { LIZ, esc, typical, first, desc, fotos, datei, zellen, kachel, nummern, vorschau, karte, option, tall, nachweis, quelle, streetview, zeit, stelle, flag, map };
+  window.Art = { LIZ, esc, typical, first, desc, fotos, datei, zellen, kachel, nummern, vorschau, karte, option, tall, nachweis, quelle, streetview, zeit, stelle, flag, map, spot, place, VIEW };
 }

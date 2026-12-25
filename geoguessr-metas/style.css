@@ -294,6 +294,45 @@ dialog::backdrop{background:rgba(15,20,25,.6)}
 .bars i{display:block;height:100%;background:#6ea6ea}
 .bars i+i{background:#46688f}
 
+/* Quiz: Foto und Landkarte */
+.guess{position:relative;z-index:3;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.atlasbox{grid-row:2;position:relative;overflow:hidden;height:var(--map);--a-sea:light-dark(#b9d8e8,#1a2833);--a-land:light-dark(#f4f2ec,#3b444c);--a-line:light-dark(#98a2a9,#77838d);--a-ink:light-dark(#1d242a,#f1f4f6);--a-soft:light-dark(#68737b,#b4bdc4);--a-halo:light-dark(#fff,#1d252c)}
+.atlas{position:absolute;inset:0;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline-offset:-4px}
+.atlas canvas{display:block;width:100%;height:100%}
+.atlas.locked{cursor:grab}
+.atlas.held{cursor:grabbing}
+.atlas-tools{position:absolute;right:8px;top:8px;display:grid;gap:6px}
+.act{grid-row:3;display:flex;background:var(--blue)}
+.act .btn{flex:1 1 0;border-radius:0;height:56px;padding-block:0;font-size:18px;line-height:1.2;flex-direction:column;gap:1px}
+.act .btn small{font-size:14px;font-weight:400}
+.act #ort-why{flex:0 0 36%;box-shadow:inset -1px 0 0 rgba(255,255,255,.35)}
+.play:not(.stack) #ort-why{display:none}
+.act .btn:disabled{background:#3a444d;color:#dfe4e8;cursor:default}
+.score{grid-row:1;display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:baseline;gap:0 14px;padding:9px 16px 0;background:var(--road);color:#fff;font-weight:600}
+.score b{font-size:22px;font-weight:800}
+.score i{grid-column:1/-1;display:block;height:6px;margin:7px -16px 0;background:var(--hot)}
+.hush{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.play.over .guess{position:absolute;right:16px;bottom:16px;width:300px;border-radius:12px;overflow:hidden;box-shadow:0 0 0 3px #fff,0 6px 0 3px rgba(15,25,35,.28);transition:width .16s}
+.play.over .atlasbox{height:190px;transition:height .16s}
+.play.over .guess.open{width:min(660px,58vw)}
+.play.over .guess:not(.open) .atlas-tools{display:none}
+.play.over .open .atlasbox{height:min(440px,calc(var(--photo) - 130px))}
+.play.beside{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.play.beside .guess{height:var(--photo)}
+.play.beside .atlasbox{height:auto}
+.play.beside .gantry{position:absolute;max-width:calc(52% - 32px);border-radius:14px}
+.play.stack .guess{height:calc(var(--map) + 58px)}
+.play.stack .atlasbox{height:auto}
+.stack .atlas-tools{top:auto;bottom:8px;display:flex;flex-direction:row-reverse}
+.stack .atlas-tools [data-zoom=all]{display:none}
+.play.ende .gantry{position:static;max-width:none;border-radius:0;justify-content:center;text-align:center;box-shadow:inset 0 0 0 3px var(--blue),inset 0 0 0 5px #fff;padding:16px 12px}
+.play.ende .town{flex:1;justify-content:center}
+.play.ende .atlasbox{height:clamp(300px,56vh,540px)}
+#ort-body{scroll-margin-top:76px}
+.ort-row{gap:10px 20px;margin-top:20px}
+.rounds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px 16px;margin-top:18px}
+.rounds small{display:block;font-size:14.500px;line-height:1.4;color:var(--soft)}
+
 /* Vergleich */
 .cmp{display:grid;gap:0;margin-top:20px}
 .cmp-row{display:grid;grid-template-columns:150px repeat(var(--n),minmax(0,1fr));gap:18px;padding:18px 0;border-top:1px solid var(--rule);align-items:start}
@@ -365,10 +404,11 @@ details summary{cursor:pointer;font-weight:600;color:var(--link);min-height:44px
   .side{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
   .answers{grid-template-columns:repeat(2,minmax(0,1fr))}
   .stats,.foot .wide{grid-template-columns:minmax(0,1fr)}
+  .rounds{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:760px){
   .foot{padding-bottom:calc(clamp(28px,4vw,60px) + 68px)}
-  .tabs{position:fixed;z-index:30;inset:auto 0 0;background:var(--blue);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:0;box-shadow:0 -1px 0 rgba(255,255,255,.35)}
+  .tabs{position:fixed;z-index:30;inset:auto 0 0;background:var(--blue);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,.9fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.050fr) minmax(0,1.150fr);gap:0;margin:0;box-shadow:0 -1px 0 rgba(255,255,255,.35)}
   .tabs a{flex-direction:column;justify-content:center;gap:2px;font-size:13px;min-height:62px;padding:4px 0;letter-spacing:-.01em;border-bottom:0;border-top-width:4px}
   .tabs a[aria-current]{border-color:transparent;background:rgba(255,255,255,.2)}
   .tabs svg{display:block}

@@ -11,8 +11,10 @@
 
   // ------------------------------------------------------------ Zustand: im Browser gemerkt, beim Neuladen der Seite übernommen
   const KEY = 'geo-metas-1';
-  const state = { view: 'laender', id: 'no', foto: 0, marks: true, worldRegion: '', picks: { side: ['l'], plate: ['wy'], center: ['white'] }, text: '', clue: 'side', example: true, compare: ['de', 'at'], sheet: 'bollard', sheetRegion: '', quiz: { mode: 'szene', region: '', q: null, right: 0, total: 0, streak: 0, best: 0 }, progress: {}, cleared: 0 };
-  const merge = (data) => { for (const k of Object.keys(state)) if (data && data[k] !== undefined && data[k] !== null && typeof data[k] === typeof state[k]) state[k] = data[k]; };
+  const state = { view: 'laender', id: 'no', foto: 0, marks: true, worldRegion: '', picks: { side: ['l'], plate: ['wy'], center: ['white'] }, text: '', clue: 'side', example: true, compare: ['de', 'at'], sheet: 'bollard', sheetRegion: '', quiz: { mode: 'szene', region: '', q: null, right: 0, total: 0, streak: 0, best: 0 }, ort: { region: '', spiel: null, rekord: {}, zuletzt: [] }, progress: {}, cleared: 0 };
+  // Nur Werte der passenden Art übernehmen. Training und Quiz halten ihren Teil des Zustands fest, dort zählt deshalb jedes Feld einzeln
+  const fits = (a, b) => b !== undefined && b !== null && (a === null ? typeof b === 'object' : typeof b === typeof a && Array.isArray(b) === Array.isArray(a));
+  const merge = (data, into = state) => { for (const k of Object.keys(into)) if (data && fits(into[k], data[k])) { if (into === state && (k === 'quiz' || k === 'ort')) merge(data[k], state[k]); else into[k] = data[k]; } };
   let timer = 0;
   const App = window.App = {
     state, LANDS, COUNTRIES, SORTED, BY, REGIONS, views: {}, $, $$, esc, list, byName,
@@ -44,6 +46,12 @@
     const d = part === 'bollard' ? desc('bollard', typical(c.bollard)[0]) : '';
     return t + (d ? `: ${d}` : '');
   };
+  // Name mit Artikel, wo er im Satz nötig ist: „Es war die Schweiz“
+  const ARTIKEL = { ch: 'die', nl: 'die', sk: 'die', tr: 'die', ua: 'die', mn: 'die', us: 'die', ph: 'die', do: 'die', im: 'die', fo: 'die', cx: 'die', cc: 'die', lb: 'der', gb: 'das Vereinigte Königreich', ae: 'die Vereinigten Arabischen Emirate', vi: 'die Amerikanischen Jungferninseln', mp: 'die Nördlichen Marianen' };
+  App.mit = (c) => { const a = ARTIKEL[c.id]; return !a ? c.name : a.includes(' ') ? a : `${a} ${c.name}`; };
+  App.es = (c) => `Es ${['nl', 'us', 'ph', 'fo', 'ae', 'vi', 'mp', 'cc'].includes(c.id) ? 'waren' : 'war'} ${App.mit(c)}`;
+  // So unterscheiden sich zwei Länder: zuerst die Hinweise aus den Profilen, dann sichtbare Unterschiede an Schildern und Straße
+  App.versus = (c, o) => [c.mix?.[o.id], o.mix?.[c.id], ...(o.special ? [] : PARTS.filter(([k]) => SAME[k](c) && SAME[k](o) && SAME[k](c) !== SAME[k](o)).slice(0, 3).map(([k, n]) => `${n}: ${c.name} (${low1(App.partText(k, c).split(':')[0])}), ${o.name} (${low1(App.partText(k, o).split(':')[0])}).`))].filter(Boolean);
 
   // ------------------------------------------------------------ Fotos im Betrachter
   // Zeigt Foto i eines Landes in einem Element; der vorige Betrachter wird abgeräumt und seine Zeichenfläche wiederverwendet

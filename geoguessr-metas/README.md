@@ -7,6 +7,7 @@ Lern-App auf Deutsch: Woran erkennt man in GeoGuessr die 125 Länder mit Street 
 | Länder | Steckbrief je Land mit beschrifteten Fotos, typischen Merkmalen, Verwechslungsgefahr und Karte |
 | Finder | Das passende Foto antippen oder ein Wort vom Schild eingeben, übrig bleiben die möglichen Länder |
 | Training | Drei Übungen. Länder, die noch nicht sitzen, kommen öfter dran |
+| Quiz | Wie im Spiel: fünf Straßenfotos, jedes Mal auf der Karte tippen, dazu sofort Entfernung, Punkte und die Merkmale, an denen man das Land erkannt hätte |
 | Vergleich | Zwei oder drei Länder nebeneinander, Unterschiede zuerst |
 | Spickzettel | Ein Merkmal in allen Ländern, dazu Sprachen, Buchstaben, Internet-Endungen und Vorwahlen |
 
@@ -31,13 +32,15 @@ Reines HTML, CSS und JavaScript ohne Build-Schritt.
 | `data/europe.js` bis `data/oceania.js` | Länderdaten je Region |
 | `data/extras.js` | Sondergebiete mit sehr wenigen Aufnahmen, Sprachen mit Buchstaben und Schilderwörtern |
 | `data/world.js`, `flags.webp` | Karte und Flaggen, erzeugt mit `tools/build-assets.mjs` |
+| `data/atlas.js` | Genauere Karte für das Quiz mit Orten, Seen und Bundesstaaten, erzeugt mit `tools/build-atlas.mjs`. Lädt erst nach dem Start der App |
 | `clues.js` | Beschriftungen aller Werte, Suche und Erkennung von Wörtern (ohne Seite nutzbar) |
 | `fotos/` | 440 Fotos, dazu Bögen mit Ausschnitten (`k/`, mehrere Länder je Bogen), Beispielbilder für den Finder (`o/`) und die Titelbilder (`alle.webp`). Als Artefakt darf die App höchstens 512 Dateien haben |
 | `data/fotos.js`, `data/beispiele.js` | Urheber, Lizenz, Quelle, Aufnahmeort und die Stellen der Merkmale im Bild |
 | `art.js` | Fotos, Ausschnitte, Nachweise, Flaggen und Karten |
 | `blick.js`, `labels.js` | Bildbetrachter für Fotos und Rundblicke, Platzierung der Beschriftungen |
 | `app.js` | Zustand, Adressen, Auswahlfenster, Länderansicht |
-| `finder.js`, `training.js`, `lists.js` | Die übrigen Bereiche |
+| `finder.js`, `training.js`, `lists.js` | Finder, Training, Vergleich und Spickzettel |
+| `karte.js`, `quiz.js` | Karte zum Ziehen, Zoomen und Tippen; das Quiz „Wo ist das?“ |
 
 ## Datenfelder
 
@@ -71,7 +74,7 @@ Nach jeder Änderung prüfen:
 node geoguessr-metas/check.mjs
 ```
 
-Das Skript findet unbekannte Werte, fehlende Flaggen und Kartenformen, zu lange Texte und Länder, die der Finder mit ihren eigenen Merkmalen nicht finden würde. Bei den Fotos prüft es, ob jede Datei da ist, die Maße stimmen, jede Markierung im Bild liegt und Urheber, Quelle und Lizenz eingetragen sind.
+Das Skript findet unbekannte Werte, fehlende Flaggen und Kartenformen, zu lange Texte und Länder, die der Finder mit ihren eigenen Merkmalen nicht finden würde. Bei den Fotos prüft es, ob jede Datei da ist, die Maße stimmen, jede Markierung im Bild liegt und Urheber, Quelle und Lizenz eingetragen sind. Außerdem muss jeder Aufnahmeort im angegebenen Land liegen, sonst wäre die Lösung im Quiz falsch.
 
 ## Fotos
 
@@ -89,6 +92,7 @@ Die Bilder wurden zugeschnitten, verkleinert und zum Teil aufgehellt, lesbare Ke
 | `start`, `nord` | Nur Rundblicke: Blickrichtung beim Öffnen und Norden, in Prozent der Bildbreite |
 | `von`, `liz`, `url`, `qu` | Urheber, Kürzel der Lizenz (Liste in `art.js`), Seite des Originals, Herkunft |
 | `lat`, `lng`, `zeit` | Aufnahmeort und Monat, soweit bekannt |
+| `ort` | Ersatz für `lat` und `lng`, wenn nur die Gegend bekannt ist: `[Breite, Länge, Umkreis in km, Ortsangabe]`, aus Bildbeschreibung, Wikipedia und Wikidata. Fotos ganz ohne Ort kommen im Quiz nicht vor |
 | `marken` | `[Merkmal, x, y, Breite, eigener Text]` in Prozent des Bilds. Der eigene Text steht dabei, wenn das Bild nicht den typischen Fall zeigt |
 
 Für einige Antworten im Finder gab es kein freies Foto, das sie sicher zeigt. Sie stehen dort als Text unter „Ohne Foto“.
@@ -101,6 +105,17 @@ Nur nötig, wenn Länder dazukommen. Die Pakete landen außerhalb des Repos:
 npm install --prefix /tmp/karte world-atlas@2.0.2 topojson-client topojson-simplify d3-geo flag-icons@7.9.0 playwright
 MODULE_DIR=/tmp/karte node geoguessr-metas/tools/build-assets.mjs
 ```
+
+Die Karte im Quiz entsteht aus den Originaldaten von Natural Earth. Welche Dateien nötig sind, steht am Anfang des Skripts:
+
+```bash
+npm install --prefix /tmp/karte shapefile topojson-server topojson-client topojson-simplify
+MODULE_DIR=/tmp/karte NE_DIR=/tmp/natural-earth node geoguessr-metas/tools/build-atlas.mjs
+```
+
+## Punkte im Quiz
+
+`5000 · e^(−10 · Entfernung / 14.917 km)`, also ungefähr wie auf der Weltkarte im Spiel: 500 km daneben bringen etwa 3.580 Punkte, 2.000 km noch 1.310. Bei Fotos mit ungefährem Ort zählt die Entfernung ab dem Rand des Umkreises. Die beste Punktzahl je Gebiet und ob das Land stimmte, landen beim Lernstand.
 
 ## Quellen
 

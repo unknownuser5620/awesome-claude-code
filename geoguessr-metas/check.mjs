@@ -3,8 +3,8 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 const dir = new URL('.', import.meta.url);
 globalThis.window = globalThis;
-for (const f of ['data/europe.js', 'data/africa.js', 'data/asia.js', 'data/americas.js', 'data/oceania.js', 'data/extras.js', 'data/world.js', 'data/fotos.js', 'data/beispiele.js', 'clues.js', 'art.js']) vm.runInThisContext(fs.readFileSync(new URL(f, dir), 'utf8'), { filename: f });
-const { COUNTRIES, SPECIALS, LANGS, WORLD, FLAGS, FOTOS, KACHELN, BEISPIELE, LAENDERBOGEN, Clues, Art } = globalThis;
+for (const f of ['data/europe.js', 'data/africa.js', 'data/asia.js', 'data/americas.js', 'data/oceania.js', 'data/extras.js', 'data/world.js', 'data/fotos.js', 'data/beispiele.js', 'data/atlas.js', 'clues.js', 'art.js']) vm.runInThisContext(fs.readFileSync(new URL(f, dir), 'utf8'), { filename: f });
+const { COUNTRIES, SPECIALS, LANGS, WORLD, ATLAS, FLAGS, FOTOS, KACHELN, BEISPIELE, LAENDERBOGEN, Clues, Art } = globalThis;
 const errors = [];
 const say = (c, text) => errors.push(`${c.id}: ${text}`);
 const ids = new Set(COUNTRIES.map((c) => c.id));
@@ -82,5 +82,34 @@ for (const [id, w] of Object.entries(BEISPIELE)) {
 for (const f of da) if (!genutzt.has(f)) errors.push(`fotos/${f} wird nirgends benutzt`);
 if (da.size > 485) errors.push(`${da.size} Bilddateien: Ein Artefakt auf claude.ai fasst höchstens 512 Dateien, etwa 20 davon braucht der Code`);
 
+// ------------------------------------------------------------ Quiz: Jedes Foto muss in seinem Land liegen, sonst wäre die Lösung falsch
+const ringe = (d) => d.split('M').filter(Boolean).map((r) => { const n = r.match(/-?\d+/g).map(Number), p = [[n[0], n[1]]]; for (let i = 2; i < n.length; i += 2) p.push([p.at(-1)[0] + n[i], p.at(-1)[1] + n[i + 1]]); return p; });
+// Abstand zur Landesfläche in Karteneinheiten (eine sind etwa vier Kilometer), innen 0
+function abstand(id, lat, lng) {
+  const p = Art.spot(lat, lng), k = ATLAS.k;
+  if (!ATLAS.land[id]) { const q = WORLD.points[id]; return q ? Math.hypot(q[0] - p[0], q[1] - p[1]) : Infinity; }
+  const x = p[0] * k, y = p[1] * k; let innen = false, nah = Infinity;
+  for (const r of ringe(ATLAS.land[id])) for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
+    const [a, b] = r[i], [c, d] = r[j], u = c - a, v = d - b, t = Math.max(0, Math.min(1, ((x - a) * u + (y - b) * v) / (u * u + v * v || 1)));
+    if (b > y !== d > y && x < (u * (y - b)) / v + a) innen = !innen;
+    nah = Math.min(nah, Math.hypot(x - a - t * u, y - b - t * v) / k);
+  }
+  return innen ? 0 : nah;
+}
+let orte = 0, grob = 0;
+for (const c of COUNTRIES) {
+  if (!ATLAS.name[c.id] && !WORLD.points[c.id]) say(c, 'fehlt auf der Karte im Quiz');
+  let da2 = 0;
+  for (const f of FOTOS[c.id] || []) {
+    const [lat, lng, r = 0, wo] = f.lat !== undefined ? [f.lat, f.lng] : f.ort || [];
+    if (lat === undefined) continue;
+    da2++; orte++; if (r) grob++;
+    if (f.ort && (f.lat !== undefined || !(r > 0 && r <= 50) || !/^(in|im|bei|auf|an|am|zwischen|südlich) /.test(wo || ''))) errors.push(`${f.id}: ungefährer Ort unvollständig`);
+    const weit = abstand(c.id, lat, lng);
+    if (weit > 4) errors.push(`${f.id}: Aufnahmeort ${lat}, ${lng} liegt etwa ${Math.round(weit * 4)} km außerhalb von ${c.name}`);
+  }
+  if (!da2 && c.cov !== 'uncommon') say(c, 'hat kein Foto mit bekanntem Ort und kommt im Quiz nie vor');
+}
+
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
-console.log(`${COUNTRIES.length} Länder, ${SPECIALS.length} Sondergebiete und ${Object.keys(LANGS).length} Sprachen geprüft, dazu ${zahl} Fotos, ${teile} Ausschnitte und ${wahl} Beispielbilder: alles in Ordnung.`);
+console.log(`${COUNTRIES.length} Länder, ${SPECIALS.length} Sondergebiete und ${Object.keys(LANGS).length} Sprachen geprüft, dazu ${zahl} Fotos, ${teile} Ausschnitte, ${wahl} Beispielbilder und ${orte} Aufnahmeorte (${grob} ungefähr): alles in Ordnung.`);
