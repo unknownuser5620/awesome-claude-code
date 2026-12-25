@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Heißer Tipp</title>
-<meta name="claude:search" content="Ein satirisches Börsenspiel auf Deutsch über Insiderhandel. Zwielichtige Tiere schicken Tipps aufs Handy, man wettet mit Hebel von 1× bis 50× auf steigende oder fallende Kurse erfundener Firmen und muss dabei der Börsenaufsicht entkommen. Lachsrosa Zeitungslook mit Kurschart, Hebelmaschine und Handy. Trading-Simulator, Aktien-Spiel, insider trading game.">
+<meta name="claude:search" content="Ein satirisches Börsenspiel auf Deutsch über Insiderhandel. Man ist Vermögensverwalter der erfundenen Bank Security Mortgage, zwielichtige Tiere schicken Tipps aufs Handy, und man wettet mit Hebel von 1× bis 500× auf steigende oder fallende Kurse erfundener Firmen und muss dabei der Börsenaufsicht entkommen. Lachsrosa Zeitungslook mit Kurschart, Hebelmaschine und Handy. Trading-Simulator, Aktien-Spiel, insider trading game.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -27,6 +27,8 @@ small{font-size:13px;color:var(--soft)}
 .app{min-height:100%;max-width:1320px;margin:auto;padding:14px 16px;display:grid;gap:12px;grid-template-rows:auto 1fr}
 header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 28px;align-items:center}
 .geld .big{font-size:clamp(26px,3.6vw,40px);white-space:nowrap}
+.bank{display:flex;gap:6px;align-items:center;font-weight:800;color:var(--ink)}.bank svg{width:14px}
+#hebelwert{display:block;font-weight:800;font-size:18px;line-height:1.2}
 .tools{display:flex;gap:8px}
 .jagd{display:grid;gap:4px}
 .jagd div:first-child{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:14px}
@@ -51,7 +53,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) clamp(250px,30vw,370px);ga
 .ticket{background:var(--card);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:210px minmax(0,1fr) minmax(150px,200px);gap:8px 18px;align-items:center}
 .hebel{text-align:center}
 .hebel svg{display:block;width:100%;max-width:210px;margin:auto;touch-action:manipulation}
-.hebel svg text{font:800 14px Figtree,system-ui,sans-serif;fill:var(--ink);cursor:pointer;text-anchor:middle}
+.hebel svg text{font:800 12.500px Figtree,system-ui,sans-serif;fill:var(--ink);cursor:pointer;text-anchor:middle}
 #arm{transition:transform .2s cubic-bezier(.3,1.6,.6,1);transform-origin:110px 112px}
 input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--down);display:block}
 .einsatz{display:grid;gap:8px}
@@ -93,7 +95,7 @@ nav{display:none}
 .blatt h1{font-size:clamp(40px,9vw,92px);letter-spacing:-.01em}
 .blatt h2{font-size:clamp(28px,5vw,46px)}
 .blatt>p{font-size:18px;max-width:62ch}
-.crew{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.crew{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
 .crew svg{width:100%;border-radius:16px;display:block}
 .crew b{display:block;font-weight:800;margin-top:6px;line-height:1.15}
 .crew small{display:block;line-height:1.3}
@@ -120,7 +122,7 @@ main{display:block}#handy{display:none;height:calc(100dvh - 210px)}
 .chips button{font-size:13px}
 nav{position:fixed;z-index:3;bottom:0;left:0;right:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 12px max(8px,env(safe-area-inset-bottom,0px));background:var(--bg)}
 nav [aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.crew{grid-template-columns:repeat(3,minmax(0,1fr))}
+.crew{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 8px}.crew b{font-size:14px}.geld .big{font-size:20px}.hebel svg text{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -128,7 +130,7 @@ nav [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 <body>
 <div class="app" id="app" data-view="markt">
   <header>
-    <div class="geld"><div class="big" id="eq">10.000 €</div><small id="ziel">Ziel: 1.000.000 € bis Freitag</small></div>
+    <div class="geld"><small class="bank"><svg viewBox="0 0 20 22" aria-hidden="true"><path d="M10 0l10 4v7c0 6-5 9-10 11C5 20 0 17 0 11V4z" fill="var(--ink)"/><circle cx="10" cy="8" r="3.500" fill="var(--bg)"/><path d="M8.700 10h2.600l1.200 6h-5z" fill="var(--bg)"/></svg>Security Mortgage</small><div class="big" id="eq">1.000.000 €</div><small id="ziel"></small></div>
     <div class="jagd"><div><span id="stufe">Unauffällig</span><span id="susp">Verdacht 0 %</span></div><div class="bahn" id="bahn"><i></i></div></div>
     <div class="tools"><button id="ton">Ton aus</button><button id="pause">Pause</button></div>
   </header>
@@ -138,7 +140,7 @@ nav [aria-pressed=true]{background:var(--ink);color:var(--bg)}
       <div id="news" aria-live="polite">Die Börse öffnet gleich.</div>
       <div class="chart"><svg id="chart" role="img" aria-label="Kursverlauf der gewählten Aktie"></svg><div><h2 id="cname"></h2><strong id="cpreis"></strong></div></div>
       <div class="ticket">
-        <div class="hebel"><svg id="lever" viewBox="0 0 220 128" aria-hidden="true"></svg><input id="hebel" type="range" min="0" max="5" step="1" value="2" aria-label="Hebel"></div>
+        <div class="hebel"><svg id="lever" viewBox="-8 -4 236 132" aria-hidden="true"></svg><strong id="hebelwert"></strong><input id="hebel" type="range" min="0" max="8" step="1" value="2" aria-label="Hebel"></div>
         <div class="einsatz"><div><small>Einsatz</small><br><strong id="stake"></strong></div><div class="chips" id="chips"></div><small id="risk"></small></div>
         <div class="go"><button id="long">▲ Steigt</button><button id="short">▼ Fällt</button></div>
       </div>
@@ -154,8 +156,9 @@ nav [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 <script id="engine">
 // Spiellogik ohne Oberfläche. Der Zustand S ist reines JSON.
 const Engine = (() => {
-  const TPS = 4, DAY = 95 * TPS, START = 10000, GOAL = 1000000, MAXPOS = 4;
-  const LEV = [1, 2, 5, 10, 25, 50], TAGE = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag'];
+  const TPS = 4, DAY = 95 * TPS, START = 1000000, GOAL = 100000000, MAXPOS = 4, FEE = .0006, CAP = 10;
+  const ZIELE = [.1, .25, .35, .5, .5];
+  const LEV = [1, 2, 5, 10, 25, 50, 100, 200, 500], TAGE = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag'];
   // up/down: [Tipp, Schlagzeile]
   const STOCKS = [
     { id: 'KNOL', name: 'Knollinger Kartoffel', p: 42, vol: .0013, up: [
@@ -190,7 +193,8 @@ const Engine = (() => {
       ['Bei Duftmarke riecht es: Die Buchhaltung ist komplett erfunden.', 'Bilanzbetrug bei Duftmarke']] }];
   const WHO = {
     mole: { name: 'Maulwurf', rel: .88 }, elster: { name: 'Frau Elster', rel: .96 }, koko: { name: 'Koko', rel: .52 },
-    hai: { name: 'Dr. Hai', rel: .2 }, unk: { name: 'Unbekannt', rel: 0 }, mama: { name: 'Mama', rel: 1 } };
+    hai: { name: 'Dr. Hai', rel: .2 }, unk: { name: 'Unbekannt', rel: 0 }, mama: { name: 'Mama', rel: 1 },
+    geier: { name: 'Direktor Geier', rel: 1 }, zaster: { name: 'Frau von Zaster', rel: 1 } };
   const MAMA = ['Hast du heute schon was gegessen?', 'Der Nachbarsjunge ist jetzt Beamter. Nur so.', 'Was genau machst du eigentlich beruflich?', 'Ich hab dir einen Pullover gestrickt. Einen gestreiften.', 'Da war ein netter Herr mit Schlapphut und hat nach dir gefragt.'];
   const R = Math.random, rnd = (a, b) => a + R() * (b - a), pick = a => a[Math.floor(R() * a.length)];
   const gauss = () => Math.sqrt(-2 * Math.log(1 - R())) * Math.cos(2 * Math.PI * R());
@@ -199,7 +203,7 @@ const Engine = (() => {
   const about = t => { const m = Math.round((540 + t / DAY * 510) / 10) * 10; return Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0'); };
 
   function create() {
-    const S = { v: 1, phase: 'start', day: 0, t: 0, T: 0, uid: 1, cash: START, susp: 0, px: {}, open: {}, anchor: {}, hist: {}, push: [], events: [], msgs: [], marks: [], news: '', pos: [], trust: {}, fx: [], perk: '', nextTip: 0, dayStart: START, trades: 0, best: 0, top: '', end: '' };
+    const S = { v: 2, loan: null, halt: {}, bericht: [], phase: 'start', day: 0, t: 0, T: 0, uid: 1, cash: START, susp: 0, px: {}, open: {}, anchor: {}, hist: {}, push: [], events: [], msgs: [], marks: [], news: '', pos: [], trust: {}, fx: [], perk: '', nextTip: 0, dayStart: START, trades: 0, best: 0, top: '', end: '' };
     for (const s of STOCKS) { S.px[s.id] = S.anchor[s.id] = S.open[s.id] = s.p; S.hist[s.id] = [s.p]; }
     for (let i = 0; i < 239; i++) prices(S);
     S.T = 0; for (const s of STOCKS) S.open[s.id] = S.px[s.id];
@@ -216,8 +220,8 @@ const Engine = (() => {
     S.push = S.push.filter(p => p.left > 0);
   }
   const shove = (S, s, move, ticks) => S.push.push({ s, per: Math.log(1 + move) / ticks, left: ticks });
-  const value = (S, p) => Math.max(0, p.stake * (1 + p.lev * (p.dir * (S.px[p.s] / p.entry - 1) - .0006)));
-  const equity = S => S.cash + S.pos.reduce((a, p) => a + value(S, p), 0);
+  const value = (S, p) => Math.min(p.stake * (1 + CAP), Math.max(0, p.stake * (1 + p.lev * (p.dir * (S.px[p.s] / p.entry - 1) - FEE))));
+  const equity = S => S.cash + S.pos.reduce((a, p) => a + value(S, p), 0) - (S.loan ? S.loan.back : 0);
   const live = (S, id) => S.events.find(e => e.s === id && !e.done);
   const heat = (S, x) => { S.susp = Math.max(0, Math.min(100, S.susp + x)); };
 
@@ -242,7 +246,7 @@ const Engine = (() => {
     if (from === 'koko') t = pick([`Krah! Aufgeschnappt: ${text} So gegen ${um} Uhr. Krah!`, `Psst, krah! ${text} Sagt jedenfalls der Pförtner. ${um} Uhr!`]);
     if (from === 'hai') t = pick([`${s.name}. Kaufen. Jetzt. Gegen ${um} Uhr knallt es. Frag nicht.`, `Alle meine Freunde kaufen ${s.name}. Du bist doch mein Freund? Bis ${um} Uhr bist du reich.`]);
     if (from === 'unk') t = pick([`Guten Tag. Als gewöhnlicher Insider teile ich mit: ${s.name} wird ${told > 0 ? 'steigen' : 'fallen'}. Um zeitnahen Handel wird gebeten.`, `Hallo, Mitkrimineller! ${s.name} wird ${told > 0 ? 'steigen' : 'fallen'}, das ist garantiert. Bitte benutzen Sie Ihren vollen Namen.`]);
-    if (from === 'elster') { x.price = Math.max(150, Math.round(equity(S) * .03 / 10) * 10); x.secret = t; t = `Ich weiß etwas über ${s.name}, Herzchen. Gegen ${um} Uhr weiß es jeder. Umsonst ist nur der Käse in der Falle.`; }
+    if (from === 'elster') { x.price = Math.max(15000, Math.round(equity(S) * .03 / 1000) * 1000); x.secret = t; t = `Ich weiß etwas über ${s.name}, Herzchen. Gegen ${um} Uhr weiß es jeder. Umsonst ist nur der Käse in der Falle.`; }
     if (e.kind === 'pump') shove(S, s.id, rnd(.03, .055), Math.round((newsT - S.t) * .8));
     if (e.kind === 'real') shove(S, s.id, told * e.mag * .08, newsT - S.t);
     const m = say(S, from, t, x); e.msg = m.id;
@@ -255,17 +259,17 @@ const Engine = (() => {
     else S.news = e.head;
     if (dir) { shove(S, e.s, dir * move * .7, 6); shove(S, e.s, dir * move * .3, 26); }
     if (move > S.best && dir) { S.best = move; S.top = S.news; }
-    S.marks.push({ s: e.s, T: S.T, dir });
+    S.marks.push({ s: e.s, T: S.T, dir }); S.halt[e.s] = S.T + 2 * TPS;
     const tr = S.trust[e.from] ||= { ok: 0, n: 0 }; tr.n++; if (e.ok && e.kind === 'real') tr.ok++;
     const m = S.msgs.find(m => m.id === e.msg); if (m) m.fate = e.kind === 'trap' ? 'War eine Falle' : e.kind === 'real' ? 'Hat gestimmt' : 'War falsch';
     S.fx.push({ k: 'news', s: e.s, dir });
   }
   function open(S, id, dir, lev, stake) {
     stake = Math.floor(stake);
-    if (S.phase !== 'day' || S.pos.length >= MAXPOS || stake < 10 || stake > S.cash) return false;
+    if (S.phase !== 'day' || S.pos.length >= MAXPOS || stake < 1000 || stake > S.cash || S.halt[id] > S.T) return false;
     const e = live(S, id), eq = equity(S);
     S.cash -= stake; S.trades++;
-    S.pos.push({ id: S.uid++, s: id, dir, lev, stake, entry: S.px[id], T: S.T, ev: e ? e.id : 0, share: stake / eq });
+    S.pos.push({ id: S.uid++, s: id, dir, lev, stake, entry: S.px[id], T: S.T, ev: e ? e.id : 0, share: stake / Math.max(1, eq) });
     if (e && e.kind === 'trap' && e.told === dir) { heat(S, 24); S.fx.push({ k: 'trap' }); say(S, 'unk', 'Vielen Dank für Ihre Mitarbeit. Mit freundlichen Grüßen, Ihre Börsenaufsicht.', { trap: 1 }); }
     check(S); return true;
   }
@@ -273,10 +277,24 @@ const Engine = (() => {
     const i = S.pos.findIndex(p => p.id === pid); if (i < 0) return null;
     const p = S.pos[i], eq = equity(S), v = value(S, p), win = v - p.stake, before = S.susp;
     S.pos.splice(i, 1); S.cash += v;
-    if (p.ev && win > 0) heat(S, 3 + 27 * Math.min(1.3, win / Math.max(1, eq - win)) + p.lev * .12);
+    if (p.ev && win > 0) heat(S, 3 + 27 * Math.min(1.3, win / Math.max(1, eq - win)) + Math.min(45, p.lev * .12));
     else if (p.ev) heat(S, -2);
     else if (S.T - p.T >= 8 * TPS && p.share >= .05) heat(S, -4);
     const r = { k: why || 'close', s: p.s, win, heat: S.susp - before }; S.fx.push(r); check(S); return r;
+  }
+  function accept(S, mid) {
+    const m = S.msgs.find(m => m.id === mid); if (!m || !m.loan || m.taken || S.loan || S.phase !== 'day' || m.day !== S.day) return false;
+    S.loan = m.loan; S.cash += m.loan.amt; m.taken = 1; return true;
+  }
+  function settle(S) {
+    S.bericht = [];
+    if (S.loan) {
+      const rest = S.cash - S.loan.back; S.cash = Math.max(0, rest); S.loan = null;
+      if (rest < 0) { heat(S, 25); S.bericht.push('Frau von Zaster bekommt ihr Geld nicht ganz zurück und beschwert sich: Verdacht +25.'); } else S.bericht.push('Frau von Zaster hat ihr Geld mit Gewinn zurück.');
+    }
+    if (S.cash / S.dayStart - 1 >= ZIELE[S.day]) { heat(S, -10); S.bericht.push('Tagesziel geschafft. Direktor Geier lässt eine Akte verschwinden: Verdacht −10.'); }
+    else S.bericht.push('Tagesziel verfehlt. Direktor Geier schaut aus dem Fenster und schweigt.');
+    check(S);
   }
   function buy(S, mid) {
     const m = S.msgs.find(m => m.id === mid); if (!m || !m.secret || m.price > S.cash) return false;
@@ -284,29 +302,32 @@ const Engine = (() => {
   }
   function finish(S, end) { S.phase = 'end'; S.end = end; S.fx.push({ k: 'end' }); }
   function check(S) {
-    if (S.phase !== 'day') return;
+    if (S.phase !== 'day' || S.t >= DAY && S.loan) return;
     if (S.susp >= 100) finish(S, 'knast');
-    else if (!S.pos.length && S.cash < 100) finish(S, 'pleite');
+    else if (!S.pos.length && S.cash < 10000) finish(S, 'pleite');
   }
   function step(S) {
     if (S.phase !== 'day') return;
     S.t++; S.T++; prices(S); heat(S, -.02);
-    for (const p of [...S.pos]) if (value(S, p) <= 0) close(S, p.id, 'liq');
+    for (const p of [...S.pos]) { const v = value(S, p); if (v <= 0) close(S, p.id, 'liq'); else if (v >= p.stake * (1 + CAP)) close(S, p.id, 'cap'); }
     if (S.phase !== 'day') return;
     for (const e of S.events) if (!e.done && S.t >= e.newsT) publish(S, e);
     if (S.t >= S.nextTip && S.t < DAY - 27 * TPS) { tip(S); S.nextTip = S.t + Math.round(rnd(8, 13) * TPS); }
     if (R() < 1 / (75 * TPS) && S.t < DAY - 12 * TPS) {
       const s = pick(STOCKS.filter(s => !live(S, s.id)));
-      if (s) { const d = R() < .5 ? 1 : -1; S.news = d > 0 ? `Überraschung: Analysten lieben plötzlich ${s.name}` : `Überraschung: Analysten warnen vor ${s.name}`; shove(S, s.id, d * rnd(.03, .07), 10); S.marks.push({ s: s.id, T: S.T, dir: d }); S.fx.push({ k: 'news', s: s.id, dir: d }); }
+      if (s) { const d = R() < .5 ? 1 : -1; S.news = d > 0 ? `Überraschung: Analysten lieben plötzlich ${s.name}` : `Überraschung: Analysten warnen vor ${s.name}`; shove(S, s.id, d * rnd(.03, .07), 10); S.marks.push({ s: s.id, T: S.T, dir: d }); S.halt[s.id] = S.T + 2 * TPS; S.fx.push({ k: 'news', s: s.id, dir: d }); }
     }
+    if (S.t === TPS) say(S, 'geier', `Guten Morgen. Die Security Mortgage erwartet heute ${Math.round(ZIELE[S.day] * 100)} % Rendite. Wie Sie das machen, will ich nicht wissen.`);
+    if (S.t === Math.round(DAY * .22)) { const amt = Math.round(Math.max(100000, equity(S)) * .4 / 10000) * 10000, back = Math.round(amt * 1.1); say(S, 'zaster', 'Hallöchen! Ich hätte da etwas Kleingeld übrig. Heute Abend möchte ich es mit 10 % Zinsen zurück, sonst rufe ich die Aufsicht an.', { loan: { amt, back } }); }
     if (S.t === Math.round(DAY * .55)) say(S, 'mama', MAMA[S.day]);
     if (S.t >= DAY) {
       for (const p of [...S.pos]) close(S, p.id, 'bell');
       if (S.phase !== 'day') return;
+      settle(S); if (S.phase !== 'day') return;
       if (S.day === 4) finish(S, S.cash >= GOAL ? 'million' : 'arm'); else { S.phase = 'evening'; S.fx.push({ k: 'evening' }); }
     }
   }
-  function begin(S) { S.phase = 'day'; S.t = 0; S.nextTip = 3 * TPS; S.events = []; S.push = []; S.dayStart = S.cash; S.best = 0; S.top = ''; S.news = `${TAGE[S.day]}, 9 Uhr. Die Börse ist eröffnet.`; for (const s of STOCKS) S.open[s.id] = S.px[s.id]; }
+  function begin(S) { S.phase = 'day'; S.t = 0; S.nextTip = 3 * TPS; S.events = []; S.push = []; S.dayStart = S.cash; S.best = 0; S.top = ''; S.halt = {}; S.news = `${TAGE[S.day]}, 9 Uhr. Die Börse ist eröffnet.`; for (const s of STOCKS) S.open[s.id] = S.px[s.id]; }
   const PERKS = [
     { id: 'schlaf', name: 'Früh ins Bett', txt: 'Verdacht −12', cost: 0 },
     { id: 'akten', name: 'Akten schreddern', txt: 'Verdacht −35', cost: .1 },
@@ -319,7 +340,7 @@ const Engine = (() => {
     heat(S, id === 'schlaf' ? -12 : id === 'akten' ? -35 : id === 'sim' ? -8 : 0);
     S.day++; begin(S);
   }
-  return { TPS, DAY, START, GOAL, MAXPOS, LEV, TAGE, STOCKS, WHO, PERKS, create, step, begin, open, close, buy, evening, equity, value, live, stock, clock };
+  return { FEE, CAP, ZIELE, accept, TPS, DAY, START, GOAL, MAXPOS, LEV, TAGE, STOCKS, WHO, PERKS, create, step, begin, open, close, buy, evening, equity, value, live, stock, clock };
 })();
 </script>
 <script>
@@ -327,6 +348,7 @@ const Engine = (() => {
 const E = Engine, $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const eur = n => Math.round(n).toLocaleString('de-DE') + ' €', sig = n => (n < 0 ? '−' : '+') + eur(Math.abs(n));
 const pct = (n, d = 1) => (n < 0 ? '−' : '+') + Math.abs(n * 100).toLocaleString('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d }) + ' %';
+const mio = n => Math.abs(n) >= 1e7 ? (n / 1e6).toLocaleString('de-DE', { maximumFractionDigits: 1 }) + ' Mio. €' : eur(n);
 const kurs = n => n.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const eye = (x, y, r = 5) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/><circle cx="${x + 1}" cy="${y + 1}" r="${r * .55}" fill="#1b0a14"/>`;
 const FACE = {
@@ -336,12 +358,14 @@ const FACE = {
   hai: '<rect width="100" height="100" fill="#f27a5e"/><path d="M50 4c22 14 34 38 34 66v30H16V70C16 42 28 18 50 4z" fill="#64788f"/><path d="M50 4c22 14 34 38 34 66v30H70c4-40-2-74-20-96z" fill="#4c5e73"/><path d="M22 62q28-14 56 0c0 14-10 24-28 24S22 76 22 62z" fill="#eef3f5"/><path d="M26 64q24-10 48 0-6 16-24 16T26 64z" fill="#6b1023"/><path d="M27 63l5 8 5-10 5 9 5-10 5 0 5 10 5-9 5 10 5-8q-22-9-45 0z" fill="#fff"/>' + eye(32, 42, 5) + eye(68, 42, 5) + '<path d="M24 34l14 5M76 34l-14 5" stroke="#22303f" stroke-width="4" stroke-linecap="round"/><path d="M34 100l10-11h12l10 11z" fill="#fff"/><path d="M46 89h8l3 11H43z" fill="#d92b3a"/>',
   hund: '<rect width="100" height="100" fill="#4f7d8c"/><path d="M20 100c2-16 14-22 30-22s28 6 30 22z" fill="#c9a877"/><ellipse cx="50" cy="56" rx="27" ry="30" fill="#b9753f"/><path d="M27 38C10 40 8 62 14 82c10 0 16-14 16-34z" fill="#7a4522"/><path d="M73 38c17 2 19 24 13 44-10 0-16-14-16-34z" fill="#653719"/><path d="M50 50c12 0 20 8 20 18s-8 16-20 16-20-6-20-16 8-18 20-18z" fill="#eccfa4"/><ellipse cx="50" cy="60" rx="9" ry="6.500" fill="#241019"/><path d="M50 66v8m-10 0q10 6 20 0" stroke="#241019" stroke-width="3" fill="none" stroke-linecap="round"/>' + eye(39, 46, 5) + eye(60, 46, 5) + '<path d="M12 34q38-12 76 0-38 9-76 0z" fill="#54402f"/><path d="M28 31c2-18 8-23 22-20 14-3 20 2 22 20-14-4-30-4-44 0z" fill="#6d543f"/><path d="M28 31q22-6 44 0v-6q-22-6-44 0z" fill="#241019"/>',
   unk: '<rect width="100" height="100" fill="#a9808c"/><g fill="#4a2c3a"><path d="M16 100c4-16 16-22 34-22s30 6 34 22z"/><ellipse cx="50" cy="56" rx="27" ry="30"/><path d="M27 38C10 40 8 62 14 82c10 0 16-14 16-34zM73 38c17 2 19 24 13 44-10 0-16-14-16-34zM12 34q38-12 76 0-38 9-76 0z"/><path d="M28 34c2-20 8-26 22-23 14-3 20 3 22 23z"/></g><path d="M42 50c0-11 17-11 17 0 0 8-9 7-9 16" stroke="#ffe6d9" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="50" cy="75" r="3.500" fill="#ffe6d9"/>',
+  geier: '<rect width="100" height="100" fill="#c9b6e0"/><path d="M8 100c0-26 14-36 42-36s42 10 42 36z" fill="#2c2a3d"/><path d="M50 64c28 0 42 10 42 36H68c0-14-6-28-18-36z" fill="#1f1d2d"/><path d="M42 100l8-18 8 18z" fill="#fff"/><path d="M47 84h6l3 16H44z" fill="#00655a"/><path d="M36 74c-2-26-4-52 16-52s22 22 14 52z" fill="#f0a4a0"/><path d="M52 22c20 0 22 22 14 52H56c8-20 8-40-4-52z" fill="#d98582"/><path d="M20 72c4-10 12-6 16-10 6 6 22 6 30 0 4 4 12 0 16 10-8 10-54 10-62 0z" fill="#fff"/><path d="M42 42c-16-2-26 6-26 22 6-8 14-8 26-8z" fill="#f2c14b"/><path d="M42 50c-12-1-22 4-26 14 6-8 14-8 26-8z" fill="#c9932a"/>' + eye(48, 38, 6) + '<path d="M40 30l17 4" stroke="#6d3436" stroke-width="4" stroke-linecap="round"/><path d="M32 22h42v5H32z" fill="#1f1d2d"/><path d="M37 5h32v18H37z" fill="#2c2a3d"/><path d="M37 17h32v6H37z" fill="#00655a"/>',
+  zaster: '<rect width="100" height="100" fill="#7fb5a8"/><path d="M14 100c0-22 14-30 36-30s36 8 36 30z" fill="#8a2f5c"/><path d="M24 34L20 10l22 12zM76 34l4-24-22 12z" fill="#e88a9c"/><ellipse cx="50" cy="50" rx="34" ry="32" fill="#ffb3bf"/><path d="M50 18c19 0 34 14 34 32S69 82 50 82c16-10 20-50 0-64z" fill="#f59aaa"/><ellipse cx="50" cy="60" rx="15" ry="11" fill="#e8788d"/><ellipse cx="44" cy="60" rx="3" ry="4.500" fill="#7a2338"/><ellipse cx="56" cy="60" rx="3" ry="4.500" fill="#7a2338"/>' + eye(36, 43, 5) + eye(64, 43, 5) + '<circle cx="64" cy="43" r="10" fill="none" stroke="#e9c84a" stroke-width="3"/><path d="M74 46q6 20 0 34" stroke="#e9c84a" stroke-width="2" fill="none"/><path d="M42 74q8 6 16 0" stroke="#7a2338" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M30 20l6-14 8 9 6-12 6 12 8-9 6 14z" fill="#e9c84a"/><g fill="#fff5dc"><circle cx="30" cy="84" r="4.500"/><circle cx="40" cy="88" r="4.500"/><circle cx="50" cy="90" r="4.500"/><circle cx="60" cy="88" r="4.500"/><circle cx="70" cy="84" r="4.500"/></g>',
   mama: '<rect width="100" height="100" fill="#9fc98a"/><path d="M18 100c-2-40 8-70 32-70s34 30 32 70z" fill="#fff8ef"/><path d="M50 30c24 0 34 30 32 70H66c6-30 0-56-16-70z" fill="#ead9c8"/><path d="M36 32c-6-10 2-16 7-10 0-10 12-10 13 0 6-5 13 1 7 11-8-4-18-4-27-1z" fill="#d92b3a"/>' + eye(39, 50, 6) + eye(61, 50, 6) + '<path d="M42 58h16l-8 13z" fill="#f29b1d"/><path d="M50 71c6 4 5 13 0 14-5-1-6-10 0-14z" fill="#d92b3a"/><g fill="none" stroke="#6b3f7a" stroke-width="2.500"><circle cx="39" cy="50" r="9"/><circle cx="61" cy="50" r="9"/><path d="M48 50h4"/></g>'
 };
 const face = k => `<svg viewBox="0 0 100 100" aria-hidden="true">${FACE[k]}</svg>`;
 const NAME = m => m.trap ? 'Kommissar Schnüffel' : E.WHO[m.from].name;
 let S = E.create(), sel = 'KNOL', share = .25, li = 2, paused = false, ton = true, ac = null, posKey = '', unread = 0;
-let best = 0; try { best = +localStorage.getItem('heisser-tipp-best') || 0; ton = localStorage.getItem('heisser-tipp-ton') !== '0'; } catch {}
+let best = 0; try { best = +localStorage.getItem('heisser-tipp-best2') || (+localStorage.getItem('heisser-tipp-best') || 0) * 100; ton = localStorage.getItem('heisser-tipp-ton') !== '0'; } catch {}
 
 function beep(...f) { if (!ton || !ac) return; f.forEach((h, i) => { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * .09; o.frequency.value = h; o.type = 'triangle'; g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + .16); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .17); }); }
 function toast(html, fn, ms = 3200) { const b = document.createElement('button'); b.innerHTML = html; b.onclick = () => { b.remove(); fn && fn(); }; $('toast').append(b); while ($('toast').children.length > 2) $('toast').firstChild.remove(); setTimeout(() => b.remove(), ms); }
@@ -349,11 +373,11 @@ const phoneView = () => matchMedia('(max-width:660px)').matches;
 function view(v) { $('app').dataset.view = v; $('vm').ariaPressed = v === 'markt'; $('vh').ariaPressed = v === 'handy'; if (v === 'handy') { unread = 0; $('toast').textContent = ''; } $('vh').textContent = unread ? `Nachrichten (${unread})` : 'Nachrichten'; draw(); }
 
 // Hebelmaschine
-const ang = i => -62 + i * 24.8, at = (i, r) => { const a = (ang(i) - 90) * Math.PI / 180; return [110 + r * Math.cos(a), 112 + r * Math.sin(a)]; };
-$('lever').innerHTML = `<path d="M${at(0, 72)}A72 72 0 0 1 ${at(5, 72)}" fill="none" stroke="var(--ink)" stroke-width="15" stroke-linecap="round"/><path d="M${at(3, 72)}A72 72 0 0 1 ${at(5, 72)}" fill="none" stroke="var(--down)" stroke-width="7" stroke-linecap="round"/>`
-  + E.LEV.map((l, i) => { const [x, y] = at(i, 95); return `<g data-i="${i}"><circle cx="${x}" cy="${y}" r="18" fill="transparent"/><text x="${x}" y="${y + 5}">${l}×</text></g>`; }).join('')
+const ang = i => -76 + i * 19, at = (i, r) => { const a = (ang(i) - 90) * Math.PI / 180; return [110 + r * Math.cos(a), 112 + r * Math.sin(a)]; };
+$('lever').innerHTML = `<path d="M${at(0, 72)}A72 72 0 0 1 ${at(8, 72)}" fill="none" stroke="var(--ink)" stroke-width="15" stroke-linecap="round"/><path d="M${at(5, 72)}A72 72 0 0 1 ${at(8, 72)}" fill="none" stroke="var(--down)" stroke-width="7" stroke-linecap="round"/>`
+  + E.LEV.map((l, i) => { const [x, y] = at(i, 97); return `<g data-i="${i}"><circle cx="${x}" cy="${y}" r="15" fill="transparent"/><text x="${x}" y="${y + 5}">${l}×</text></g>`; }).join('')
   + '<g id="arm"><rect x="105" y="42" width="10" height="70" rx="5" fill="#8d8390"/><rect x="105" y="42" width="4" height="70" rx="2" fill="#c9c1cb"/><circle cx="110" cy="40" r="15" fill="#d6172f"/><ellipse cx="105" cy="34" rx="5" ry="3.500" fill="#ff9aa2"/></g><path d="M76 128c0-24 14-34 34-34s34 10 34 34z" fill="var(--ink)"/><circle cx="110" cy="112" r="6" fill="#c9c1cb"/>';
-function setLev(i) { li = i; $('hebel').value = i; $('hebel').setAttribute('aria-valuetext', E.LEV[i] + '-fach'); $('arm').style.transform = `rotate(${ang(i)}deg)`; hud(); }
+function setLev(i) { li = i; $('hebel').value = i; $('hebel').setAttribute('aria-valuetext', E.LEV[i] + '-fach'); $('hebelwert').textContent = `Hebel ${E.LEV[i]}×`; $('arm').style.transform = `rotate(${ang(i)}deg)`; hud(); }
 $('lever').onclick = e => { const g = e.target.closest('[data-i]'); if (g) setLev(+g.dataset.i); };
 $('hebel').oninput = e => setLev(+e.target.value);
 const SH = [.1, .25, .5, .75, 1];
@@ -367,21 +391,23 @@ function choose(id) { sel = id; hud(); draw(); }
 function trade(dir) {
   if (paused || S.phase !== 'day') return;
   if (S.pos.length >= E.MAXPOS) return toast('<span></span>Mehr als vier Wetten gehen nicht gleichzeitig.');
+  if (S.halt[sel] > S.T) return toast('<span></span>Handel kurz ausgesetzt: Die Meldung ist gerade raus.');
   if (E.open(S, sel, dir, E.LEV[li], S.cash * share)) beep(dir > 0 ? 440 : 330); flush(); render();
 }
 $('long').onclick = () => trade(1); $('short').onclick = () => trade(-1);
 $('depot').onclick = e => { const b = e.target.closest('button'); if (b && !paused) { E.close(S, +b.dataset.p); flush(); render(); } };
 $('msgs').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.buy) { if (paused) return; if (E.buy(S, +b.dataset.buy)) { beep(700, 900); messages(); hud(); } else toast('<span></span>Dafür reicht dein freies Geld nicht.'); }
+  if (b.dataset.loan) { if (!paused && E.accept(S, +b.dataset.loan)) { beep(600, 800); messages(); render(); } }
+  else if (b.dataset.buy) { if (paused) return; if (E.buy(S, +b.dataset.buy)) { beep(700, 900); messages(); hud(); } else toast('<span></span>Dafür reicht dein freies Geld nicht.'); }
   else { choose(b.dataset.s); if (phoneView()) view('markt'); }
 };
 
 function messages(fresh) {
   $('msgs').innerHTML = S.msgs.map(m => {
     const tr = S.trust[m.from], done = m.fate || m.day !== S.day, k = m.trap ? 'hund' : m.from;
-    const rec = m.trap || m.from === 'mama' || m.from === 'unk' ? '' : tr ? `${tr.ok} von ${tr.n} richtig` : 'noch keine Bilanz';
-    return `<article class="msg ${done ? 'alt' : ''} ${m.id === fresh ? 'neu' : ''}">${face(k)}<header><b>${NAME(m)}</b><small>${m.day !== S.day ? E.TAGE[m.day].slice(0, 2) + ' ' : ''}${m.at}</small><small>${rec}</small></header><div class="blase"><p>${esc(m.text)}</p>${m.fate ? `<p class="${m.fate === 'Hat gestimmt' ? 'up' : 'down'}">${m.fate}</p>` : ''}${done || !m.s ? '' : (m.secret ? `<button data-buy="${m.id}">Für ${eur(m.price)} kaufen</button>` : '') + `<button data-s="${m.s}">${m.s} ansehen</button>`}</div></article>`;
+    const rec = m.trap || ['mama', 'unk', 'geier', 'zaster'].includes(m.from) ? '' : tr ? `${tr.ok} von ${tr.n} richtig` : 'noch keine Bilanz';
+    return `<article class="msg ${done ? 'alt' : ''} ${m.id === fresh ? 'neu' : ''}">${face(k)}<header><b>${NAME(m)}</b><small>${m.day !== S.day ? E.TAGE[m.day].slice(0, 2) + ' ' : ''}${m.at}</small><small>${rec}</small></header><div class="blase"><p>${esc(m.text)}</p>${m.fate ? `<p class="${m.fate === 'Hat gestimmt' ? 'up' : 'down'}">${m.fate}</p>` : ''}${m.loan && !done ? m.taken ? `<p>${eur(m.loan.amt)} angenommen, abends sind ${eur(m.loan.back)} fällig.</p>` : `<button data-loan="${m.id}">${eur(m.loan.amt)} annehmen</button>` : ''}${done || !m.s ? '' : (m.secret ? `<button data-buy="${m.id}">Für ${eur(m.price)} kaufen</button>` : '') + `<button data-s="${m.s}">${m.s} ansehen</button>`}</div></article>`;
   }).join('') || '<p style="padding:20px 6px">Noch keine Nachrichten.</p>';
 }
 function depot() {
@@ -394,13 +420,13 @@ function depot() {
 }
 function hud() {
   const eq = E.equity(S), sp = Math.round(S.susp), stake = Math.floor(S.cash * share), l = E.LEV[li];
-  $('eq').textContent = eur(eq); $('ziel').textContent = eq >= E.GOAL ? 'Ziel erreicht. Jetzt nur nicht erwischen lassen.' : `Ziel: ${eur(E.GOAL)} bis Freitag`;
+  $('eq').textContent = mio(eq); $('ziel').textContent = eq >= E.GOAL ? 'Ziel erreicht!' : `Ziel ${mio(E.GOAL)}, heute ${pct(eq / S.dayStart - 1, 0)} von +${Math.round(E.ZIELE[S.day] * 100)} %`;
   $('stufe').textContent = sp < 30 ? 'Unauffällig' : sp < 55 ? 'Unter Beobachtung' : sp < 80 ? 'Akte ist offen' : 'Zugriff steht bevor'; $('susp').textContent = `Verdacht ${sp} %`;
   $('bahn').children[0].style.width = sp + '%'; $('bahn').children[1].style.left = `calc(${sp}% - ${sp * .34}px)`;
   $('uhr').textContent = E.clock(S.t); $('tag').textContent = E.TAGE[S.day]; $('news').textContent = S.news || 'Die Börse öffnet gleich.';
-  $('stake').textContent = eur(stake); $('risk').textContent = l === 1 ? 'Ohne Hebel: Gewinn und Verlust 1 zu 1.' : `${l}×: Alles weg, wenn der Kurs ${kurs(100 / l).replace(',00', '')} % gegen dich läuft.`;
+  $('stake').textContent = eur(stake); $('risk').textContent = l === 1 ? 'Ohne Hebel: Gewinn und Verlust 1 zu 1.' : `Alles weg bei ${kurs(100 / l - E.FEE * 100)} % Gegenwind.` + (l >= 100 ? ` Gebühr ${Math.round(l * E.FEE * 100)} %, Auszahlung bei +1.000 %.` : '');
   for (const b of $('chips').children) b.ariaPressed = +b.dataset.s === share;
-  $('long').disabled = $('short').disabled = paused || S.phase !== 'day' || stake < 10;
+  $('long').disabled = $('short').disabled = paused || S.phase !== 'day' || stake < 1000 || S.halt[sel] > S.T;
   for (const b of $('aktien').children) { const id = b.dataset.s, c = S.px[id] / S.open[id] - 1; b.ariaPressed = id === sel; b.classList.toggle('tip', !!E.live(S, id)); b.children[1].innerHTML = `<i>${kurs(S.px[id])}</i> <i>${c < 0 ? '▼' : '▲'} ${pct(c).slice(1)}</i>`; b.children[1].className = c < 0 ? 'down' : 'up'; }
   $('pause').textContent = paused ? 'Weiter' : 'Pause'; $('ton').textContent = ton ? 'Ton aus' : 'Ton an';
 }
@@ -416,7 +442,7 @@ function draw() {
   for (const m of S.marks) { const i = 239 - (S.T - m.T); if (m.s !== sel || i < 0) continue; o += `<path d="M${x(i)} ${T}V${H}" stroke="var(--ink)" stroke-dasharray="3 4"/><text x="${x(i)}" y="${T - 2}" text-anchor="${i > 200 ? 'end' : i < 30 ? 'start' : 'middle'}">Meldung</text>`; }
   ps.forEach((p, n) => {
     o += `<path d="M0 ${y(p.entry)}H${W - R}" stroke="var(--ink)" stroke-width="1.500"/><text x="${8 + n * Math.min(118, (W - R) / 4)}" y="${y(p.entry) - 5}" style="fill:var(--ink)">${p.dir > 0 ? '▲' : '▼'} ${W < 480 ? '' : 'Einstieg '}${p.lev}×</text>`;
-    const q = p.entry * (1 - p.dir / p.lev); if (q > lo && q < hi) o += `<path d="M0 ${y(q)}H${W - R}" stroke="var(--down)" stroke-width="2" stroke-dasharray="7 5"/><text x="${W - R - 8}" y="${y(q) - 5}" text-anchor="end" style="fill:var(--down)">Totalverlust</text>`;
+    const q = p.entry * (1 - p.dir * (1 / p.lev - E.FEE)); if (q > lo && q < hi) o += `<path d="M0 ${y(q)}H${W - R}" stroke="var(--down)" stroke-width="2" stroke-dasharray="7 5"/><text x="${(W - R) * .6}" y="${y(q) - 5}" text-anchor="middle" style="fill:var(--down)">Totalverlust</text>`;
   });
   o += `<path d="M${pts}" fill="none" stroke="${col}" stroke-width="3" stroke-linejoin="round"/><circle cx="${W - R}" cy="${y(h[h.length - 1])}" r="6" fill="${col}"/>`;
   el.innerHTML = o;
@@ -433,26 +459,28 @@ function flush() {
     }
     if (f.k === 'news') { messages(); beep(f.dir > 0 ? 520 : f.dir < 0 ? 260 : 390); }
     if (f.k === 'close' || f.k === 'bell') { const n = Math.round(f.heat); beep(...(f.win > 0 ? [520, 660, 880] : [300, 220])); toast(`<span class="big">${f.win > 0 ? '▲' : '▼'}</span><span>${f.k === 'bell' ? 'Börsenschluss. ' : ''}${f.s} bringt ${sig(f.win)}.${n > 0 ? ` Verdacht +${n}.` : n < 0 ? ` Gut getarnt: Verdacht −${-n}.` : ''}</span>`); }
+    if (f.k === 'cap') { beep(520, 660, 880, 1040, 1320); toast(`<span class="big">▲</span><span>Jackpot! ${f.s} zahlt ${sig(f.win)}. Verdacht +${Math.round(f.heat)}.</span>`, null, 5000); }
     if (f.k === 'liq') { beep(200, 150, 100); toast(`<span class="big">▼</span><span>Totalverlust bei ${f.s}. ${eur(-f.win)} sind weg.</span>`, null, 4500); }
     if (f.k === 'evening' || f.k === 'end') { posKey = '-'; deck(); }
   }
 }
 function deck() {
   const d = $('deck'); d.hidden = S.phase === 'day'; $('app').inert = !d.hidden; if (d.hidden) return;
-  if (S.phase === 'start') d.innerHTML = `<div class="blatt"><h1>Heißer Tipp</h1><p>Mach aus ${eur(E.START)} bis Freitagabend eine Million. Deine Kontakte schreiben dir, was morgen in der Zeitung steht. Du wettest mit Hebel auf steigende oder fallende Kurse. Je auffälliger du gewinnst, desto näher kommt der Spürhund.</p>
-    <div class="crew">${[['mole', 'Maulwurf', 'Sitzt an der Quelle'], ['elster', 'Frau Elster', 'Weiß alles, will Geld'], ['koko', 'Koko', 'Plappert nur nach'], ['hai', 'Dr. Hai', 'Meint es gut mit sich'], ['hund', 'Schnüffel', 'Börsenaufsicht']].map(c => `<div>${face(c[0])}<b>${c[1]}</b><small>${c[2]}</small></div>`).join('')}</div>
+  if (S.phase === 'start') d.innerHTML = `<div class="blatt"><h1>Heißer Tipp</h1><p>Du bist Vermögensverwalter bei der Bank Security Mortgage. Mach aus ${eur(E.START)} Kundengeld bis Freitagabend ${mio(E.GOAL)}. Deine Kontakte schreiben dir, was morgen in der Zeitung steht. Du wettest mit bis zu 500-fachem Hebel darauf. Je auffälliger du gewinnst, desto näher kommt der Spürhund.</p>
+    <div class="crew">${[['mole', 'Maulwurf', 'Sitzt an der Quelle'], ['elster', 'Frau Elster', 'Weiß alles, will Geld'], ['koko', 'Koko', 'Plappert nur nach'], ['hai', 'Dr. Hai', 'Meint es gut mit sich'], ['geier', 'Direktor Geier', 'Dein Chef'], ['zaster', 'Frau von Zaster', 'Deine Kundin'], ['hund', 'Schnüffel', 'Börsenaufsicht']].map(c => `<div>${face(c[0])}<b>${c[1]}</b><small>${c[2]}</small></div>`).join('')}</div>
     <p>Wetten ohne Tipp, mindestens acht Sekunden gehalten, senken den Verdacht. Mit Pause kannst du in Ruhe lesen.</p>
-    <button class="start" data-a="start">Börse eröffnen</button><small>${best ? `Dein Rekord: ${eur(best)}. ` : ''}Satire mit erfundenen Firmen und Spielgeld. Echter Insiderhandel ist strafbar.</small></div>`;
+    <button class="start" data-a="start">Börse eröffnen</button><small>${best ? `Dein Rekord: ${eur(best)}. ` : ''}Satire: Bank, Firmen und Geld sind erfunden. Echter Insiderhandel ist strafbar.</small></div>`;
   if (S.phase === 'evening') {
     const g = S.cash - S.dayStart, up = g >= 0, k = S.susp > 60 ? 'hund' : up ? 'mole' : 'mama';
-    d.innerHTML = `<div class="blatt"><div class="kopf"><span>Der Parkettbote</span><span>${E.TAGE[S.day]}, Abendausgabe</span></div><div class="titel"><div><h2>${S.susp > 60 ? 'Aufsicht jagt Phantom-Händler' : g > S.dayStart ? 'Unbekannter verdoppelt sein Geld an einem Tag' : up ? 'Kleinanleger mit gutem Riecher' : 'Kleinanleger verbrennt sich die Finger'}</h2><p>${S.top ? 'Außerdem: ' + esc(S.top.replace(/\.$/, '')) + '.' : 'Sonst war nicht viel los.'}</p></div>${face(k)}</div>
+    d.innerHTML = `<div class="blatt"><div class="kopf"><span>Der Parkettbote</span><span>${E.TAGE[S.day]}, Abendausgabe</span></div><div class="titel"><div><h2>${S.susp > 60 ? 'Aufsicht nimmt Security Mortgage ins Visier' : g > S.dayStart ? 'Security Mortgage feiert Wunder-Verwalter' : up ? 'Security Mortgage: Kundendepots im Plus' : 'Security Mortgage verbrennt Kundengeld'}</h2><p>${S.top ? 'Außerdem: ' + esc(S.top.replace(/\.$/, '')) + '.' : 'Sonst war nicht viel los.'}</p></div>${face(k)}</div>
     <div class="zahlen"><div><small>Heute</small><strong class="${up ? 'up' : 'down'}">${sig(g)}</strong></div><div><small>Vermögen</small><strong>${eur(S.cash)}</strong></div><div><small>Verdacht</small><strong>${Math.round(S.susp)} %</strong></div></div>
+    <p>${S.bericht.map(esc).join(' ')}</p>
     <h3>Was machst du heute Abend? Eins geht.</h3><div class="wahl">${E.PERKS.map(p => `<button data-a="${p.id}"><b>${p.name}</b><span>${p.txt}</span><small>${p.cost ? 'Kostet ' + eur(S.cash * p.cost) : 'Kostet nichts'}</small></button>`).join('')}</div>
     ${S.cash >= E.GOAL ? '<button class="start" data-a="flucht">Mit dem Geld auf die Insel verschwinden</button>' : ''}</div>`;
   }
   if (S.phase === 'end') {
-    const T = { knast: ['Erwischt! Spürhund stellt Insider', 'Um 6 Uhr früh klingelt es. Kommissar Schnüffel hat Croissants dabei und einen Haftbefehl. Das Geld ist beschlagnahmt.', 'hund'], pleite: ['Pleite. Alles verzockt', 'Der Hebel wirkt eben in beide Richtungen. Mama hat dein altes Zimmer schon hergerichtet.', 'mama'], arm: ['Freitag, und keine Million', 'Du bist frei und hast noch Geld. Das ist mehr, als die meisten deiner Kontakte von sich sagen können.', 'koko'], million: ['Millionär über Nacht verschwunden', 'Niemand weiß, wer es war. Der Maulwurf bekommt lebenslang Regenwürmer.', 'mole'], flucht: ['Leeres Büro, volles Konto', 'Du bist rechtzeitig ausgestiegen. Auf der Insel gibt es kein Netz und keinen Hebel.', 'mole'] }[S.end];
-    const sum = E.equity(S), counts = S.end !== 'knast', rec = counts && sum > best; if (rec) { best = Math.round(sum); try { localStorage.setItem('heisser-tipp-best', best); } catch {} }
+    const T = { knast: ['Razzia bei Security Mortgage', 'Kommissar Schnüffel hat Croissants dabei und einen Haftbefehl. Direktor Geier hat dich angeblich nie gekannt.', 'hund'], pleite: ['Kundengeld weg, Verwalter auch', 'Der Hebel wirkt eben in beide Richtungen. Mama hat dein altes Zimmer schon hergerichtet.', 'mama'], arm: ['Ziel verfehlt, Büro geräumt', 'Keine 100 Millionen. Direktor Geier dankt für deinen Einsatz und behält deinen Stuhl.', 'geier'], million: ['100 Millionen! Verwalter des Jahres', 'Security Mortgage hängt dein Porträt in die Eingangshalle. Frau von Zaster möchte dich adoptieren.', 'zaster'], flucht: ['Leeres Büro, volles Konto', 'Du bist rechtzeitig ausgestiegen. Auf der Insel gibt es kein Netz und keinen Hebel.', 'mole'] }[S.end];
+    const sum = Math.max(0, E.equity(S)), counts = S.end !== 'knast', rec = counts && sum > best; if (rec) { best = Math.round(sum); try { localStorage.setItem('heisser-tipp-best2', best); } catch {} }
     d.innerHTML = `<div class="blatt"><div class="kopf"><span>Der Parkettbote</span><span>${E.TAGE[S.day]}, Sonderausgabe</span></div><div class="titel"><div><h2>${T[0]}</h2><p>${T[1]}</p></div>${face(T[2])}</div><div class="zahlen"><div><small>${counts ? 'Vermögen' : 'Beschlagnahmt'}</small><strong>${eur(sum)}</strong></div><div><small>${rec ? 'Neuer Rekord' : 'Rekord'}</small><strong>${best ? eur(best) : 'Noch keiner'}</strong></div><div><small>Wetten</small><strong>${S.trades}</strong></div></div><button class="start" data-a="neu">Neue Woche starten</button></div>`;
   }
   d.scrollTop = 0; d.querySelector('button').focus({ preventScroll: true });
@@ -477,7 +505,10 @@ document.addEventListener('keydown', e => {
 $('long').title = 'Taste S'; $('short').title = 'Taste F'; $('pause').title = 'Taste P';
 const ro = new ResizeObserver(draw); ro.observe($('chart'));
 function boot(d) {
-  if (d && d.S && d.S.v === 1) { S = d.S; sel = d.sel; share = d.share; li = d.li; paused = S.phase === 'day'; }
+  if (d && d.S && d.S.v === 1) { // Spielstand der ersten Fassung: Geldbeträge mal 100
+    const o = d.S; Object.assign(o, { v: 2, loan: null, halt: {}, bericht: [] }); o.cash *= 100; o.dayStart *= 100; for (const p of o.pos) p.stake *= 100; for (const m of o.msgs) if (m.price) m.price *= 100;
+  }
+  if (d && d.S && d.S.v === 2) { S = d.S; sel = d.sel; share = d.share; li = d.li; paused = S.phase === 'day'; }
   setLev(li); messages(); deck(); render();
   setInterval(() => { if (paused || S.phase !== 'day') return; E.step(S); flush(); render(); }, 1000 / E.TPS);
 }
